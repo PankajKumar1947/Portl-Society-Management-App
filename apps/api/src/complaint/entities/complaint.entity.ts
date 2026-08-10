@@ -64,7 +64,11 @@ export class Complaint {
   @Prop()
   unitNumber?: string;
 
-  @Prop({ type: [String], default: [] })
+  @Prop({
+    type: [String],
+    default: [],
+    set: (v: string[]) => (Array.isArray(v) ? v.filter((item) => item !== "") : []),
+  })
   attachments: string[];
 
   @Prop({ type: [TimelineEntry], default: [] })

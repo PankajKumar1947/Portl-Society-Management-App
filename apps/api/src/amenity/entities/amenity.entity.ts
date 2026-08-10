@@ -53,10 +53,17 @@ export class Amenity {
   @Prop()
   location?: string;
 
-  @Prop()
+  @Prop({
+    type: String,
+    set: (v: string) => (v === "" ? undefined : v),
+  })
   thumbnail?: string;
 
-  @Prop({ type: [String], default: [] })
+  @Prop({
+    type: [String],
+    default: [],
+    set: (v: string[]) => (Array.isArray(v) ? v.filter((item) => item !== "") : []),
+  })
   gallery: string[];
 
   @Prop({ required: true, default: 50 })
