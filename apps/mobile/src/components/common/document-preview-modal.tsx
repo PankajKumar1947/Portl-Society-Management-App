@@ -3,7 +3,7 @@ import { Modal, View, Text, Image, StyleSheet, TouchableOpacity, Dimensions, Lin
 import { Ionicons } from "@expo/vector-icons";
 import { File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
-import * as MediaLibrary from "expo-media-library";
+import * as MediaLibrary from "expo-media-library/legacy";
 import { theme } from "../../constants";
 import Button from "../ui/button";
 import { useAlert } from "../../context/alert-context";

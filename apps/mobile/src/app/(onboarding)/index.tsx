@@ -45,7 +45,7 @@ const SLIDES = [
 
 export default function OnboardingIndex() {
   const router = useRouter();
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const insets = useSafeAreaInsets();
 
@@ -82,7 +82,7 @@ export default function OnboardingIndex() {
 
   return (
     <View style={styles.container}>
-      <StatusBar style="dark" backgroundColor={theme.colors.background} />
+      <StatusBar style="dark" />
       <ScrollView
         ref={scrollViewRef}
         horizontal

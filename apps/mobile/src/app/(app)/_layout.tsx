@@ -74,7 +74,7 @@ export default function AppLayout() {
                       <Ionicons
                         name={focused ? tab.activeIcon : tab.icon}
                         size={theme.spacing.xxl}
-                        color={focused ? theme.colors.primary : color}
+                        color={focused ? theme.colors.primary : (typeof color === "string" ? color : theme.colors.textMuted)}
                       />
                     );
                   },

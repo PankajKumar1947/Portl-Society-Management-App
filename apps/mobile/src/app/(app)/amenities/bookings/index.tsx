@@ -1,40 +1,18 @@
 import React, { useState } from "react";
-import { View, FlatList, StyleSheet, Image, Text } from "react-native";
+import { View, FlatList, StyleSheet, Image, Text, TextInput, TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import { theme, Routes } from "@/constants";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { FilterTabs } from "@/components/ui/filter-tabs";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { SafeAreaView } from "react-native-safe-area-context";
-
-interface Booking {
-  id: string;
-  amenityName: string;
-  imageUrl: string;
-  date: string;
-  timeSlot: string;
-  status: "upcoming" | "past" | "cancelled";
-}
-
-const MOCK_BOOKINGS: Booking[] = [
-  {
-    id: "BK1",
-    amenityName: "Club House",
-    imageUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop",
-    date: "18 May 2024",
-    timeSlot: "12:00 PM – 03:00 PM",
-    status: "upcoming",
-  },
-  {
-    id: "BK2",
-    amenityName: "Gym",
-    imageUrl: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=600&auto=format&fit=crop",
-    date: "10 May 2024",
-    timeSlot: "08:00 AM – 09:00 AM",
-    status: "past",
-  },
-];
+import { useGetMyAmenityBookings } from "@repo/operations";
+import { formatDate } from "@/utils/date";
+import Loading from "@/components/ui/loading";
+import { EmptyState } from "@/components/layout/empty-state";
+import { AmenityBookingData } from "@repo/schema";
 
 const FILTER_TABS_BOOKINGS = [
   { id: "upcoming", label: "Upcoming" },
@@ -45,14 +23,40 @@ const FILTER_TABS_BOOKINGS = [
 export default function MyBookingsScreen() {
   const router = useRouter();
   const [activeBookingFilter, setActiveBookingFilter] = useState("upcoming");
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const filteredBookings = MOCK_BOOKINGS.filter(
-    (item) => item.status === activeBookingFilter
-  );
+  const { data: bookings = [], isLoading, refetch } = useGetMyAmenityBookings({
+    filter: activeBookingFilter as "upcoming" | "past" | "cancelled",
+    search: searchQuery || undefined,
+  });
+
+  if (isLoading) {
+    return <Loading />;
+  }
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScreenHeader title="My Bookings" showBack={true} />
+
+      <View style={styles.searchContainer}>
+        <View style={styles.searchRow}>
+          <View style={styles.searchBar}>
+            <Ionicons name="search-outline" size={20} color={theme.colors.textMuted} style={styles.searchIcon} />
+            <TextInput
+              placeholder="Search bookings..."
+              placeholderTextColor={theme.colors.textMuted}
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              style={styles.searchInput}
+            />
+            {searchQuery ? (
+              <TouchableOpacity onPress={() => setSearchQuery("")}>
+                <Ionicons name="close-circle" size={18} color={theme.colors.textMuted} />
+              </TouchableOpacity>
+            ) : null}
+          </View>
+        </View>
+      </View>
 
       <FilterTabs
         tabs={FILTER_TABS_BOOKINGS}
@@ -62,33 +66,53 @@ export default function MyBookingsScreen() {
       />
 
       <FlatList
-        data={filteredBookings}
-        keyExtractor={(item) => item.id}
+        data={bookings}
+        keyExtractor={(item) => item.bookingId}
         contentContainerStyle={styles.list}
-        renderItem={({ item }) => (
-          <Card
-            variant="flat"
-            style={styles.bookingCard}
-            onPress={() => router.push(Routes.Amenities.Bookings.Details(
-              item.id === "BK1" ? "1" : "2",
-              item.amenityName,
-              item.date,
-              item.timeSlot,
-              item.status,
-              item.id === "BK1" ? "BK12345678" : "BK87654321"
-            ))}
-          >
-            <Image source={{ uri: item.imageUrl }} style={styles.bookingImage} />
-            <View style={styles.bookingInfo}>
-              <Text style={styles.bookingName}>{item.amenityName}</Text>
-              <Text style={styles.bookingDetails}>{item.date}</Text>
-              <Text style={styles.bookingDetails}>{item.timeSlot}</Text>
-            </View>
-            <Badge variant={item.status === "upcoming" ? "primary" : "secondary"}>
-              {item.status}
-            </Badge>
-          </Card>
-        )}
+        refreshing={isLoading}
+        onRefresh={refetch}
+        ListEmptyComponent={
+          <EmptyState
+            title={`No ${activeBookingFilter} bookings`}
+            description={`You have no ${activeBookingFilter} amenity bookings matching your search.`}
+            icon="calendar-outline"
+          />
+        }
+        renderItem={({ item }: { item: AmenityBookingData }) => {
+          const amenityName = item.amenity?.name || "Amenity";
+          const imageUrl = item.amenity?.thumbnailFile?.url || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop";
+          const dateStr = formatDate(item.startTime, "short");
+          const timeSlotStr = `${formatDate(item.startTime, "time")} – ${formatDate(item.endTime, "time")}`;
+
+          return (
+            <Card
+              variant="flat"
+              style={styles.bookingCard}
+              onPress={() =>
+                router.push(
+                  Routes.Amenities.Bookings.Details(
+                    item.amenityId,
+                    amenityName,
+                    dateStr,
+                    timeSlotStr,
+                    item.status.toLowerCase(),
+                    item.bookingId
+                  )
+                )
+              }
+            >
+              <Image source={{ uri: imageUrl }} style={styles.bookingImage} />
+              <View style={styles.bookingInfo}>
+                <Text style={styles.bookingName}>{amenityName}</Text>
+                <Text style={styles.bookingDetails}>{dateStr}</Text>
+                <Text style={styles.bookingDetails}>{timeSlotStr}</Text>
+              </View>
+              <Badge variant={item.status === "CONFIRMED" ? "success" : item.status === "PENDING" ? "primary" : "secondary"}>
+                {item.status.toLowerCase()}
+              </Badge>
+            </Card>
+          );
+        }}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
     </SafeAreaView>
@@ -99,6 +123,35 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: theme.colors.background,
+  },
+  searchContainer: {
+    paddingHorizontal: theme.spacing.lg,
+    paddingVertical: theme.spacing.sm,
+  },
+  searchRow: {
+    flexDirection: "row",
+    gap: theme.spacing.sm,
+    alignItems: "center",
+  },
+  searchBar: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.radius.md,
+    borderColor: theme.colors.border,
+    borderWidth: 1,
+    paddingHorizontal: theme.spacing.md,
+    height: 44,
+  },
+  searchIcon: {
+    marginRight: theme.spacing.sm,
+  },
+  searchInput: {
+    flex: 1,
+    color: theme.colors.text,
+    fontSize: 14,
+    height: "100%",
   },
   filterTabs: {
     marginBottom: theme.spacing.sm,

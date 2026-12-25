@@ -121,7 +121,7 @@ export default function VisitorPassScreen() {
   const passId = visitor?.passCode || paramPassId || "VP00000000";
   const createdAt = visitor?.createdAt ? formatDate(visitor.createdAt, "dateTime") : null;
 
-  const viewRef = useRef<View>(null);
+  const viewRef = useRef<React.ComponentRef<typeof View>>(null);
 
   const handleShare = async () => {
     await sharePassAsImage({

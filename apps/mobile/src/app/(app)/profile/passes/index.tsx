@@ -26,7 +26,7 @@ export default function PassesScreen() {
 
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
 
-  const viewRef = useRef<View>(null);
+  const viewRef = useRef<React.ComponentRef<typeof View>>(null);
 
   const handleShare = async () => {
     await sharePassAsImage({
