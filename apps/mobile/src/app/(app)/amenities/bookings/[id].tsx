@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, StyleSheet, ScrollView, Image, Text } from "react-native";
+import { View, StyleSheet, ScrollView, Image, Text, Alert } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { theme, Routes } from "@/constants";
 import { ScreenHeader } from "@/components/ui/screen-header";
@@ -9,39 +9,50 @@ import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { Divider } from "@/components/ui/divider";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useAccessControl } from "@repo/operations";
+import { useAccessControl, useGetAmenityBookingDetail, useUpdateAmenityBookingStatus } from "@repo/operations";
 import { AclResource } from "@repo/schema";
-
-const AMENITY_IMAGES = {
-  "1": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop",
-  "2": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=600&auto=format&fit=crop",
-  "3": "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=600&auto=format&fit=crop",
-};
+import { formatDate } from "@/utils/date";
+import Loading from "@/components/ui/loading";
 
 export default function BookingDetailsScreen() {
   const router = useRouter();
-  const { id, name, date, time, status, price = "₹500", bookingId = "BK12345678" } = useLocalSearchParams<{
+  const { id, bookingId } = useLocalSearchParams<{
     id: string;
-    name: string;
-    date: string;
-    time: string;
-    status: string;
-    price: string;
     bookingId: string;
   }>();
 
   const [cancelModalVisible, setCancelModalVisible] = useState(false);
 
-  const imageUrl = AMENITY_IMAGES[id as keyof typeof AMENITY_IMAGES] || AMENITY_IMAGES["1"];
+  const { data: booking, isLoading } = useGetAmenityBookingDetail(bookingId || "");
+  const { mutate: cancelBooking, isPending: isCancelling } = useUpdateAmenityBookingStatus(bookingId || "");
 
   const { canDelete } = useAccessControl(AclResource.AMENITIES);
 
   const handleCancelBooking = () => {
-    setCancelModalVisible(false);
-    router.replace(Routes.Amenities.Bookings.Index);
+    cancelBooking(
+      { status: "CANCELLED" },
+      {
+        onSuccess: () => {
+          setCancelModalVisible(false);
+          router.replace(Routes.Amenities.Bookings.Index);
+        },
+        onError: (err) => {
+          setCancelModalVisible(false);
+          Alert.alert("Cancellation Failed", err.message || "Failed to cancel booking.");
+        },
+      },
+    );
   };
 
-  const isUpcoming = status === "upcoming" || !status;
+  if (isLoading || !booking) {
+    return <Loading />;
+  }
+
+  const isUpcoming = booking.status === "CONFIRMED" || booking.status === "PENDING";
+  const dateStr = formatDate(booking.startTime, "short");
+  const timeSlotStr = `${formatDate(booking.startTime, "time")} – ${formatDate(booking.endTime, "time")}`;
+  const priceStr = booking.amenity?.bookingFee ? `₹${booking.amenity.bookingFee}` : "Free";
+  const imageUrl = booking.amenity?.thumbnailFile?.url || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop";
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -51,19 +62,19 @@ export default function BookingDetailsScreen() {
         <Image source={{ uri: imageUrl }} style={styles.headerImage} />
 
         <View style={styles.content}>
-          <Text style={styles.title}>{name || "Club House"}</Text>
-          <Text style={styles.statusText}>Status: {status || "Confirmed"}</Text>
+          <Text style={styles.title}>{booking.amenity?.name || "Amenity"}</Text>
+          <Text style={[styles.statusText, { color: booking.status === "CANCELLED" ? theme.colors.danger : theme.colors.primaryDark }]}>
+            Status: {booking.status.toLowerCase()}
+          </Text>
 
           <Card variant="flat" style={styles.detailsCard}>
-            <InfoRow icon="calendar-outline" label="Date" value={date || "18 May 2024"} />
+            <InfoRow icon="calendar-outline" label="Date" value={dateStr} />
             <Divider spacing={theme.spacing.sm} />
-            <InfoRow icon="time-outline" label="Time Slot" value={time || "12:00 PM – 03:00 PM"} />
+            <InfoRow icon="time-outline" label="Time Slot" value={timeSlotStr} />
             <Divider spacing={theme.spacing.sm} />
-            <InfoRow icon="home-outline" label="Flat" value="A-1203 • Sunita" />
+            <InfoRow icon="wallet-outline" label="Amount Paid" value={priceStr} />
             <Divider spacing={theme.spacing.sm} />
-            <InfoRow icon="wallet-outline" label="Amount Paid" value={price} />
-            <Divider spacing={theme.spacing.sm} />
-            <InfoRow icon="barcode-outline" label="Booking ID" value={bookingId} />
+            <InfoRow icon="barcode-outline" label="Booking ID" value={booking.bookingId} />
           </Card>
 
           {isUpcoming && canDelete && (
@@ -72,8 +83,9 @@ export default function BookingDetailsScreen() {
               onPress={() => setCancelModalVisible(true)}
               style={styles.cancelButton}
               textStyle={{ color: theme.colors.danger }}
+              disabled={isCancelling}
             >
-              Cancel Booking
+              {isCancelling ? "Cancelling..." : "Cancel Booking"}
             </Button>
           )}
         </View>
