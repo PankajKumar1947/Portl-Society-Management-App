@@ -1,0 +1,57 @@
+import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+
+type FeatureCardProps = {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  children?: ReactNode;
+  tone?: "default" | "accent";
+  className?: string;
+};
+
+export function FeatureCard({
+  icon: Icon,
+  title,
+  description,
+  children,
+  tone = "default",
+  className,
+}: FeatureCardProps) {
+  const isAccent = tone === "accent";
+
+  return (
+    <Card
+      className={cn(
+        "rounded-3xl border border-border bg-card px-6 py-6 text-card-foreground ring-0 transition-shadow hover:shadow-lg",
+        isAccent && "border-primary/30 bg-accent/55",
+        className
+      )}
+    >
+      <CardContent className="flex flex-1 flex-col px-0">
+        <span
+          className={cn(
+            "inline-flex size-11 items-center justify-center rounded-2xl bg-accent text-ink",
+            isAccent && "bg-card/80"
+          )}
+        >
+          <Icon className="size-5" />
+        </span>
+        <h3 className="mt-5 font-heading text-xl font-bold text-ink">
+          {title}
+        </h3>
+        <p
+          className={cn(
+            "mt-2 text-base text-muted-foreground",
+            isAccent && "text-foreground"
+          )}
+        >
+          {description}
+        </p>
+        {children ? <div className="mt-5">{children}</div> : null}
+      </CardContent>
+    </Card>
+  );
+}
