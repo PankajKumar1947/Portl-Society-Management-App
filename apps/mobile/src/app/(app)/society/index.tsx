@@ -58,7 +58,7 @@ export default function SocietyDetailsScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl refreshing={isLoading} onRefresh={refetch} />
+          <RefreshControl refreshing={isLoading} onRefresh={() => { void refetch(); }} />
         }
       >
         {/* Banner / Header Card */}

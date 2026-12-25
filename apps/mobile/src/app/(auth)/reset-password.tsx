@@ -31,7 +31,7 @@ export default function ResetPasswordScreen() {
   const { mutate: resetPassword, isPending } = useResetPassword();
   const { mutate: resendOtp, isPending: resending } = useResendOtp();
   const { showAlert } = useAlert();
-  const otpInputRef = useRef<TextInput>(null);
+  const otpInputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   const methods = useForm({
     resolver: zodResolver(resetPasswordSchema),

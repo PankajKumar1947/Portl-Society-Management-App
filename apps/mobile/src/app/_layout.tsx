@@ -16,7 +16,7 @@ export default function RootLayout() {
     <ReactQueryProvider>
       <AuthProvider>
         <AlertProvider>
-          <StatusBar style="dark" backgroundColor={theme.colors.background} />
+          <StatusBar style="dark" />
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.surface } }} />
           <NotificationSetup />
         </AlertProvider>

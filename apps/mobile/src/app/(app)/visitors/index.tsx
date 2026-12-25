@@ -77,7 +77,7 @@ export default function VisitorsScreen() {
           keyExtractor={(item) => item.logId}
           contentContainerStyle={styles.list}
           refreshControl={
-            <RefreshControl refreshing={isLoading} onRefresh={refetch} />
+            <RefreshControl refreshing={isLoading} onRefresh={() => { void refetch(); }} />
           }
           ListEmptyComponent={
             <EmptyState

@@ -32,7 +32,7 @@ export default function OtpVerificationModal({
   const [timerCount, setTimerCount] = useState(60);
   const { mutate: verifyOtp, isPending: isVerifying } = useVerifyResidentOtp();
   const { mutate: resendOtp, isPending: resending } = useResendOtp();
-  const otpInputRef = useRef<TextInput>(null);
+  const otpInputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   const otpMethods = useForm<OtpBody>({
     resolver: zodResolver(otpSchema),

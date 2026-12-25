@@ -32,7 +32,7 @@ export default function VerifyScreen() {
   const { mutate: resendOtp, isPending: resending } = useResendOtp();
   const { signIn } = useAuth();
 
-  const otpInputRef = useRef<TextInput>(null);
+  const otpInputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   const otpMethods = useForm({
     resolver: zodResolver(otpSchema),

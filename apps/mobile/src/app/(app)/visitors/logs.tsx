@@ -265,7 +265,7 @@ export default function LogsScreen() {
         sections={sections}
         keyExtractor={(item) => item.id}
         refreshControl={
-          <RefreshControl refreshing={isLoading} onRefresh={refetch} />
+          <RefreshControl refreshing={isLoading} onRefresh={() => { void refetch(); }} />
         }
         contentContainerStyle={styles.list}
         stickySectionHeadersEnabled={true}
