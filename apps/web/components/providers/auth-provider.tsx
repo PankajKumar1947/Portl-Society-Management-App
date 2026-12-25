@@ -1,0 +1,158 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import {
+  getMe,
+  setAccessToken,
+  setOnApiError,
+  setOnAuthError,
+  setOnTokenRefresh,
+  setRefreshToken,
+} from "@repo/api-client";
+import type { User } from "@repo/schema";
+import { authContent } from "@/content/app";
+import {
+  clearAuthStorage,
+  readAuthStorage,
+  writeAuthTokens,
+  writeSocietyCreated,
+} from "@/lib/auth-storage";
+
+type AuthContextValue = {
+  user: User | null;
+  isAuthenticated: boolean;
+  isSocietyCreated: boolean;
+  isLoading: boolean;
+  signIn: (
+    accessToken: string,
+    refreshToken: string,
+    societyCreatedStatus: boolean,
+  ) => Promise<void>;
+  markSocietyCreated: () => void;
+  signOut: () => void;
+};
+
+const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isSocietyCreated, setIsSocietyCreated] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const isBootstrapping = useRef(true);
+  const queryClient = useQueryClient();
+
+  const signOut = useCallback(() => {
+    clearAuthStorage();
+    queryClient.clear();
+    setAccessToken(null);
+    setRefreshToken(null);
+    setIsAuthenticated(false);
+    setIsSocietyCreated(false);
+    setUser(null);
+  }, [queryClient]);
+
+  const signIn = useCallback(
+    async (
+      accessToken: string,
+      refreshToken: string,
+      societyCreatedStatus: boolean,
+    ) => {
+      queryClient.clear();
+      writeAuthTokens(accessToken, refreshToken);
+      writeSocietyCreated(societyCreatedStatus);
+      setAccessToken(accessToken);
+      setRefreshToken(refreshToken);
+      setIsAuthenticated(true);
+      setIsSocietyCreated(societyCreatedStatus);
+
+      try {
+        const profile = await getMe();
+        setUser(profile);
+      } catch (error) {
+        signOut();
+        throw error;
+      }
+    },
+    [queryClient, signOut],
+  );
+
+  const markSocietyCreated = useCallback(() => {
+    writeSocietyCreated(true);
+    setIsSocietyCreated(true);
+  }, []);
+
+  useEffect(() => {
+    setOnTokenRefresh(({ accessToken, refreshToken }) => {
+      writeAuthTokens(accessToken, refreshToken);
+    });
+
+    setOnAuthError(() => {
+      signOut();
+      if (!isBootstrapping.current) {
+        toast.error(authContent.sessionExpired);
+      }
+    });
+
+    setOnApiError((message) => {
+      if (!isBootstrapping.current) {
+        toast.error(message);
+      }
+    });
+
+    const bootstrap = async () => {
+      const stored = readAuthStorage();
+      if (stored.accessToken && stored.refreshToken) {
+        setAccessToken(stored.accessToken);
+        setRefreshToken(stored.refreshToken);
+        setIsAuthenticated(true);
+        setIsSocietyCreated(stored.isSocietyCreated);
+
+        try {
+          const profile = await getMe();
+          setUser(profile);
+        } catch {
+          signOut();
+        }
+      }
+
+      isBootstrapping.current = false;
+      setIsLoading(false);
+    };
+
+    void bootstrap();
+  }, [signOut]);
+
+  return (
+    <AuthContext.Provider
+      value={{
+        user,
+        isAuthenticated,
+        isSocietyCreated,
+        isLoading,
+        signIn,
+        markSocietyCreated,
+        signOut,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth(): AuthContextValue {
+  const context = useContext(AuthContext);
+  if (context === undefined) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
+  return context;
+}

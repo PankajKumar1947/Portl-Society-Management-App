@@ -298,6 +298,21 @@ importers:
       '@base-ui/utils':
         specifier: 0.5.0
         version: 0.5.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@hookform/resolvers':
+        specifier: ^5.4.0
+        version: 5.4.3(@sinclair/typebox@0.27.12)(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.83.0(react@19.3.1))(zod@4.4.3)
+      '@repo/api-client':
+        specifier: workspace:*
+        version: link:../../packages/api-client
+      '@repo/operations':
+        specifier: workspace:*
+        version: link:../../packages/operations
+      '@repo/schema':
+        specifier: workspace:*
+        version: link:../../packages/schema
+      '@tanstack/react-query':
+        specifier: ^5.101.2
+        version: 5.101.4(react@19.3.1)
       '@tanstack/react-table':
         specifier: ^9.3.8
         version: 9.3.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -331,6 +346,9 @@ importers:
       react-dom:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
+      react-hook-form:
+        specifier: ^7.81.0
+        version: 7.83.0(react@19.3.1)
       shadcn:
         specifier: ^4.24.1
         version: 4.24.1
@@ -9189,6 +9207,17 @@ snapshots:
       ajv-formats: 3.0.1(ajv@8.20.0)
       zod: 4.4.3
 
+  '@hookform/resolvers@5.4.3(@sinclair/typebox@0.27.12)(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.83.0(react@19.3.1))(zod@4.4.3)':
+    dependencies:
+      '@standard-schema/utils': 0.3.0
+      react-hook-form: 7.83.0(react@19.3.1)
+    optionalDependencies:
+      '@sinclair/typebox': 0.27.12
+      '@standard-schema/spec': 1.1.0
+      ajv: 8.20.0
+      ajv-formats: 3.0.1(ajv@8.20.0)
+      zod: 4.4.3
+
   '@humanfs/core@0.19.2':
     dependencies:
       '@humanfs/types': 0.15.0
@@ -15166,6 +15195,10 @@ snapshots:
   react-hook-form@7.83.0(react@19.3.0):
     dependencies:
       react: 19.3.0
+
+  react-hook-form@7.83.0(react@19.3.1):
+    dependencies:
+      react: 19.3.1
 
   react-is@16.13.1: {}
 
