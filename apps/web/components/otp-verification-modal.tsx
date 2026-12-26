@@ -10,14 +10,16 @@ import { BaseModal } from "@/components/base-modal";
 import { FormOtp } from "@/components/form";
 import { Button } from "@/components/ui/button";
 
-export function ResidentOtpModal({
+export function OtpVerificationModal({
   open,
   email,
+  title = "Verify Email",
   onSuccess,
   onOpenChange,
 }: {
   open: boolean;
   email: string;
+  title?: string;
   onSuccess: () => void;
   onOpenChange: (open: boolean) => void;
 }) {
@@ -76,7 +78,7 @@ export function ResidentOtpModal({
     <BaseModal
       open={open}
       onOpenChange={handleOpenChange}
-      title="Verify Resident Email"
+      title={title}
       description={`Enter the 6-digit verification code sent to ${email}.`}
       size="sm"
     >

@@ -28,7 +28,7 @@ import { FormInput, FormSelect, FormSwitch } from "@/components/form";
 import { InfoGrid } from "@/components/info";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ResidentOtpModal } from "./resident-otp-modal";
+import { OtpVerificationModal } from "@/components/otp-verification-modal";
 import { ResidentVehicleFields } from "./resident-vehicle-fields";
 
 type OnboardingStep = "personal" | "allotment" | "vehicle";
@@ -369,9 +369,10 @@ export function CreateResidentDialog({
         ) : null}
       </BaseModal>
 
-      <ResidentOtpModal
+      <OtpVerificationModal
         open={otpOpen}
         email={verifiedEmail}
+        title="Verify Resident Email"
         onSuccess={handleOtpSuccess}
         onOpenChange={setOtpOpen}
       />
