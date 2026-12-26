@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import {
   CheckCircle2Icon,
   ClockIcon,
   LifeBuoyIcon,
+  PlayIcon,
   PlusIcon,
-  Settings2Icon,
   Trash2Icon,
+  XCircleIcon,
 } from "lucide-react";
 import { FormProvider, useForm, type Resolver } from "react-hook-form";
 import { toast } from "sonner";
@@ -23,18 +24,14 @@ import {
 import {
   AclResource,
   addHelpdeskTimelineEntrySchema,
-  CATEGORY_OPTIONS,
   TICKET_CATEGORY_LABEL,
-  TICKET_STATUSES,
   TICKET_STATUS_LABEL,
-  updateHelpdeskTicketSchema,
   type AddHelpdeskTimelineEntryBody,
   type TicketStatus,
-  type UpdateHelpdeskTicketBody,
 } from "@repo/schema";
 import { BaseModal } from "@/components/base-modal";
 import { ConfirmModal } from "@/components/confirm-modal";
-import { FormInput, FormSelect, FormTextarea } from "@/components/form";
+import { FormInput, FormTextarea } from "@/components/form";
 import { InfoField, InfoGrid, InfoSection } from "@/components/info";
 import { PageLoadingSkeleton, StatusStateCard } from "@/components/status-state";
 import { Badge } from "@/components/ui/badge";
@@ -42,11 +39,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
 import { formatDate } from "@/lib/format";
-
-const STATUS_OPTIONS = TICKET_STATUSES.map((status) => ({
-  label: TICKET_STATUS_LABEL[status],
-  value: status,
-}));
 
 function getStatusBadgeVariant(
   status: TicketStatus,
@@ -78,18 +70,8 @@ export function HelpdeskDetail({ ticketId }: { ticketId: string }) {
 
   const [timelineOpen, setTimelineOpen] = useState(false);
   const [resolveOpen, setResolveOpen] = useState(false);
+  const [rejectOpen, setRejectOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
-
-  const updateForm = useForm<UpdateHelpdeskTicketBody>({
-    resolver: zodResolver(
-      updateHelpdeskTicketSchema,
-    ) as Resolver<UpdateHelpdeskTicketBody>,
-    defaultValues: {
-      status: "OPEN",
-      category: "MAINTENANCE",
-      assignedTo: "",
-    },
-  });
 
   const timelineForm = useForm<AddHelpdeskTimelineEntryBody>({
     resolver: zodResolver(
@@ -100,16 +82,6 @@ export function HelpdeskDetail({ ticketId }: { ticketId: string }) {
       description: "",
     },
   });
-
-  useEffect(() => {
-    if (ticket) {
-      updateForm.reset({
-        status: ticket.status,
-        category: ticket.category,
-        assignedTo: ticket.assignedTo ?? "",
-      });
-    }
-  }, [ticket, updateForm]);
 
   if (isLoading && !ticket) {
     return <PageLoadingSkeleton />;
@@ -130,19 +102,27 @@ export function HelpdeskDetail({ ticketId }: { ticketId: string }) {
 
   const canUpdate = can(AclResource.HELPDESK_TICKETS, "update");
   const canDelete = can(AclResource.HELPDESK_TICKETS, "delete");
-  const canResolve =
-    canUpdate && ticket.status !== "RESOLVED" && ticket.status !== "REJECTED";
+  const isOpenOrInProgress =
+    ticket.status === "OPEN" || ticket.status === "IN_PROGRESS";
 
-  const handleUpdateTicket = (data: UpdateHelpdeskTicketBody) => {
+  const handleStartProgress = () => {
     updateTicket(
-      {
-        status: data.status,
-        category: data.category,
-        assignedTo: data.assignedTo?.trim() || undefined,
-      },
+      { status: "IN_PROGRESS" },
       {
         onSuccess: () => {
-          toast.success("Ticket updated.");
+          toast.success("Ticket marked as In Progress.");
+        },
+      },
+    );
+  };
+
+  const handleConfirmReject = () => {
+    updateTicket(
+      { status: "REJECTED" },
+      {
+        onSuccess: () => {
+          toast.success(`"${ticket.subject}" rejected.`);
+          setRejectOpen(false);
         },
       },
     );
@@ -208,15 +188,38 @@ export function HelpdeskDetail({ ticketId }: { ticketId: string }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {canResolve ? (
+            {canUpdate && ticket.status === "OPEN" ? (
               <Button
                 type="button"
+                variant="outline"
                 size="sm"
-                onClick={() => setResolveOpen(true)}
+                disabled={isUpdating}
+                onClick={handleStartProgress}
               >
-                <CheckCircle2Icon className="size-4" />
-                <span>Mark resolved</span>
+                <PlayIcon className="size-4" />
+                <span>Start progress</span>
               </Button>
+            ) : null}
+            {canUpdate && isOpenOrInProgress ? (
+              <>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => setResolveOpen(true)}
+                >
+                  <CheckCircle2Icon className="size-4" />
+                  <span>Mark resolved</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setRejectOpen(true)}
+                >
+                  <XCircleIcon className="size-4 text-destructive" />
+                  <span>Reject</span>
+                </Button>
+              </>
             ) : null}
             {canDelete ? (
               <Button
@@ -274,96 +277,58 @@ export function HelpdeskDetail({ ticketId }: { ticketId: string }) {
         </CardContent>
       </Card>
 
-      <InfoGrid columns={canUpdate ? 2 : 1}>
-        <InfoSection
-          icon={<ClockIcon />}
-          title={`Timeline (${ticket.timeline.length})`}
-          description="Activity log and progress updates for this ticket."
-          actions={
-            canUpdate ? (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setTimelineOpen(true)}
-              >
-                <PlusIcon className="size-4" />
-                <span>Add update</span>
-              </Button>
-            ) : null
-          }
-        >
-          {ticket.timeline.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              No timeline entries recorded yet.
-            </p>
-          ) : (
-            <div className="flex max-h-96 flex-col gap-3 overflow-y-auto pr-1">
-              {ticket.timeline
-                .slice()
-                .reverse()
-                .map((entry, idx) => (
-                  <div
-                    key={`${entry.title}-${entry.createdAt ?? idx}`}
-                    className="rounded-lg border border-border bg-background p-3"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-sm font-medium text-foreground">
-                        {entry.title}
-                      </span>
-                      <Badge variant="outline">{entry.status}</Badge>
-                    </div>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {entry.description}
-                    </p>
-                    <p className="mt-1.5 text-xs text-muted-foreground">
-                      {entry.updatedBy}
-                      {entry.createdAt
-                        ? ` · ${formatDate(entry.createdAt, { month: "short" })}`
-                        : ""}
-                    </p>
+      <InfoSection
+        icon={<ClockIcon />}
+        title={`Timeline (${ticket.timeline.length})`}
+        description="Activity log and progress updates for this ticket."
+        actions={
+          canUpdate ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setTimelineOpen(true)}
+            >
+              <PlusIcon className="size-4" />
+              <span>Add update</span>
+            </Button>
+          ) : null
+        }
+      >
+        {ticket.timeline.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            No timeline entries recorded yet.
+          </p>
+        ) : (
+          <div className="flex max-h-96 flex-col gap-3 overflow-y-auto pr-1">
+            {ticket.timeline
+              .slice()
+              .reverse()
+              .map((entry, idx) => (
+                <div
+                  key={`${entry.title}-${entry.createdAt ?? idx}`}
+                  className="rounded-lg border border-border bg-background p-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-sm font-medium text-foreground">
+                      {entry.title}
+                    </span>
+                    <Badge variant="outline">{entry.status}</Badge>
                   </div>
-                ))}
-            </div>
-          )}
-        </InfoSection>
-
-        {canUpdate ? (
-          <InfoSection
-            icon={<Settings2Icon />}
-            title="Manage Ticket"
-            description="Update status, category, or assignee."
-          >
-            <FormProvider {...updateForm}>
-              <form
-                onSubmit={updateForm.handleSubmit(handleUpdateTicket)}
-                className="space-y-4"
-              >
-                <FormSelect
-                  name="status"
-                  label="Status"
-                  options={STATUS_OPTIONS}
-                />
-                <FormSelect
-                  name="category"
-                  label="Category"
-                  options={CATEGORY_OPTIONS}
-                />
-                <FormInput
-                  name="assignedTo"
-                  label="Assigned to"
-                  placeholder="Staff member name or ID"
-                />
-                <div className="flex justify-end">
-                  <Button type="submit" size="sm" disabled={isUpdating}>
-                    {isUpdating ? "Saving..." : "Save changes"}
-                  </Button>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {entry.description}
+                  </p>
+                  <p className="mt-1.5 text-xs text-muted-foreground">
+                    {entry.updatedBy}
+                    {entry.createdAt
+                      ? ` · ${formatDate(entry.createdAt, { month: "short" })}`
+                      : ""}
+                  </p>
                 </div>
-              </form>
-            </FormProvider>
-          </InfoSection>
-        ) : null}
-      </InfoGrid>
+              ))}
+          </div>
+        )}
+      </InfoSection>
 
       <BaseModal
         open={timelineOpen}
@@ -429,58 +394,16 @@ export function HelpdeskDetail({ ticketId }: { ticketId: string }) {
         onConfirm={handleConfirmResolve}
       />
 
-      <BaseModal
-        open={timelineOpen}
-        onOpenChange={(open) => {
-          setTimelineOpen(open);
-          if (!open) {
-            timelineForm.reset({ title: "", description: "" });
-          }
-        }}
-        size="md"
-        title="Add Timeline Update"
-        description="Post a progress note for this helpdesk ticket."
-        footer={
-          <>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setTimelineOpen(false)}
-            >
-              Cancel
-            </Button>
-            <Button
-              type="submit"
-              form="add-timeline-entry-form"
-              disabled={isAddingTimeline}
-            >
-              {isAddingTimeline ? "Posting..." : "Add update"}
-            </Button>
-          </>
-        }
-      >
-        <FormProvider {...timelineForm}>
-          <form
-            id="add-timeline-entry-form"
-            onSubmit={timelineForm.handleSubmit(handleAddTimeline)}
-            className="space-y-4"
-          >
-            <FormInput
-              name="title"
-              label="Update title"
-              placeholder="e.g. Technician assigned"
-              required
-            />
-            <FormTextarea
-              name="description"
-              label="Details"
-              placeholder="Add progress notes for the resident..."
-              rows={3}
-              required
-            />
-          </form>
-        </FormProvider>
-      </BaseModal>
+      <ConfirmModal
+        open={rejectOpen}
+        onOpenChange={setRejectOpen}
+        title="Reject ticket"
+        description={`Reject "${ticket.subject}"?`}
+        confirmLabel={isUpdating ? "Rejecting..." : "Reject"}
+        variant="destructive"
+        isPending={isUpdating}
+        onConfirm={handleConfirmReject}
+      />
 
       <ConfirmModal
         open={deleteOpen}

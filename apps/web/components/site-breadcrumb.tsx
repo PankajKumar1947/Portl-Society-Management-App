@@ -80,6 +80,9 @@ function formatSegmentLabel(
   if (prevSegment === "helpdesk") {
     return isLast ? "Ticket Details" : "Ticket";
   }
+  if (prevSegment === "complaints") {
+    return isLast ? "Complaint Details" : "Complaint";
+  }
   if (isLast) {
     return "Details";
   }
