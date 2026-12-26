@@ -10,6 +10,7 @@ import {
   navLinks,
   sharedContent,
 } from "@/content/landing";
+import { brandAssets } from "@/lib/assets";
 
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,7 +25,7 @@ export function SiteHeader() {
           onClick={() => setIsOpen(false)}
         >
           <Image
-            src="/logo.png"
+            src={brandAssets.logo}
             alt=""
             width={40}
             height={40}

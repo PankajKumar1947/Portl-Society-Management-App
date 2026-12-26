@@ -5,6 +5,7 @@ import {
   navLinks,
   sharedContent,
 } from "@/content/landing";
+import { brandAssets } from "@/lib/assets";
 
 export function SiteFooter() {
   return (
@@ -16,7 +17,7 @@ export function SiteFooter() {
           aria-label={sharedContent.homeAria}
         >
           <Image
-            src="/logo.png"
+            src={brandAssets.logo}
             alt=""
             width={36}
             height={36}

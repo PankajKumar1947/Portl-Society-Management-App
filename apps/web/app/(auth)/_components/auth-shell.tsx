@@ -1,7 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { sharedContent } from "@/content/landing";
+import { brandAssets, illustrations } from "@/lib/assets";
+
+type AuthImage = typeof brandAssets.logo;
+
+const defaultImages = {
+  primary: illustrations.brandSplash,
+  secondary: [illustrations.residentHome, illustrations.gateCheck],
+} as const;
 
 type AuthShellProps = {
   title: string;
@@ -10,7 +18,8 @@ type AuthShellProps = {
   footer?: React.ReactNode;
   backHref?: string;
   backLabel?: string;
-  showLogo?: boolean;
+  primaryImage?: AuthImage;
+  secondaryImages?: readonly [AuthImage, AuthImage];
 };
 
 export function AuthShell({
@@ -19,51 +28,111 @@ export function AuthShell({
   children,
   footer,
   backHref,
-  backLabel,
-  showLogo = true,
+  backLabel = "Back to log in",
+  primaryImage = defaultImages.primary,
+  secondaryImages = defaultImages.secondary,
 }: AuthShellProps) {
-  return (
-    <main className="flex min-h-full w-full flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
-      <div className="flex w-full max-w-md flex-col gap-6">
-        {backHref ? (
-          <Link
-            href={backHref}
-            className="inline-flex w-fit items-center gap-1.5 rounded-md text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <ArrowLeft className="size-4" />
-            {backLabel ?? "Back to log in"}
-          </Link>
-        ) : null}
+  const gallery = [primaryImage, ...secondaryImages];
 
-        <div className="flex flex-col items-center gap-3 text-center">
-          {showLogo ? (
-            <Image
-              src="/icon-full.png"
-              alt="Portl"
-              width={417}
-              height={599}
-              priority
-              className="h-32 w-auto rounded-2xl object-contain"
-            />
-          ) : null}
-          <h1 className="font-heading text-3xl font-bold text-ink">{title}</h1>
-          {subtitle ? (
-            <div className="text-pretty text-base text-muted-foreground">
-              {subtitle}
+  return (
+    <div className="flex min-h-screen w-full items-center justify-center bg-background p-4 sm:p-6 lg:p-8">
+      <div className="grid w-full max-w-5xl grid-cols-1 overflow-hidden rounded-xl border border-border bg-card shadow-sm lg:grid-cols-2">
+        <div className="grid h-32 grid-cols-3 gap-px bg-border lg:hidden">
+          {gallery.map((image, index) => (
+            <div key={image.src} className="relative overflow-hidden bg-muted">
+              <Image
+                src={image}
+                alt=""
+                fill
+                sizes="33vw"
+                priority={index === 0}
+                className="object-cover object-top"
+              />
             </div>
-          ) : null}
+          ))}
         </div>
 
-        <Card>
-          <CardContent className="flex flex-col gap-4">{children}</CardContent>
-        </Card>
-
-        {footer ? (
-          <div className="text-center text-sm text-muted-foreground">
-            {footer}
+        <aside className="hidden bg-border lg:block">
+          <div className="grid h-full grid-cols-3 gap-px">
+            <div className="relative col-span-2 overflow-hidden bg-muted">
+              <Image
+                src={primaryImage}
+                alt=""
+                fill
+                priority
+                sizes="20vw"
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="grid grid-rows-2 gap-px">
+              {secondaryImages.map((image) => (
+                <div key={image.src} className="relative overflow-hidden bg-muted">
+                  <Image
+                    src={image}
+                    alt=""
+                    fill
+                    sizes="10vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
-        ) : null}
+        </aside>
+
+        <div className="flex flex-col bg-card">
+          <header className="border-b border-border px-6 sm:px-10">
+            <div className="mx-auto flex w-full max-w-md items-center justify-between gap-4 py-4">
+              <Link
+                href="/"
+                className="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <Image
+                  src={brandAssets.logo}
+                  alt=""
+                  width={32}
+                  height={32}
+                  priority
+                  className="size-8 rounded-lg"
+                />
+                <span className="font-heading text-xl font-bold text-ink">
+                  {sharedContent.brandName}
+                </span>
+              </Link>
+              {backHref ? (
+                <Link
+                  href={backHref}
+                  className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  <ArrowLeft className="size-4" />
+                  {backLabel}
+                </Link>
+              ) : null}
+            </div>
+          </header>
+
+          <main className="flex flex-1 items-center justify-center px-6 py-8 sm:px-10">
+            <div className="flex w-full max-w-md flex-col gap-6">
+              <div className="flex flex-col gap-2">
+                <h1 className="font-heading text-3xl font-bold text-ink">
+                  {title}
+                </h1>
+                {subtitle ? (
+                  <div className="text-pretty text-base text-muted-foreground">
+                    {subtitle}
+                  </div>
+                ) : null}
+              </div>
+
+              {children}
+
+              {footer ? (
+                <div className="text-sm text-muted-foreground">{footer}</div>
+              ) : null}
+            </div>
+          </main>
+        </div>
       </div>
-    </main>
+    </div>
   );
 }

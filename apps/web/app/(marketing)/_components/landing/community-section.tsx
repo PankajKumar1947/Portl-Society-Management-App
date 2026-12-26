@@ -2,6 +2,7 @@ import Image from "next/image";
 import { BarChart3, Megaphone, MessagesSquare } from "lucide-react";
 import { communitySectionContent } from "@/content/landing";
 import { SectionHeading } from "./section-heading";
+import { illustrations } from "@/lib/assets";
 
 const featureIcons = {
   notices: Megaphone,
@@ -20,7 +21,7 @@ export function CommunitySection() {
           />
           <div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-card/80 bg-card shadow-2xl">
             <Image
-              src="/images/notice-board.png"
+              src={illustrations.noticesAndPolls}
               alt={communitySectionContent.imageAlt}
               fill
               sizes="(min-width: 1024px) 420px, (min-width: 640px) 60vw, 90vw"

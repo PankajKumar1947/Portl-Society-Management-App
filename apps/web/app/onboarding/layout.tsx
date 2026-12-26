@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { AuthLoading } from "@/app/(auth)/_components/auth-loading";
-import { OnboardingGuard } from "@/app/(auth)/_components/onboarding-guard";
+import { AuthLoading } from "@/components/auth/auth-loading";
+import { OnboardingGuard } from "./_components/onboarding-guard";
 
 export const metadata: Metadata = {
-  title: `${"portl"} · ${"Set up society"}`,
+  title: "Set up society · portl",
+  description:
+    "Register your society or apartment community and get your joining code on Portl.",
 };
 
 export default function OnboardingLayout({

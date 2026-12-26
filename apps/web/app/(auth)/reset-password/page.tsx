@@ -1,37 +1,36 @@
-"use client";
-
-import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import { AuthLoading } from "../_components/auth-loading";
+import type { Metadata } from "next";
 import { AuthShell } from "../_components/auth-shell";
 import { ResetPasswordForm } from "../_components/reset-password-form";
+import { illustrations } from "@/lib/assets";
 
-function ResetPasswordHeading() {
-  const email = useSearchParams().get("email");
-  return (
-    <>
-      <p>Enter the 6-digit code sent to</p>
-      <p className="font-semibold text-ink">
-        {email ?? "Email address"}
-      </p>
-    </>
-  );
-}
+export const metadata: Metadata = {
+  title: "Reset password · portl",
+  description:
+    "Enter your verification code to set a new password for your Portl account.",
+};
 
-export default function ResetPasswordPage() {
+export default async function ResetPasswordPage({
+  searchParams,
+}: PageProps<"/reset-password">) {
+  const { email } = await searchParams;
+  const emailValue = typeof email === "string" ? email : null;
+
   return (
     <AuthShell
+      primaryImage={illustrations.residentHome}
+      secondaryImages={[illustrations.noticesAndPolls, illustrations.gateCheck]}
       title="Reset password"
       subtitle={
-        <Suspense fallback={null}>
-          <ResetPasswordHeading />
-        </Suspense>
+        <>
+          <p>Enter the 6-digit code sent to</p>
+          <p className="font-semibold text-ink">
+            {emailValue ?? "Email address"}
+          </p>
+        </>
       }
       backHref="/login"
     >
-      <Suspense fallback={<AuthLoading />}>
-        <ResetPasswordForm />
-      </Suspense>
+      <ResetPasswordForm email={emailValue} />
     </AuthShell>
   );
 }

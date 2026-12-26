@@ -14,6 +14,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { featuresContent } from "@/content/landing";
 import { FeatureCard } from "./feature-card";
 import { SectionHeading } from "./section-heading";
+import { illustrations } from "@/lib/assets";
 
 const residentTileIcons = {
   visitors: Smartphone,
@@ -101,7 +102,7 @@ export function ModuleGrid() {
           >
             <div className="relative h-40 overflow-hidden rounded-2xl bg-muted">
               <Image
-                src="/images/security-guard.png"
+                src={illustrations.gateCheck}
                 alt={featuresContent.guard.imageAlt}
                 fill
                 sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"

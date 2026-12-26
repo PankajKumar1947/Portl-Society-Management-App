@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { useAuth } from "@/components/providers/auth-provider";
 import { getHomeHrefForRole } from "@/lib/acl";
-import { AuthLoading } from "./auth-loading";
+import { AuthLoading } from "@/components/auth/auth-loading";
 
 export function OnboardingGuard({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isLoading, isSocietyCreated, user } = useAuth();

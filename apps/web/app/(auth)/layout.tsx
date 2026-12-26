@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { AuthLoading } from "./_components/auth-loading";
+import { AuthLoading } from "@/components/auth/auth-loading";
 import { GuestGuard } from "./_components/guest-guard";
 
 export const metadata: Metadata = {
-  title: `${"portl"} · Account`,
+  title: "Account · portl",
+  description: "Sign in or create a Portl account for your society.",
 };
 
 export default function AuthLayout({

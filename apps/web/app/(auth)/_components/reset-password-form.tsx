@@ -2,7 +2,7 @@
 
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { resetPasswordSchema, type ResetPasswordBody } from "@repo/schema";
 import { useResetPassword } from "@repo/operations";
@@ -10,9 +10,8 @@ import { FormInput, FormOtp } from "@/components/form";
 import { Button } from "@/components/ui/button";
 import { ResendCode } from "./resend-code";
 
-export function ResetPasswordForm() {
+export function ResetPasswordForm({ email }: { email: string | null }) {
   const router = useRouter();
-  const email = useSearchParams().get("email");
   const { mutate: resetPassword, isPending } = useResetPassword();
 
   const methods = useForm<ResetPasswordBody>({

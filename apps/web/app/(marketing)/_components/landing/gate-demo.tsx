@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { gateDemoContent } from "@/content/landing";
+import { illustrations } from "@/lib/assets";
 
 type GateStatus = "pending" | "approved" | "denied";
 
@@ -32,7 +33,7 @@ export function GateDemo() {
 
       <div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-card/80 bg-card shadow-2xl">
         <Image
-          src="/images/community-splash.png"
+          src={illustrations.residentHome}
           alt={gateDemoContent.imageAlt}
           fill
           priority

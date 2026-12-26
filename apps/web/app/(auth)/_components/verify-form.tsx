@@ -2,7 +2,7 @@
 
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { otpSchema, type OtpBody } from "@repo/schema";
 import { useVerifyOtp } from "@repo/operations";
 import { FormOtp } from "@/components/form";
@@ -11,10 +11,8 @@ import { Button } from "@/components/ui/button";
 import { getHomeHrefForRole } from "@/lib/acl";
 import { ResendCode } from "./resend-code";
 
-export function VerifyForm() {
+export function VerifyForm({ email }: { email: string | null }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const email = searchParams.get("email");
   const { signIn } = useAuth();
   const { mutate: verifyOtp, isPending } = useVerifyOtp();
 

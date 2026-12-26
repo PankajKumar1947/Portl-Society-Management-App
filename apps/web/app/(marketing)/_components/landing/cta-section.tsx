@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ctaSectionContent, sharedContent } from "@/content/landing";
+import { brandAssets, illustrations } from "@/lib/assets";
 
 export function CtaSection() {
   return (
@@ -20,7 +21,7 @@ export function CtaSection() {
           <div>
             <div className="flex items-center gap-3">
               <Image
-                src="/logo.png"
+                src={brandAssets.logo}
                 alt=""
                 width={56}
                 height={56}
@@ -73,7 +74,7 @@ export function CtaSection() {
           <div className="mx-auto w-full max-w-70 lg:justify-self-end">
             <div className="relative aspect-4/5 rotate-2 overflow-hidden rounded-3xl border-4 border-card/50 bg-background shadow-2xl">
               <Image
-                src="/images/get-start-splash.png"
+                src={illustrations.brandSplash}
                 alt={ctaSectionContent.imageAlt}
                 fill
                 sizes="(min-width: 1024px) 280px, 60vw"
