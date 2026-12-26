@@ -17,6 +17,7 @@ export type SidebarIconName =
   | "residents"
   | "guards"
   | "visitors"
+  | "gateLogs"
   | "amenities"
   | "notices"
   | "polls"
@@ -82,6 +83,12 @@ export const dashboardContent = {
         title: "Visitors",
         url: "/visitors",
         iconName: "visitors",
+        resource: AclResource.VISITORS,
+      },
+      {
+        title: "Gate Logs",
+        url: "/visitors/logs",
+        iconName: "gateLogs",
         resource: AclResource.VISITORS,
       },
       {

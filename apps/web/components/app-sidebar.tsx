@@ -10,6 +10,7 @@ import {
   CalendarCheckIcon,
   CircleHelpIcon,
   CommandIcon,
+  FileTextIcon,
   LayoutDashboardIcon,
   LifeBuoyIcon,
   MegaphoneIcon,
@@ -49,6 +50,7 @@ const sidebarIcons: Record<SidebarIconName, React.ReactNode> = {
   residents: <UsersIcon />,
   guards: <ShieldCheckIcon />,
   visitors: <UserCheckIcon />,
+  gateLogs: <FileTextIcon />,
   amenities: <CalendarCheckIcon />,
   notices: <MegaphoneIcon />,
   polls: <VoteIcon />,
@@ -78,7 +80,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         icon: sidebarIcons[item.iconName],
         isActive:
           pathname === item.url ||
-          (item.url !== "/dashboard" && pathname.startsWith(`${item.url}/`)),
+          (item.url !== "/dashboard" &&
+            pathname.startsWith(`${item.url}/`) &&
+            !items.some(
+              (other) =>
+                other.url !== item.url &&
+                other.url.length > item.url.length &&
+                (pathname === other.url ||
+                  pathname.startsWith(`${other.url}/`)),
+            )),
       }));
 
   const fullName = user

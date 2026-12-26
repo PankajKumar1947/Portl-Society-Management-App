@@ -65,6 +65,9 @@ function formatSegmentLabel(
   if (prevSegment === "guards") {
     return isLast ? "Guard Details" : "Guard";
   }
+  if (prevSegment === "visitors") {
+    return isLast ? "Visitor Pass" : "Visitor";
+  }
   if (isLast) {
     return "Details";
   }
