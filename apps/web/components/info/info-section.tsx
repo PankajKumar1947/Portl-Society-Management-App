@@ -74,7 +74,11 @@ export function InfoSection({
       <CardContent className={cn("flex flex-col", contentClassName)}>
         {children}
       </CardContent>
-      {footer ? <CardFooter>{footer}</CardFooter> : null}
+      {footer ? (
+        <CardFooter className="mt-auto justify-end border-t-0 bg-transparent pt-0">
+          {footer}
+        </CardFooter>
+      ) : null}
     </Card>
   );
 }

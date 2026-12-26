@@ -64,6 +64,15 @@ export function FormInput({
                 placeholder={placeholder}
                 type={inputType}
                 {...field}
+                value={field.value ?? ""}
+                onChange={(event) => {
+                  if (type === "number") {
+                    const raw = event.target.value;
+                    field.onChange(raw === "" ? undefined : Number(raw));
+                    return;
+                  }
+                  field.onChange(event);
+                }}
                 {...props}
                 className={cn(
                   startIcon && "pl-9",

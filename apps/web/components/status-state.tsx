@@ -63,7 +63,7 @@ export function StatusStateCard({
 }) {
   return (
     <Card>
-      <CardHeader className="items-center text-center">
+      <CardHeader className="flex flex-col items-center text-center">
         <div className="mb-2 flex size-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
           <AlertCircleIcon className="size-6" />
         </div>
