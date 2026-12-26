@@ -1,3 +1,5 @@
+import { AclResource, type AclResourceName } from "@repo/schema";
+
 export type DashboardCardItem = {
   id: string;
   label: string;
@@ -8,66 +10,137 @@ export type DashboardCardItem = {
   detail: string;
 };
 
+export type SidebarIconName =
+  | "dashboard"
+  | "society"
+  | "towers"
+  | "residents"
+  | "guards"
+  | "visitors"
+  | "amenities"
+  | "notices"
+  | "polls"
+  | "socials"
+  | "helpdesk"
+  | "complaints"
+  | "notifications"
+  | "settings"
+  | "support";
+
 export type DashboardNavItem = {
   title: string;
   url: string;
-  iconName:
-    | "dashboard"
-    | "lifecycle"
-    | "analytics"
-    | "projects"
-    | "team"
-    | "settings"
-    | "help"
-    | "search";
-};
-
-export type DashboardDocumentItem = {
-  name: string;
-  url: string;
-  iconName: "database" | "reports" | "word";
+  iconName: SidebarIconName;
+  resource?: AclResourceName;
 };
 
 export const dashboardContent = {
   headerTitle: "Dashboard",
   sidebar: {
     brandHref: "/dashboard",
-    quickCreateLabel: "Quick Create",
-    inboxLabel: "Inbox",
-    documentsLabel: "Documents",
-    moreLabel: "More",
-    documentActions: {
-      moreSrLabel: "More",
-      openLabel: "Open",
-      shareLabel: "Share",
-      deleteLabel: "Delete",
-    },
+    mainLabel: "Operations",
+    communityLabel: "Community",
     userMenu: {
       guestName: "Guest",
       guestEmail: "guest@portl.local",
       fallbackInitials: "PT",
-      accountLabel: "Account",
-      billingLabel: "Billing",
+      accountLabel: "Profile",
+      accountHref: "/profile",
       notificationsLabel: "Notifications",
+      notificationsHref: "/notifications",
+      settingsLabel: "Settings",
+      settingsHref: "/profile/settings",
       signOutLabel: "Sign out",
     },
     navMain: [
       { title: "Dashboard", url: "/dashboard", iconName: "dashboard" },
-      { title: "Lifecycle", url: "#lifecycle", iconName: "lifecycle" },
-      { title: "Analytics", url: "#analytics", iconName: "analytics" },
-      { title: "Projects", url: "#projects", iconName: "projects" },
-      { title: "Team", url: "#team", iconName: "team" },
+      {
+        title: "Society",
+        url: "/society",
+        iconName: "society",
+        resource: AclResource.SOCIETY,
+      },
+      {
+        title: "Towers",
+        url: "/towers",
+        iconName: "towers",
+        resource: AclResource.TOWERS,
+      },
+      {
+        title: "Residents",
+        url: "/residents",
+        iconName: "residents",
+        resource: AclResource.RESIDENTS,
+      },
+      {
+        title: "Guards",
+        url: "/guards",
+        iconName: "guards",
+        resource: AclResource.GUARDS,
+      },
+      {
+        title: "Visitors",
+        url: "/visitors",
+        iconName: "visitors",
+        resource: AclResource.VISITORS,
+      },
+      {
+        title: "Amenities",
+        url: "/amenities",
+        iconName: "amenities",
+        resource: AclResource.AMENITIES,
+      },
+    ] satisfies DashboardNavItem[],
+    navCommunity: [
+      {
+        title: "Notices",
+        url: "/notices",
+        iconName: "notices",
+        resource: AclResource.NOTICES,
+      },
+      {
+        title: "Polls",
+        url: "/polls",
+        iconName: "polls",
+        resource: AclResource.POLLS,
+      },
+      {
+        title: "Socials",
+        url: "/socials",
+        iconName: "socials",
+        resource: AclResource.SOCIALS,
+      },
+      {
+        title: "Helpdesk",
+        url: "/helpdesk",
+        iconName: "helpdesk",
+        resource: AclResource.HELPDESK_TICKETS,
+      },
+      {
+        title: "Complaints",
+        url: "/complaints",
+        iconName: "complaints",
+        resource: AclResource.COMPLAINTS,
+      },
     ] satisfies DashboardNavItem[],
     navSecondary: [
-      { title: "Settings", url: "#settings", iconName: "settings" },
-      { title: "Get Help", url: "#help", iconName: "help" },
-      { title: "Search", url: "#search", iconName: "search" },
+      {
+        title: "Notifications",
+        url: "/notifications",
+        iconName: "notifications",
+        resource: AclResource.NOTIFICATIONS,
+      },
+      {
+        title: "Settings",
+        url: "/profile/settings",
+        iconName: "settings",
+      },
+      {
+        title: "Support",
+        url: "/profile/support",
+        iconName: "support",
+      },
     ] satisfies DashboardNavItem[],
-    documents: [
-      { name: "Data Library", url: "#data-library", iconName: "database" },
-      { name: "Reports", url: "#reports", iconName: "reports" },
-      { name: "Word Assistant", url: "#word-assistant", iconName: "word" },
-    ] satisfies DashboardDocumentItem[],
   },
   cards: [
     {

@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import {
   BellIcon,
   CircleUserRoundIcon,
-  CreditCardIcon,
   EllipsisVerticalIcon,
   LogOutIcon,
+  Settings2Icon,
 } from "lucide-react";
 import {
   Avatar,
@@ -41,8 +42,11 @@ export function NavUser({
   };
   labels: {
     accountLabel: string;
-    billingLabel: string;
+    accountHref: string;
     notificationsLabel: string;
+    notificationsHref: string;
+    settingsLabel: string;
+    settingsHref: string;
     signOutLabel: string;
   };
   onSignOut: () => void;
@@ -101,17 +105,19 @@ export function NavUser({
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem>
+              <DropdownMenuItem render={<Link href={labels.accountHref} />}>
                 <CircleUserRoundIcon />
                 {labels.accountLabel}
               </DropdownMenuItem>
-              <DropdownMenuItem>
-                <CreditCardIcon />
-                {labels.billingLabel}
-              </DropdownMenuItem>
-              <DropdownMenuItem>
+              <DropdownMenuItem
+                render={<Link href={labels.notificationsHref} />}
+              >
                 <BellIcon />
                 {labels.notificationsLabel}
+              </DropdownMenuItem>
+              <DropdownMenuItem render={<Link href={labels.settingsHref} />}>
+                <Settings2Icon />
+                {labels.settingsLabel}
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />

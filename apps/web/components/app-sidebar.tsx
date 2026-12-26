@@ -2,21 +2,25 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
-  ChartBarIcon,
+  BellIcon,
+  Building2Icon,
+  BuildingIcon,
+  CalendarCheckIcon,
   CircleHelpIcon,
   CommandIcon,
-  DatabaseIcon,
-  FileChartColumnIcon,
-  FileIcon,
-  FolderIcon,
   LayoutDashboardIcon,
-  ListIcon,
-  SearchIcon,
+  LifeBuoyIcon,
+  MegaphoneIcon,
+  MessageSquareIcon,
   Settings2Icon,
+  ShieldAlertIcon,
+  ShieldCheckIcon,
+  UserCheckIcon,
   UsersIcon,
+  VoteIcon,
 } from "lucide-react";
-import { NavDocuments } from "@/components/nav-documents";
 import { NavMain } from "@/components/nav-main";
 import { NavSecondary } from "@/components/nav-secondary";
 import { NavUser } from "@/components/nav-user";
@@ -32,32 +36,50 @@ import {
 } from "@/components/ui/sidebar";
 import {
   dashboardContent,
-  type DashboardDocumentItem,
   type DashboardNavItem,
+  type SidebarIconName,
 } from "@/content/dashboard";
 import { sharedContent } from "@/content/landing";
+import { useAppAccessControl } from "@/hooks/use-app-access-control";
 
-const navIcons: Record<DashboardNavItem["iconName"], React.ReactNode> = {
+const sidebarIcons: Record<SidebarIconName, React.ReactNode> = {
   dashboard: <LayoutDashboardIcon />,
-  lifecycle: <ListIcon />,
-  analytics: <ChartBarIcon />,
-  projects: <FolderIcon />,
-  team: <UsersIcon />,
+  society: <Building2Icon />,
+  towers: <BuildingIcon />,
+  residents: <UsersIcon />,
+  guards: <ShieldCheckIcon />,
+  visitors: <UserCheckIcon />,
+  amenities: <CalendarCheckIcon />,
+  notices: <MegaphoneIcon />,
+  polls: <VoteIcon />,
+  socials: <MessageSquareIcon />,
+  helpdesk: <LifeBuoyIcon />,
+  complaints: <ShieldAlertIcon />,
+  notifications: <BellIcon />,
   settings: <Settings2Icon />,
-  help: <CircleHelpIcon />,
-  search: <SearchIcon />,
+  support: <CircleHelpIcon />,
 };
 
-const documentIcons: Record<DashboardDocumentItem["iconName"], React.ReactNode> =
-  {
-    database: <DatabaseIcon />,
-    reports: <FileChartColumnIcon />,
-    word: <FileIcon />,
-  };
-
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const pathname = usePathname();
   const { user, signOut } = useAuth();
+  const { isLoading: isAclLoading, can } = useAppAccessControl();
   const { sidebar } = dashboardContent;
+
+  const mapNavItems = (items: readonly DashboardNavItem[]) =>
+    items
+      .filter(
+        (item) =>
+          !item.resource || isAclLoading || can(item.resource, "view"),
+      )
+      .map((item) => ({
+        title: item.title,
+        url: item.url,
+        icon: sidebarIcons[item.iconName],
+        isActive:
+          pathname === item.url ||
+          (item.url !== "/dashboard" && pathname.startsWith(`${item.url}/`)),
+      }));
 
   const fullName = user
     ? `${user.firstName} ${user.lastName}`.trim()
@@ -86,30 +108,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain
-          quickCreateLabel={sidebar.quickCreateLabel}
-          inboxLabel={sidebar.inboxLabel}
-          items={sidebar.navMain.map((item) => ({
-            title: item.title,
-            url: item.url,
-            icon: navIcons[item.iconName],
-          }))}
+          label={sidebar.mainLabel}
+          items={mapNavItems(sidebar.navMain)}
         />
-        <NavDocuments
-          label={sidebar.documentsLabel}
-          moreLabel={sidebar.moreLabel}
-          actions={sidebar.documentActions}
-          items={sidebar.documents.map((item) => ({
-            name: item.name,
-            url: item.url,
-            icon: documentIcons[item.iconName],
-          }))}
+        <NavMain
+          label={sidebar.communityLabel}
+          items={mapNavItems(sidebar.navCommunity)}
         />
         <NavSecondary
-          items={sidebar.navSecondary.map((item) => ({
-            title: item.title,
-            url: item.url,
-            icon: navIcons[item.iconName],
-          }))}
+          items={mapNavItems(sidebar.navSecondary)}
           className="mt-auto"
         />
       </SidebarContent>

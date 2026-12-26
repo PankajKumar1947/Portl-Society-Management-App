@@ -4,7 +4,7 @@
 
 - No excess eyebrows.
 - Avoid excess uppercase, italics, and custom leading/tracking — they look AI-generated.
-- Never hardcode copy or colours in components. Use semantic tokens (primary, secondary, etc.).
+- Never hardcode colours in components; use semantic tokens (primary, secondary, etc.). Keep marketing and shared navigation copy in `content/`; module-specific CRUD labels and placeholders can live inline in components.
 - Never hardcode text sizes. Use the type scale (`sm`, `base`, `lg`, …); never smaller than `sm`.
 - Use canonical Tailwind classes. Never use arbitrary values when a canonical utility exists (e.g. `aspect-4/5` not `aspect-[4/5]`, `bg-linear-to-t` not `bg-gradient-to-t`, `border-8` not `border-[32px]`, `max-w-105` not `max-w-[420px]`). Avoids editor `tailwindcss/suggestCanonicalClasses` warnings.
 
