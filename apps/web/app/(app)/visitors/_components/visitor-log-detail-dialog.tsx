@@ -40,6 +40,7 @@ export function VisitorLogDetailDialog({
           <Button
             variant="outline"
             size="sm"
+            nativeButton={false}
             onClick={() => onOpenChange(false)}
             render={<Link href={`/visitors/${log.logId}`} />}
           >

@@ -5,8 +5,6 @@ import { DataTable as DashboardDataTable } from "./_components/dashboard-data-ta
 import { SectionCards } from "./_components/section-cards";
 import { SessionOverview } from "./_components/session-overview";
 
-export const instant = false;
-
 export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">

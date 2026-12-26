@@ -25,7 +25,7 @@ export function BookAmenityDialog({
   onOpenChange: (open: boolean) => void;
   amenity: AmenityData;
 }) {
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
   const [attendeesCount, setAttendeesCount] = useState(1);
 
@@ -35,14 +35,14 @@ export function BookAmenityDialog({
   );
   const { mutate: createBooking, isPending } = useCreateAmenityBooking();
 
-  const dayOfWeek = selectedDate.getDay();
+  const dayOfWeek = selectedDate?.getDay() ?? 0;
   const operatingHour = useMemo(
     () => amenity.openHours?.find((oh) => oh.dayOfWeek === dayOfWeek),
     [amenity.openHours, dayOfWeek],
   );
 
   const slots = useMemo(() => {
-    if (!operatingHour || operatingHour.isClosed) return [];
+    if (!selectedDate || !operatingHour || operatingHour.isClosed) return [];
 
     const result: {
       id: string;
@@ -142,7 +142,11 @@ export function BookAmenityDialog({
                 setSelectedSlotId(null);
               }
             }}
-            disabled={{ before: new Date(new Date().setHours(0, 0, 0, 0)) }}
+            disabled={
+              open
+                ? { before: new Date(new Date().setHours(0, 0, 0, 0)) }
+                : undefined
+            }
           />
         </div>
 

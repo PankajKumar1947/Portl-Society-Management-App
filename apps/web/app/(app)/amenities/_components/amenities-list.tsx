@@ -185,6 +185,7 @@ export function AmenitiesList() {
           <Button
             variant="outline"
             size="sm"
+            nativeButton={false}
             render={<Link href="/amenities/bookings" />}
           >
             <CalendarClockIcon className="size-4" />
@@ -287,6 +288,7 @@ export function AmenitiesList() {
                   <Button
                     variant="outline"
                     size="sm"
+                    nativeButton={false}
                     render={<Link href={`/amenities/${amenity.amenityId}`} />}
                   >
                     <span>View details</span>

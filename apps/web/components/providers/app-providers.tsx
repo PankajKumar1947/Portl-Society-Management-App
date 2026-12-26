@@ -7,10 +7,10 @@ import { AuthProvider, useAuth } from "./auth-provider";
 
 function AccessControlGate({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();
-  return isAuthenticated ? (
-    <AccessControlProvider>{children}</AccessControlProvider>
-  ) : (
-    children
+  return (
+    <AccessControlProvider enabled={isAuthenticated}>
+      {children}
+    </AccessControlProvider>
   );
 }
 

@@ -82,7 +82,7 @@ export function CreateResidentDialog({
       residentType: "FAMILY",
       towerId: "",
       flatId: "",
-      moveInDate: new Date().toISOString().slice(0, 10),
+      moveInDate: "",
       ownershipStatus: "OWNER",
       isPrimary: true,
       docType: "NONE",
@@ -116,7 +116,7 @@ export function CreateResidentDialog({
       residentType: "FAMILY",
       towerId: "",
       flatId: "",
-      moveInDate: new Date().toISOString().slice(0, 10),
+      moveInDate: "",
       ownershipStatus: "OWNER",
       isPrimary: true,
       docType: "NONE",
@@ -126,7 +126,12 @@ export function CreateResidentDialog({
   };
 
   const handleDialogOpenChange = (nextOpen: boolean) => {
-    if (!nextOpen) {
+    if (nextOpen) {
+      allotmentForm.setValue(
+        "moveInDate",
+        new Date().toISOString().slice(0, 10),
+      );
+    } else {
       resetAll();
     }
     onOpenChange(nextOpen);

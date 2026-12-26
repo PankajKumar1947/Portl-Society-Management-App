@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { AuthLoading } from "@/components/auth/auth-loading";
-import { GuestGuard } from "./_components/guest-guard";
 
 export const metadata: Metadata = {
   title: "Account · portl",
@@ -13,9 +12,5 @@ export default function AuthLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <Suspense fallback={<AuthLoading />}>
-      <GuestGuard>{children}</GuestGuard>
-    </Suspense>
-  );
+  return <Suspense fallback={<AuthLoading />}>{children}</Suspense>;
 }

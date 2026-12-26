@@ -166,6 +166,7 @@ export function VisitorScanDialog({
               <Button
                 variant="outline"
                 size="sm"
+                nativeButton={false}
                 onClick={() => handleOpenChange(false)}
                 render={<Link href={`/visitors/${result.logId}`} />}
               >

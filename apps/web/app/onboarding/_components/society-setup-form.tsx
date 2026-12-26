@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FormProvider, useForm, type FieldErrors, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
@@ -75,7 +75,7 @@ export function SocietySetupForm() {
       primaryContactName: "",
       primaryContactNumber: "",
       primaryContactEmail: "",
-      establishedYear: new Date().getFullYear(),
+      establishedYear: ESTABLISHED_YEAR_OPTIONS[0]?.value ?? 2026,
       addressLine: "",
       city: "",
       state: "",
@@ -90,6 +90,12 @@ export function SocietySetupForm() {
       status: "open",
     },
   });
+
+  useEffect(() => {
+    if (!methods.getFieldState("establishedYear").isDirty) {
+      methods.setValue("establishedYear", new Date().getFullYear());
+    }
+  }, [methods]);
 
   const onSubmit = (data: CreateSocietyBody) => {
     createSociety(data, {

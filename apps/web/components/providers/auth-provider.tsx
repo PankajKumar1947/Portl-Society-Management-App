@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
@@ -49,6 +50,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const isBootstrapping = useRef(true);
   const queryClient = useQueryClient();
+  const router = useRouter();
 
   const signOut = useCallback(() => {
     clearAuthStorage();
@@ -58,7 +60,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsAuthenticated(false);
     setIsSocietyCreated(false);
     setUser(null);
-  }, [queryClient]);
+    if (
+      typeof window !== "undefined" &&
+      window.location.pathname !== "/" &&
+      !window.location.pathname.startsWith("/login") &&
+      !window.location.pathname.startsWith("/register") &&
+      !window.location.pathname.startsWith("/verify") &&
+      !window.location.pathname.startsWith("/forgot-password") &&
+      !window.location.pathname.startsWith("/reset-password")
+    ) {
+      router.replace("/login");
+    }
+  }, [queryClient, router]);
 
   const signIn = useCallback(
     async (

@@ -12,12 +12,16 @@ interface AccessControlContextType {
 
 const AccessControlContext = createContext<AccessControlContextType | undefined>(undefined);
 
-export const AccessControlProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const AccessControlProvider: React.FC<{
+  children: React.ReactNode;
+  enabled?: boolean;
+}> = ({ children, enabled = true }) => {
   const { data, isLoading } = useQuery({
     queryKey: aclQueries.get.key,
     queryFn: getAcl,
     select: (response: AclResponse) => response.data,
     staleTime: Infinity,
+    enabled,
   });
 
   return (

@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { AuthLoading } from "@/components/auth/auth-loading";
-import { OnboardingGuard } from "./_components/onboarding-guard";
 
 export const metadata: Metadata = {
   title: "Set up society · portl",
@@ -14,9 +13,5 @@ export default function OnboardingLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <Suspense fallback={<AuthLoading />}>
-      <OnboardingGuard>{children}</OnboardingGuard>
-    </Suspense>
-  );
+  return <Suspense fallback={<AuthLoading />}>{children}</Suspense>;
 }

@@ -149,6 +149,7 @@ export function getVisitorsColumns({
             <Button
               variant="ghost"
               size="icon-sm"
+              nativeButton={false}
               aria-label={`View ${visitor.name}`}
               render={<Link href={`/visitors/${visitor.logId}`} />}
             >

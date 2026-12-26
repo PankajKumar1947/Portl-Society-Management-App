@@ -159,6 +159,7 @@ export function TowersList() {
                 <Button
                   variant="outline"
                   size="sm"
+                  nativeButton={false}
                   render={<Link href={`/towers/${tower.towerId}`} />}
                 >
                   <span>View flats</span>

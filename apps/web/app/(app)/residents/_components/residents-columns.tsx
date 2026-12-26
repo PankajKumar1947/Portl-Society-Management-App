@@ -136,6 +136,7 @@ export function getResidentsColumns({
             <Button
               variant="ghost"
               size="icon-sm"
+              nativeButton={false}
               aria-label={`View ${fullName}`}
               render={<Link href={`/residents/${resident.residentId}`} />}
             >

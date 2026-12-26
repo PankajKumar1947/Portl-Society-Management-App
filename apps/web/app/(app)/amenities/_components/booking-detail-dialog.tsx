@@ -55,6 +55,7 @@ export function BookingDetailDialog({
             <Button
               variant="outline"
               size="sm"
+              nativeButton={false}
               onClick={() => onOpenChange(false)}
               render={<Link href={`/amenities/${booking.amenityId}`} />}
             >

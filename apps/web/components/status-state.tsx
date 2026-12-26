@@ -74,7 +74,11 @@ export function StatusStateCard({
         {actionLabel && (onAction || actionHref) ? (
           <div className="pt-1">
             {actionHref ? (
-              <Button variant="outline" render={<Link href={actionHref} />}>
+              <Button
+                variant="outline"
+                nativeButton={false}
+                render={<Link href={actionHref} />}
+              >
                 {actionLabel}
               </Button>
             ) : (

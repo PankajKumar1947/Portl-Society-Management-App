@@ -306,6 +306,7 @@ export function TowerDetail({ towerId }: { towerId: string }) {
                   <Button
                     variant="outline"
                     size="sm"
+                    nativeButton={false}
                     render={
                       <Link href={`/towers/${towerId}/flats/${flat.flatId}`} />
                     }
