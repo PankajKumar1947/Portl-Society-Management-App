@@ -29,6 +29,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   profile: "Profile",
   settings: "Settings",
   support: "Support",
+  create: "Create",
   bookings: "Bookings",
   logs: "Logs",
   scan: "Scan",
@@ -57,6 +58,9 @@ function formatSegmentLabel(
   }
   if (prevSegment === "flats") {
     return isLast ? "Flat Details" : "Flat";
+  }
+  if (prevSegment === "residents") {
+    return isLast ? "Resident Details" : "Resident";
   }
   if (isLast) {
     return "Details";

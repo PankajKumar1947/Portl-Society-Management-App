@@ -63,26 +63,28 @@ export function StatusStateCard({
 }) {
   return (
     <Card>
-      <CardHeader className="flex flex-col items-center text-center">
-        <div className="mb-2 flex size-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+      <CardContent className="flex flex-col items-center gap-3 py-6 text-center">
+        <div className="flex size-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
           <AlertCircleIcon className="size-6" />
         </div>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{description}</CardDescription>
-      </CardHeader>
-      {actionLabel && (onAction || actionHref) ? (
-        <CardContent className="flex justify-center">
-          {actionHref ? (
-            <Button variant="outline" render={<Link href={actionHref} />}>
-              {actionLabel}
-            </Button>
-          ) : (
-            <Button variant="outline" onClick={onAction}>
-              {actionLabel}
-            </Button>
-          )}
-        </CardContent>
-      ) : null}
+        <div className="flex flex-col gap-1">
+          <CardTitle>{title}</CardTitle>
+          <CardDescription>{description}</CardDescription>
+        </div>
+        {actionLabel && (onAction || actionHref) ? (
+          <div className="pt-1">
+            {actionHref ? (
+              <Button variant="outline" render={<Link href={actionHref} />}>
+                {actionLabel}
+              </Button>
+            ) : (
+              <Button variant="outline" onClick={onAction}>
+                {actionLabel}
+              </Button>
+            )}
+          </div>
+        ) : null}
+      </CardContent>
     </Card>
   );
 }

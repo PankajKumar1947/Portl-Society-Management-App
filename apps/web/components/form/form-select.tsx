@@ -54,38 +54,47 @@ export function FormSelect({
     <FormField
       control={control}
       name={name}
-      render={({ field }) => (
-        <FormItem className={cn(className)}>
-          <FormLabel>
-            {label}
-            {required ? <span className="text-destructive">*</span> : null}
-          </FormLabel>
-          <Select<string>
-            value={formatValue ? formatValue(field.value) : (field.value ?? "")}
-            onValueChange={(value) => {
-              if (value !== null) {
-                field.onChange(parseValue ? parseValue(value) : value);
-              }
-            }}
-            disabled={disabled}
-          >
-            <FormControl>
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder={placeholder} />
-              </SelectTrigger>
-            </FormControl>
-            <SelectContent>
-              {options.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {description ? <FormDescription>{description}</FormDescription> : null}
-          <FormMessage />
-        </FormItem>
-      )}
+      render={({ field }) => {
+        const stringValue = formatValue
+          ? formatValue(field.value)
+          : (field.value ?? "");
+
+        return (
+          <FormItem className={cn(className)}>
+            <FormLabel>
+              {label}
+              {required ? <span className="text-destructive">*</span> : null}
+            </FormLabel>
+            <Select<string>
+              items={options}
+              value={stringValue === "" ? null : stringValue}
+              onValueChange={(value) => {
+                if (value !== null) {
+                  field.onChange(parseValue ? parseValue(value) : value);
+                }
+              }}
+              disabled={disabled}
+            >
+              <FormControl>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder={placeholder} />
+                </SelectTrigger>
+              </FormControl>
+              <SelectContent>
+                {options.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            {description ? (
+              <FormDescription>{description}</FormDescription>
+            ) : null}
+            <FormMessage />
+          </FormItem>
+        );
+      }}
     />
   );
 }

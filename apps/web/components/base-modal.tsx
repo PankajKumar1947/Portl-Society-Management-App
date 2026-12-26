@@ -33,10 +33,11 @@ export type BaseModalProps = {
   trigger?: React.ReactElement;
   title: string;
   description?: string;
+  icon?: React.ReactNode;
   showCloseButton?: boolean;
   footer?: React.ReactNode;
   className?: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 } & VariantProps<typeof baseModalVariants>;
 
 export function BaseModal({
@@ -45,6 +46,7 @@ export function BaseModal({
   trigger,
   title,
   description,
+  icon,
   size,
   showCloseButton = true,
   footer,
@@ -59,13 +61,18 @@ export function BaseModal({
         className={cn(baseModalVariants({ size }), className)}
       >
         <DialogHeader className="items-center text-center">
+          {icon ? <div className="mb-1">{icon}</div> : null}
           <DialogTitle>{title}</DialogTitle>
           {description ? (
             <DialogDescription>{description}</DialogDescription>
           ) : null}
         </DialogHeader>
-        <div className="flex flex-col gap-4">{children}</div>
-        {footer ? <DialogFooter>{footer}</DialogFooter> : null}
+        {children ? <div className="flex flex-col gap-4">{children}</div> : null}
+        {footer ? (
+          <DialogFooter className="border-t-0 bg-transparent pt-2">
+            {footer}
+          </DialogFooter>
+        ) : null}
       </DialogContent>
     </Dialog>
   );

@@ -1,7 +1,9 @@
 "use client";
 
+import { AlertCircleIcon, Trash2Icon } from "lucide-react";
 import { BaseModal } from "@/components/base-modal";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export function ConfirmModal({
   open,
@@ -24,6 +26,8 @@ export function ConfirmModal({
   isPending?: boolean;
   onConfirm: () => void;
 }) {
+  const isDestructive = variant === "destructive";
+
   return (
     <BaseModal
       open={open}
@@ -31,6 +35,22 @@ export function ConfirmModal({
       title={title}
       description={description}
       size="sm"
+      icon={
+        <div
+          className={cn(
+            "flex size-14 items-center justify-center rounded-full",
+            isDestructive
+              ? "bg-destructive/10 text-destructive"
+              : "bg-accent text-ink",
+          )}
+        >
+          {isDestructive ? (
+            <Trash2Icon className="size-7" />
+          ) : (
+            <AlertCircleIcon className="size-7" />
+          )}
+        </div>
+      }
       footer={
         <>
           <Button
@@ -51,8 +71,6 @@ export function ConfirmModal({
           </Button>
         </>
       }
-    >
-      <div />
-    </BaseModal>
+    />
   );
 }
