@@ -19,7 +19,6 @@ import {
   setRefreshToken,
 } from "@repo/api-client";
 import type { User } from "@repo/schema";
-import { authContent } from "@/content/app";
 import {
   clearAuthStorage,
   readAuthStorage,
@@ -36,7 +35,7 @@ type AuthContextValue = {
     accessToken: string,
     refreshToken: string,
     societyCreatedStatus: boolean,
-  ) => Promise<void>;
+  ) => Promise<User | null>;
   markSocietyCreated: () => void;
   signOut: () => void;
 };
@@ -78,9 +77,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       try {
         const profile = await getMe();
         setUser(profile);
-      } catch (error) {
+        return profile;
+      } catch {
         signOut();
-        throw error;
+        return null;
       }
     },
     [queryClient, signOut],
@@ -99,7 +99,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setOnAuthError(() => {
       signOut();
       if (!isBootstrapping.current) {
-        toast.error(authContent.sessionExpired);
+        toast.error("Your session has expired. Please sign in again.");
       }
     });
 

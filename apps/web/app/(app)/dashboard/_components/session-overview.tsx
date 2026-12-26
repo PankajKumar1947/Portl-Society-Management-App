@@ -14,9 +14,28 @@ import {
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/components/providers/auth-provider";
-import { aclContent, authContent, dashboardPlaceholderContent } from "@/content/app";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
 import { getRoleLabel } from "@/lib/acl";
+
+const resourceLabels: Record<AclResourceName, string> = {
+  society: "Society",
+  towers: "Towers",
+  flats: "Flats",
+  residents: "Residents",
+  familyMembers: "Family members",
+  guards: "Guards",
+  visitors: "Visitors",
+  amenities: "Amenities",
+  notices: "Notices",
+  polls: "Polls",
+  complaints: "Complaints",
+  helpdeskTickets: "Helpdesk",
+  media: "Media",
+  users: "Users",
+  socials: "Socials",
+  notifications: "Notifications",
+  vehicles: "Vehicles",
+};
 
 const monitoredResources: readonly AclResourceName[] = [
   AclResource.SOCIETY,
@@ -36,22 +55,20 @@ const monitoredResources: readonly AclResourceName[] = [
 export function SessionOverview() {
   const { user, isSocietyCreated, signOut } = useAuth();
   const { isLoading, can } = useAppAccessControl();
-  const { sessionCard, accessCard, notificationCard } =
-    dashboardPlaceholderContent;
 
-  const fullName = user ? `${user.firstName} ${user.lastName}` : sessionCard.guest;
+  const fullName = user ? `${user.firstName} ${user.lastName}` : "Guest";
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle>{sessionCard.title}</CardTitle>
-          <CardDescription>{user?.email ?? sessionCard.guest}</CardDescription>
+          <CardTitle>Session</CardTitle>
+          <CardDescription>{user?.email ?? "Guest"}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-muted-foreground">
-              {sessionCard.userLabel}
+              {"Signed in as"}
             </span>
             <span className="text-sm font-medium text-foreground">
               {fullName}
@@ -59,32 +76,32 @@ export function SessionOverview() {
           </div>
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-muted-foreground">
-              {sessionCard.roleLabel}
+              {"Role"}
             </span>
             <Badge variant="secondary">{getRoleLabel(user?.role)}</Badge>
           </div>
           <div className="flex items-center justify-between gap-4">
             <span className="text-sm text-muted-foreground">
-              {sessionCard.societyStatusLabel}
+              {"Society setup"}
             </span>
             <Badge variant={isSocietyCreated ? "default" : "outline"}>
               {isSocietyCreated
-                ? sessionCard.societyReady
-                : sessionCard.societyPending}
+                ? "Complete"
+                : "Pending"}
             </Badge>
           </div>
         </CardContent>
         <CardFooter className="justify-end">
           <Button variant="outline" onClick={signOut}>
-            {authContent.signOutLabel}
+            {"Sign out"}
           </Button>
         </CardFooter>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>{accessCard.title}</CardTitle>
-          <CardDescription>{accessCard.description}</CardDescription>
+          <CardTitle>Access control</CardTitle>
+          <CardDescription>Permissions reflect the role returned by the API.</CardDescription>
         </CardHeader>
         <CardContent>
           {isLoading ? (
@@ -103,12 +120,12 @@ export function SessionOverview() {
                     className="flex items-center justify-between gap-4"
                   >
                     <span className="text-sm text-foreground">
-                      {aclContent.resourceLabels[resource]}
+                      {resourceLabels[resource]}
                     </span>
                     <Badge variant={allowed ? "default" : "outline"}>
                       {allowed
-                        ? aclContent.status.allowed
-                        : aclContent.status.denied}
+                        ? "Allowed"
+                        : "Not allowed"}
                     </Badge>
                   </li>
                 );
@@ -120,14 +137,14 @@ export function SessionOverview() {
 
       <Card className="sm:col-span-2">
         <CardHeader>
-          <CardTitle>{notificationCard.title}</CardTitle>
-          <CardDescription>{notificationCard.description}</CardDescription>
+          <CardTitle>Notifications</CardTitle>
+          <CardDescription>API errors and confirmations appear as toasts.</CardDescription>
         </CardHeader>
         <CardFooter className="justify-start">
           <Button
-            onClick={() => toast.success(notificationCard.toastMessage)}
+            onClick={() => toast.success("Notifications are working.")}
           >
-            {notificationCard.triggerLabel}
+            {"Send a test toast"}
           </Button>
         </CardFooter>
       </Card>

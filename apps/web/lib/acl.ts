@@ -1,5 +1,11 @@
 import { UserRoles, type UserRole } from "@repo/schema";
-import { roleLabels } from "@/content/app";
+
+const roleLabels: Record<UserRole, string> = {
+  [UserRoles.SUPER_ADMIN]: "Super admin",
+  [UserRoles.ADMIN]: "Admin",
+  [UserRoles.GUARD]: "Guard",
+  [UserRoles.RESIDENTS]: "Resident",
+};
 
 const roleHomeHref: Record<UserRole, string> = {
   [UserRoles.SUPER_ADMIN]: "/dashboard",

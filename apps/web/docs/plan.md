@@ -43,12 +43,12 @@ Do this before any authenticated screen.
 
 Port mobile screens in this order:
 
-1. `login` → `/login`
-2. `register` → `/register`
-3. `verify` → `/verify`
-4. `forgot-password` → `/forgot-password`
-5. `reset-password` → `/reset-password`
-6. `setup-society` → `/onboarding/setup-society`
+- [x] 1. `login` → `/login`
+- [x] 2. `register` → `/register`
+- [x] 3. `verify` → `/verify`
+- [x] 4. `forgot-password` → `/forgot-password`
+- [x] 5. `reset-password` → `/reset-password`
+- [x] 6. `setup-society` → `/onboarding/setup-society`
 
 Notes:
 - Reuse zod schemas from `@repo/schema/auth`.

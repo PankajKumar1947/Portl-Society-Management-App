@@ -2,7 +2,6 @@
 
 import { redirect } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-import { authContent } from "@/content/app";
 import { useAuth } from "@/components/providers/auth-provider";
 
 type AuthGuardProps = {
@@ -17,7 +16,7 @@ export function AuthGuard({ children, requireSociety = false }: AuthGuardProps) 
     return (
       <div
         role="status"
-        aria-label={authContent.loading}
+        aria-label="Checking your session..."
         className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-6"
       >
         <Skeleton className="h-10 w-64" />
