@@ -19,6 +19,11 @@ async function bootstrap() {
     defaultVersion: '1',
   });
 
+  // TODO : CHANGES TO ALLOW ONLY
+  app.enableCors({
+    origin: ["http://localhost:3000"],
+  });
+
   // swagger setup
   const config = new DocumentBuilder()
     .setTitle('Portl API')
