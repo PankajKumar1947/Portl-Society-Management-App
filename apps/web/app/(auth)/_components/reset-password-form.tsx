@@ -1,28 +1,21 @@
 "use client";
 
-import { Controller, useForm } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { resetPasswordSchema, type ResetPasswordBody } from "@repo/schema";
 import { useResetPassword } from "@repo/operations";
-import { FormField } from "./form-field";
-import { OtpInput } from "./otp-input";
-import { PasswordInput } from "./password-input";
-import { ResendCode } from "./resend-code";
+import { FormInput, FormOtp } from "@/components/form";
 import { Button } from "@/components/ui/button";
+import { ResendCode } from "./resend-code";
 
 export function ResetPasswordForm() {
   const router = useRouter();
   const email = useSearchParams().get("email");
   const { mutate: resetPassword, isPending } = useResetPassword();
 
-  const {
-    control,
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<ResetPasswordBody>({
+  const methods = useForm<ResetPasswordBody>({
     resolver: zodResolver(resetPasswordSchema),
     defaultValues: {
       email: email ?? "",
@@ -45,60 +38,38 @@ export function ResetPasswordForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
-      <Controller
-        control={control}
-        name="otp"
-        render={({ field, fieldState }) => (
-          <OtpInput
-            id="reset-otp"
-            value={field.value}
-            onChange={field.onChange}
-            disabled={isPending}
-            error={fieldState.error?.message}
-          />
-        )}
-      />
-
-      <ResendCode email={email} />
-
-      <FormField
-        id="reset-password"
-        label="New password"
-        error={errors.password?.message}
+    <FormProvider {...methods}>
+      <form
+        onSubmit={methods.handleSubmit(onSubmit)}
+        className="flex flex-col gap-4"
+        noValidate
       >
-        <PasswordInput
-          id="reset-password"
+        <FormOtp name="otp" disabled={isPending} />
+
+        <ResendCode email={email} />
+
+        <FormInput
+          name="password"
+          label="New password"
+          type="password"
           autoComplete="new-password"
           placeholder="Enter your new password"
-          aria-invalid={errors.password ? true : undefined}
-          aria-describedby={errors.password ? "reset-password-error" : undefined}
-          {...register("password")}
+          required
         />
-      </FormField>
 
-      <FormField
-        id="reset-confirm-password"
-        label="Confirm password"
-        error={errors.confirmPassword?.message}
-      >
-        <PasswordInput
-          id="reset-confirm-password"
+        <FormInput
+          name="confirmPassword"
+          label="Confirm password"
+          type="password"
           autoComplete="new-password"
           placeholder="Confirm your new password"
-          aria-invalid={errors.confirmPassword ? true : undefined}
-          aria-describedby={
-            errors.confirmPassword ? "reset-confirm-password-error" : undefined
-          }
-          {...register("confirmPassword")}
+          required
         />
-      </FormField>
 
-      <Button type="submit" size="lg" disabled={isPending} className="w-full">
-        {isPending
-          ? "Resetting password..."
-          : "Reset password"}
-      </Button>
-    </form>
+        <Button type="submit" size="lg" disabled={isPending} className="w-full">
+          {isPending ? "Resetting password..." : "Reset password"}
+        </Button>
+      </form>
+    </FormProvider>
   );
 }

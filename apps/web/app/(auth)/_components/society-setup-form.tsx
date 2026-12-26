@@ -1,6 +1,6 @@
 "use client";
 
-import { Controller, useForm, type Resolver } from "react-hook-form";
+import { FormProvider, useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -9,20 +9,11 @@ import {
   ESTABLISHED_YEAR_OPTIONS,
   SOCIETY_TYPE_OPTIONS,
   type CreateSocietyBody,
-  type SocietyType,
 } from "@repo/schema";
 import { useCreateSociety } from "@repo/operations";
-import { FormField } from "./form-field";
+import { FormInput, FormSelect } from "@/components/form";
 import { useAuth } from "@/components/providers/auth-provider";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { getHomeHrefForRole } from "@/lib/acl";
 
 const establishedYearOptions = ESTABLISHED_YEAR_OPTIONS.map((option) => ({
@@ -35,12 +26,7 @@ export function SocietySetupForm() {
   const { user, markSocietyCreated } = useAuth();
   const { mutate: createSociety, isPending } = useCreateSociety();
 
-  const {
-    register,
-    control,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<CreateSocietyBody>({
+  const methods = useForm<CreateSocietyBody>({
     resolver: zodResolver(createSocietySchema) as Resolver<CreateSocietyBody>,
     defaultValues: {
       societyName: "",
@@ -77,269 +63,139 @@ export function SocietySetupForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
-      <FormField
-        id="society-name"
-        label="Society name"
-        error={errors.societyName?.message}
+    <FormProvider {...methods}>
+      <form
+        onSubmit={methods.handleSubmit(onSubmit)}
+        className="flex flex-col gap-4"
+        noValidate
       >
-        <Input
-          id="society-name"
+        <FormInput
+          name="societyName"
+          label="Society name"
           placeholder="e.g. Green Meadows Apartment"
-          aria-invalid={errors.societyName ? true : undefined}
-          {...register("societyName")}
+          required
         />
-      </FormField>
 
-      <FormField
-        id="society-type"
-        label="Society type"
-        error={errors.societyType?.message}
-      >
-        <Controller
-          control={control}
+        <FormSelect
           name="societyType"
-          render={({ field }) => (
-            <Select<string>
-              value={field.value}
-              onValueChange={(value) => {
-                if (value !== null) field.onChange(value as SocietyType);
-              }}
-            >
-              <SelectTrigger
-                id="society-type"
-                className="w-full"
-                aria-invalid={errors.societyType ? true : undefined}
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {SOCIETY_TYPE_OPTIONS.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          )}
+          label="Society type"
+          options={SOCIETY_TYPE_OPTIONS}
+          required
         />
-      </FormField>
 
-      <FormField
-        id="primary-contact-name"
-        label="Primary contact name"
-        error={errors.primaryContactName?.message}
-      >
-        <Input
-          id="primary-contact-name"
+        <FormInput
+          name="primaryContactName"
+          label="Primary contact name"
           placeholder="e.g. John Doe (Society President)"
-          aria-invalid={errors.primaryContactName ? true : undefined}
-          {...register("primaryContactName")}
+          required
         />
-      </FormField>
 
-      <FormField
-        id="primary-contact-number"
-        label="Primary contact number"
-        error={errors.primaryContactNumber?.message}
-      >
-        <Input
-          id="primary-contact-number"
+        <FormInput
+          name="primaryContactNumber"
+          label="Primary contact number"
           type="tel"
           inputMode="numeric"
           placeholder="Enter 10-digit number"
-          aria-invalid={errors.primaryContactNumber ? true : undefined}
-          {...register("primaryContactNumber")}
+          required
         />
-      </FormField>
 
-      <FormField
-        id="primary-contact-email"
-        label="Primary contact email"
-        error={errors.primaryContactEmail?.message}
-      >
-        <Input
-          id="primary-contact-email"
+        <FormInput
+          name="primaryContactEmail"
+          label="Primary contact email"
           type="email"
           placeholder="e.g. society@domain.com"
-          aria-invalid={errors.primaryContactEmail ? true : undefined}
-          {...register("primaryContactEmail")}
+          required
         />
-      </FormField>
 
-      <FormField
-        id="established-year"
-        label="Established year"
-        error={errors.establishedYear?.message}
-      >
-        <Controller
-          control={control}
+        <FormSelect
           name="establishedYear"
-          render={({ field }) => (
-            <Select<string>
-              value={field.value ? String(field.value) : ""}
-              onValueChange={(value) => {
-                if (value !== null) field.onChange(Number(value));
-              }}
-            >
-              <SelectTrigger
-                id="established-year"
-                className="w-full"
-                aria-invalid={errors.establishedYear ? true : undefined}
-              >
-                <SelectValue placeholder="Established year" />
-              </SelectTrigger>
-              <SelectContent>
-                {establishedYearOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          )}
+          label="Established year"
+          options={establishedYearOptions}
+          placeholder="Select established year"
+          formatValue={(value) => (value ? String(value) : "")}
+          parseValue={(value) => Number(value)}
         />
-      </FormField>
 
-      <FormField
-        id="address-line"
-        label="Address line"
-        error={errors.addressLine?.message}
-      >
-        <Input
-          id="address-line"
+        <FormInput
+          name="addressLine"
+          label="Address line"
           placeholder="Street address, building, suite"
-          aria-invalid={errors.addressLine ? true : undefined}
-          {...register("addressLine")}
+          required
         />
-      </FormField>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <FormField id="city" label="City" error={errors.city?.message}>
-          <Input
-            id="city"
+        <div className="grid gap-4 sm:grid-cols-2">
+          <FormInput
+            name="city"
+            label="City"
             placeholder="e.g. Bangalore"
-            aria-invalid={errors.city ? true : undefined}
-            {...register("city")}
+            required
           />
-        </FormField>
-
-        <FormField id="state" label="State" error={errors.state?.message}>
-          <Input
-            id="state"
+          <FormInput
+            name="state"
+            label="State"
             placeholder="e.g. Karnataka"
-            aria-invalid={errors.state ? true : undefined}
-            {...register("state")}
+            required
           />
-        </FormField>
-      </div>
+        </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <FormField
-          id="country"
-          label="Country"
-          error={errors.country?.message}
-        >
-          <Input
-            id="country"
+        <div className="grid gap-4 sm:grid-cols-2">
+          <FormInput
+            name="country"
+            label="Country"
             placeholder="e.g. India"
-            aria-invalid={errors.country ? true : undefined}
-            {...register("country")}
+            required
           />
-        </FormField>
-
-        <FormField
-          id="pincode"
-          label="Pincode"
-          error={errors.pincode?.message}
-        >
-          <Input
-            id="pincode"
+          <FormInput
+            name="pincode"
+            label="Pincode"
             placeholder="e.g. 560001"
-            aria-invalid={errors.pincode ? true : undefined}
-            {...register("pincode")}
+            required
           />
-        </FormField>
-      </div>
+        </div>
 
-      <FormField
-        id="geo-location"
-        label="Geo-location coordinates"
-        error={errors.geoLocation?.message}
-      >
-        <Input
-          id="geo-location"
+        <FormInput
+          name="geoLocation"
+          label="Geo-location coordinates"
           placeholder="e.g. 12.9716, 77.5946"
-          {...register("geoLocation")}
         />
-      </FormField>
 
-      <FormField
-        id="support-mail"
-        label="Support email address"
-        error={errors.supportMail?.message}
-      >
-        <Input
-          id="support-mail"
+        <FormInput
+          name="supportMail"
+          label="Support email address"
           type="email"
           placeholder="e.g. support@meadows.com"
-          aria-invalid={errors.supportMail ? true : undefined}
-          {...register("supportMail")}
         />
-      </FormField>
 
-      <FormField
-        id="support-call"
-        label="Support phone number"
-        error={errors.supportCall?.message}
-      >
-        <Input
-          id="support-call"
+        <FormInput
+          name="supportCall"
+          label="Support phone number"
           type="tel"
           placeholder="e.g. +91 98765 43210"
-          {...register("supportCall")}
         />
-      </FormField>
 
-      <FormField
-        id="website"
-        label="Society website"
-        error={errors.website?.message}
-      >
-        <Input
-          id="website"
+        <FormInput
+          name="website"
+          label="Society website"
           type="url"
           placeholder="e.g. https://greenmeadows.com"
-          aria-invalid={errors.website ? true : undefined}
-          {...register("website")}
         />
-      </FormField>
 
-      <FormField id="logo" label="Logo image URL" error={errors.logo?.message}>
-        <Input
-          id="logo"
+        <FormInput
+          name="logo"
+          label="Logo image URL"
           placeholder="Logo image URL or local asset path"
-          {...register("logo")}
         />
-      </FormField>
 
-      <FormField
-        id="cover-image"
-        label="Cover image URL"
-        error={errors.coverImage?.message}
-      >
-        <Input
-          id="cover-image"
+        <FormInput
+          name="coverImage"
+          label="Cover image URL"
           placeholder="Cover background image URL"
-          {...register("coverImage")}
         />
-      </FormField>
 
-      <Button type="submit" size="lg" disabled={isPending} className="w-full">
-        {isPending
-          ? "Setting up..."
-          : "Complete setup"}
-      </Button>
-    </form>
+        <Button type="submit" size="lg" disabled={isPending} className="w-full">
+          {isPending ? "Setting up..." : "Complete setup"}
+        </Button>
+      </form>
+    </FormProvider>
   );
 }

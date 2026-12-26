@@ -1,26 +1,21 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   forgotPasswordRequestSchema,
   type ForgotPasswordRequestBody,
 } from "@repo/schema";
 import { useForgotPassword } from "@repo/operations";
-import { FormField } from "./form-field";
+import { FormInput } from "@/components/form";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 
 export function ForgotPasswordForm() {
   const router = useRouter();
   const { mutate: forgotPassword, isPending } = useForgotPassword();
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<ForgotPasswordRequestBody>({
+  const methods = useForm<ForgotPasswordRequestBody>({
     resolver: zodResolver(forgotPasswordRequestSchema),
     defaultValues: { email: "" },
   });
@@ -34,28 +29,25 @@ export function ForgotPasswordForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
-      <FormField
-        id="forgot-email"
-        label="Email address"
-        error={errors.email?.message}
+    <FormProvider {...methods}>
+      <form
+        onSubmit={methods.handleSubmit(onSubmit)}
+        className="flex flex-col gap-4"
+        noValidate
       >
-        <Input
-          id="forgot-email"
+        <FormInput
+          name="email"
+          label="Email address"
           type="email"
           autoComplete="email"
           placeholder="Enter your email address"
-          aria-invalid={errors.email ? true : undefined}
-          aria-describedby={errors.email ? "forgot-email-error" : undefined}
-          {...register("email")}
+          required
         />
-      </FormField>
 
-      <Button type="submit" size="lg" disabled={isPending} className="w-full">
-        {isPending
-          ? "Sending code..."
-          : "Send reset code"}
-      </Button>
-    </form>
+        <Button type="submit" size="lg" disabled={isPending} className="w-full">
+          {isPending ? "Sending code..." : "Send reset code"}
+        </Button>
+      </form>
+    </FormProvider>
   );
 }

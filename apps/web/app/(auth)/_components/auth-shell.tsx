@@ -40,10 +40,10 @@ export function AuthShell({
             <Image
               src="/icon-full.png"
               alt="Portl"
-              width={112}
-              height={112}
+              width={417}
+              height={599}
               priority
-              className="size-28 rounded-2xl"
+              className="h-32 w-auto rounded-2xl object-contain"
             />
           ) : null}
           <h1 className="font-heading text-3xl font-bold text-ink">{title}</h1>

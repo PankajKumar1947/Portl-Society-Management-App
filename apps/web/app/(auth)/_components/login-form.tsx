@@ -2,16 +2,14 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { ApiErrorResponse } from "@repo/api-client";
 import { loginSchema, type LoginBody } from "@repo/schema";
 import { useLogin } from "@repo/operations";
-import { FormField } from "./form-field";
-import { PasswordInput } from "./password-input";
+import { FormInput } from "@/components/form";
 import { useAuth } from "@/components/providers/auth-provider";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { getHomeHrefForRole } from "@/lib/acl";
 
 export function LoginForm() {
@@ -19,11 +17,7 @@ export function LoginForm() {
   const { signIn } = useAuth();
   const { mutate: login, isPending } = useLogin();
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<LoginBody>({
+  const methods = useForm<LoginBody>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
@@ -54,50 +48,43 @@ export function LoginForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
-      <FormField
-        id="login-email"
-        label="Email address"
-        error={errors.email?.message}
+    <FormProvider {...methods}>
+      <form
+        onSubmit={methods.handleSubmit(onSubmit)}
+        className="flex flex-col gap-4"
+        noValidate
       >
-        <Input
-          id="login-email"
+        <FormInput
+          name="email"
+          label="Email address"
           type="email"
           autoComplete="email"
           placeholder="Enter your registered email"
-          aria-invalid={errors.email ? true : undefined}
-          aria-describedby={errors.email ? "login-email-error" : undefined}
-          {...register("email")}
+          required
         />
-      </FormField>
 
-      <FormField
-        id="login-password"
-        label="Password"
-        error={errors.password?.message}
-      >
-        <PasswordInput
-          id="login-password"
+        <FormInput
+          name="password"
+          label="Password"
+          type="password"
           autoComplete="current-password"
           placeholder="Enter your password"
-          aria-invalid={errors.password ? true : undefined}
-          aria-describedby={errors.password ? "login-password-error" : undefined}
-          {...register("password")}
+          required
         />
-      </FormField>
 
-      <Button type="submit" size="lg" disabled={isPending} className="w-full">
-        {isPending ? "Logging in..." : "Log in"}
-      </Button>
+        <Button type="submit" size="lg" disabled={isPending} className="w-full">
+          {isPending ? "Logging in..." : "Log in"}
+        </Button>
 
-      <div className="text-center">
-        <Link
-          href="/forgot-password"
-          className={buttonVariants({ variant: "link" })}
-        >
-          {"Forgot password?"}
-        </Link>
-      </div>
-    </form>
+        <div className="text-center">
+          <Link
+            href="/forgot-password"
+            className={buttonVariants({ variant: "link" })}
+          >
+            Forgot password?
+          </Link>
+        </div>
+      </form>
+    </FormProvider>
   );
 }
