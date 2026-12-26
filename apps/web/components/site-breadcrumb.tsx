@@ -77,6 +77,9 @@ function formatSegmentLabel(
   if (prevSegment === "polls") {
     return isLast ? "Poll Details" : "Poll";
   }
+  if (prevSegment === "helpdesk") {
+    return isLast ? "Ticket Details" : "Ticket";
+  }
   if (isLast) {
     return "Details";
   }
