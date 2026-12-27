@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -9,7 +10,6 @@ import {
   BuildingIcon,
   CalendarCheckIcon,
   CircleHelpIcon,
-  CommandIcon,
   FileTextIcon,
   LayoutDashboardIcon,
   LifeBuoyIcon,
@@ -22,6 +22,7 @@ import {
   UsersIcon,
   VoteIcon,
 } from "lucide-react";
+import { brandAssets } from "@/lib/assets";
 import { NavMain } from "@/components/nav-main";
 import { NavSecondary } from "@/components/nav-secondary";
 import { NavUser } from "@/components/nav-user";
@@ -31,9 +32,6 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import {
   dashboardContent,
@@ -101,20 +99,24 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   return (
     <Sidebar collapsible="offcanvas" {...props}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              className="data-[slot=sidebar-menu-button]:p-1.5!"
-              render={<Link href={sidebar.brandHref} />}
-            >
-              <CommandIcon className="size-5!" />
-              <span className="text-base font-semibold">
-                {sharedContent.brandName}
-              </span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+      <SidebarHeader className="pt-0">
+        <Link
+          href={sidebar.brandHref}
+          className="flex items-center gap-2.5 rounded-lg px-0.5 py-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Image
+            src={brandAssets.logo}
+            alt=""
+            width={40}
+            height={40}
+            className="size-10"
+          />
+          <Image
+            src={brandAssets.logoText}
+            alt={sharedContent.brandName}
+            className="h-8 w-auto"
+          />
+        </Link>
       </SidebarHeader>
       <SidebarContent>
         <NavMain

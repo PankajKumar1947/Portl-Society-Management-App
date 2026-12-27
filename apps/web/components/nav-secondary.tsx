@@ -12,6 +12,7 @@ import {
 
 export function NavSecondary({
   items,
+  className,
   ...props
 }: {
   items: {
@@ -22,14 +23,15 @@ export function NavSecondary({
   }[];
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
   return (
-    <SidebarGroup {...props}>
+    <SidebarGroup className={className ? `px-1.5 py-2 ${className}` : "px-1.5 py-2"} {...props}>
       <SidebarGroupContent>
-        <SidebarMenu>
+        <SidebarMenu className="gap-0.5">
           {items.map((item) => (
             <SidebarMenuItem key={item.url}>
               <SidebarMenuButton
                 tooltip={item.title}
                 isActive={item.isActive}
+                className="h-10 rounded-full px-3 py-2"
                 render={<Link href={item.url} />}
               >
                 {item.icon}

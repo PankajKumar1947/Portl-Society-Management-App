@@ -27,15 +27,16 @@ export function NavMain({
   }
 
   return (
-    <SidebarGroup>
+    <SidebarGroup className="px-1.5 py-2">
       {label ? <SidebarGroupLabel>{label}</SidebarGroupLabel> : null}
       <SidebarGroupContent>
-        <SidebarMenu>
+        <SidebarMenu className="gap-0.5">
           {items.map((item) => (
             <SidebarMenuItem key={item.url}>
               <SidebarMenuButton
                 tooltip={item.title}
                 isActive={item.isActive}
+                className="h-10 rounded-full px-3 py-2"
                 render={<Link href={item.url} />}
               >
                 {item.icon}
