@@ -8,6 +8,7 @@ import { AclResource, type ResidentData } from "@repo/schema";
 import { ConfirmModal } from "@/components/confirm-modal";
 import { DataTable } from "@/components/data-table/data-table";
 import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
+import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
 import { useDataTable } from "@/hooks/use-data-table";
@@ -70,19 +71,23 @@ export function ResidentsList() {
   };
 
   return (
-    <>
+    <PageShell
+      title="Residents Directory"
+      description="View and manage society residents, flat allotments, and vehicles."
+      action={
+        canCreate ? (
+          <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
+            <PlusIcon className="size-4" />
+            <span>Add resident</span>
+          </Button>
+        ) : undefined
+      }
+    >
       <DataTable table={table} aria-label="Residents directory">
         <DataTableToolbar
           table={table}
           globalFilterPlaceholder="Search residents..."
-        >
-          {canCreate ? (
-            <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
-              <PlusIcon className="size-4" />
-              <span>Add resident</span>
-            </Button>
-          ) : null}
-        </DataTableToolbar>
+        />
       </DataTable>
 
       <CreateResidentDialog open={createOpen} onOpenChange={setCreateOpen} />
@@ -98,6 +103,6 @@ export function ResidentsList() {
         isPending={isDeleting}
         onConfirm={handleConfirmDelete}
       />
-    </>
+    </PageShell>
   );
 }
