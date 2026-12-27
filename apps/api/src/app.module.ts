@@ -21,6 +21,7 @@ import { VisitorModule } from './visitor/visitor.module';
 import { NotificationModule } from './notification/notification.module';
 import { SocialsModule } from './socials/socials.module';
 import { AmenityBookingModule } from './amenity-booking/amenity-booking.module';
+import { DashboardModule } from './dashboard/dashboard.module';
 import { Connection } from 'mongoose';
 import { mongooseGlobalPlugin } from './common/plugins/mongoose-global.plugin';
 
@@ -51,8 +52,9 @@ import { mongooseGlobalPlugin } from './common/plugins/mongoose-global.plugin';
     NotificationModule,
     SocialsModule,
     AmenityBookingModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule { }
+export class AppModule {}

@@ -6,13 +6,7 @@ import {
   UserCheckIcon,
   UsersIcon,
 } from "lucide-react";
-import {
-  useGetComplaints,
-  useGetGuards,
-  useGetHelpdeskTickets,
-  useGetResidents,
-  useGetVisitors,
-} from "@repo/operations";
+import type { DashboardOverviewData } from "@repo/schema";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -23,69 +17,55 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-export function SectionCards() {
-  const { data: residents = [], isLoading: loadingResidents } =
-    useGetResidents();
-  const { data: guards = [], isLoading: loadingGuards } = useGetGuards();
-  const { data: visitors = [], isLoading: loadingVisitors } = useGetVisitors();
-  const { data: tickets = [], isLoading: loadingTickets } =
-    useGetHelpdeskTickets();
-  const { data: complaints = [], isLoading: loadingComplaints } =
-    useGetComplaints();
-
-  const ownersCount = residents.filter(
-    (r) => r.ownershipStatus === "OWNER",
-  ).length;
-  const tenantsCount = residents.length - ownersCount;
-  const activeGuards = guards.filter((g) => g.status === "ACTIVE").length;
-  const activeVisitors = visitors.filter(
-    (v) => v.status === "approved" || v.status === "active",
-  ).length;
-  const openTickets = tickets.filter(
-    (t) => t.status === "OPEN" || t.status === "IN_PROGRESS",
-  ).length;
-  const openComplaints = complaints.filter(
-    (c) => c.status === "PENDING" || c.status === "IN_PROGRESS",
-  ).length;
+export function SectionCards({
+  summary,
+  isLoading = false,
+}: {
+  summary?: DashboardOverviewData["summary"];
+  isLoading?: boolean;
+}) {
+  const residents = summary?.residents ?? { total: 0, owners: 0, tenants: 0 };
+  const guards = summary?.guards ?? { total: 0, active: 0 };
+  const visitors = summary?.visitors ?? { total: 0, active: 0 };
+  const issues = summary?.issues ?? { openTickets: 0, openComplaints: 0 };
 
   const cards = [
     {
       id: "residents",
       label: "Total Residents",
-      value: loadingResidents ? "—" : String(residents.length),
-      badge: `${ownersCount} Owner${ownersCount === 1 ? "" : "s"}`,
+      value: isLoading ? "—" : String(residents.total),
+      badge: `${residents.owners} Owner${residents.owners === 1 ? "" : "s"}`,
       icon: UsersIcon,
-      summary: `${ownersCount} owner${ownersCount === 1 ? "" : "s"} · ${tenantsCount} tenant${tenantsCount === 1 ? "" : "s"}`,
+      summary: `${residents.owners} owner${residents.owners === 1 ? "" : "s"} · ${residents.tenants} tenant${residents.tenants === 1 ? "" : "s"}`,
       detail: "Registered society residents",
     },
     {
       id: "guards",
       label: "Security Guards",
-      value: loadingGuards ? "—" : String(guards.length),
-      badge: `${activeGuards} On Duty`,
+      value: isLoading ? "—" : String(guards.total),
+      badge: `${guards.active} On Duty`,
       icon: ShieldCheckIcon,
-      summary: `${activeGuards} active guard${activeGuards === 1 ? "" : "s"}`,
-      detail: `${guards.length - activeGuards} on leave or inactive`,
+      summary: `${guards.active} active guard${guards.active === 1 ? "" : "s"}`,
+      detail: `${guards.total - guards.active} on leave or inactive`,
     },
     {
       id: "visitors",
       label: "Visitor Passes",
-      value: loadingVisitors ? "—" : String(visitors.length),
-      badge: `${activeVisitors} Active`,
+      value: isLoading ? "—" : String(visitors.total),
+      badge: `${visitors.active} Active`,
       icon: UserCheckIcon,
-      summary: `${activeVisitors} approved or active pass${activeVisitors === 1 ? "" : "es"}`,
+      summary: `${visitors.active} approved or active pass${visitors.active === 1 ? "" : "es"}`,
       detail: "Across all society gates",
     },
     {
       id: "issues",
       label: "Open Issues",
-      value:
-        loadingTickets || loadingComplaints
-          ? "—"
-          : String(openTickets + openComplaints),
-      badge: `${openTickets} Tickets`,
+      value: isLoading
+        ? "—"
+        : String(issues.openTickets + issues.openComplaints),
+      badge: `${issues.openTickets} Tickets`,
       icon: LifeBuoyIcon,
-      summary: `${openTickets} helpdesk · ${openComplaints} complaints`,
+      summary: `${issues.openTickets} helpdesk · ${issues.openComplaints} complaints`,
       detail: "Pending or in-progress items",
     },
   ];

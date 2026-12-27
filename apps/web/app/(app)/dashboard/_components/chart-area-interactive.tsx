@@ -3,7 +3,7 @@
 import * as React from "react";
 import { ActivityIcon } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
-import { useGetVisitorLogs } from "@repo/operations";
+import type { DashboardOverviewData } from "@repo/schema";
 import {
   Card,
   CardAction,
@@ -46,63 +46,21 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-function toDateKey(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-const subscribeNoop = () => () => {};
-
-export function ChartAreaInteractive() {
+export function ChartAreaInteractive({
+  gateActivity = [],
+}: {
+  gateActivity?: DashboardOverviewData["gateActivity"];
+}) {
   const isMobile = useIsMobile();
   const [selectedTimeRange, setSelectedTimeRange] = React.useState<
     string | null
   >(null);
-  const isClient = React.useSyncExternalStore(
-    subscribeNoop,
-    () => true,
-    () => false,
-  );
   const timeRange = selectedTimeRange ?? (isMobile ? "7d" : "30d");
 
-  const { data: logs = [] } = useGetVisitorLogs();
-
   const chartData = React.useMemo(() => {
-    if (!isClient) return [];
-
-    const referenceDate = new Date();
     const daysToShow = timeRange === "90d" ? 90 : timeRange === "7d" ? 7 : 30;
-    const buckets = new Map<string, { entries: number; exits: number }>();
-
-    for (let i = daysToShow - 1; i >= 0; i--) {
-      const day = new Date(referenceDate);
-      day.setDate(day.getDate() - i);
-      buckets.set(toDateKey(day), { entries: 0, exits: 0 });
-    }
-
-    for (const log of logs) {
-      for (const entry of log.entries ?? []) {
-        if (entry.enteredAt) {
-          const key = toDateKey(new Date(entry.enteredAt));
-          const bucket = buckets.get(key);
-          if (bucket) bucket.entries += 1;
-        }
-        if (entry.exitedAt) {
-          const key = toDateKey(new Date(entry.exitedAt));
-          const bucket = buckets.get(key);
-          if (bucket) bucket.exits += 1;
-        }
-      }
-    }
-
-    return Array.from(buckets.entries()).map(([date, counts]) => ({
-      date,
-      entries: counts.entries,
-      exits: counts.exits,
-    }));
-  }, [logs, isClient, timeRange]);
+    return gateActivity.slice(-daysToShow);
+  }, [gateActivity, timeRange]);
 
   const activeRangeLabel =
     dashboardContent.chart.ranges.find((r) => r.value === timeRange)?.label ??

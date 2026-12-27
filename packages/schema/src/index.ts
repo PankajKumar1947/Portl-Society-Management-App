@@ -17,3 +17,4 @@ export * from "./acl";
 export * from "./visitor";
 export * from "./notification";
 export * from "./socials";
+export * from "./dashboard";

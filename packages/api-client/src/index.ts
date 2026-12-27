@@ -36,6 +36,8 @@ export * from "./notification/notification.query";
 export * from "./notification/notification.route";
 export * from "./socials/socials.query";
 export * from "./socials/socials.route";
+export * from "./dashboard/dashboard.query";
+export * from "./dashboard/dashboard.route";
 export {
   setAccessToken,
   setRefreshToken,

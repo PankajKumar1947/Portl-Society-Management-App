@@ -36,4 +36,5 @@ export * from "./query/use-notification";
 export * from "./mutation/use-notification";
 export * from "./query/use-socials";
 export * from "./mutation/use-socials";
+export * from "./query/use-dashboard";
 
