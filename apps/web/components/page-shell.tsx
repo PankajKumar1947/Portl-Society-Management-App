@@ -1,0 +1,41 @@
+import type * as React from "react";
+import { PageHeader } from "@/components/page-header";
+import { cn } from "@/lib/utils";
+
+export type PageShellProps = {
+  title: string;
+  description?: string;
+  action?: React.ReactNode;
+  actions?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+  contentClassName?: string;
+};
+
+export function PageShell({
+  title,
+  description,
+  action,
+  actions,
+  children,
+  className,
+  contentClassName,
+}: PageShellProps) {
+  return (
+    <div className={cn("flex flex-col gap-6 p-4 lg:p-6", className)}>
+      <PageHeader
+        title={title}
+        description={description}
+        actions={actions ?? action}
+      />
+      <div
+        className={cn(
+          "rounded-xl border border-border bg-card p-4 shadow-xs lg:p-6",
+          contentClassName,
+        )}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import {
   Building2Icon,
-  CalendarIcon,
+  CheckIcon,
   CopyIcon,
   GlobeIcon,
   MailIcon,
@@ -23,7 +23,7 @@ import { InfoField, InfoGrid, InfoSection } from "@/components/info";
 import { PageLoadingSkeleton, StatusStateCard } from "@/components/status-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
 import {
   SocietySectionDialog,
@@ -35,6 +35,7 @@ export function SocietyOverview() {
   const { data: society, isLoading, error, refetch } = useGetMySociety();
   const [editingSection, setEditingSection] =
     useState<SocietyEditSection | null>(null);
+  const [copied, setCopied] = useState(false);
 
   if (isLoading && !society) {
     return <PageLoadingSkeleton />;
@@ -61,20 +62,14 @@ export function SocietyOverview() {
     SOCIETY_STATUS_OPTIONS.find((option) => option.value === society.status)
       ?.label ?? society.status;
 
-  const formattedAddress = [
-    society.addressLine,
-    society.city,
-    society.state,
-    society.country,
-    society.pincode,
-  ]
-    .filter(Boolean)
-    .join(", ");
+  const cityState = [society.city, society.state].filter(Boolean).join(", ");
 
   const handleCopyCode = async () => {
     try {
       await navigator.clipboard.writeText(society.societyCode);
+      setCopied(true);
       toast.success("Joining code copied to clipboard.");
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       toast.error("Could not copy joining code.");
     }
@@ -88,7 +83,7 @@ export function SocietyOverview() {
             <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent text-ink">
               <Building2Icon className="size-7" />
             </div>
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <div className="flex flex-wrap items-center gap-2">
                 <CardTitle className="text-xl">{society.societyName}</CardTitle>
                 <Badge variant="secondary">{societyTypeLabel}</Badge>
@@ -98,23 +93,9 @@ export function SocietyOverview() {
                   {statusLabel}
                 </Badge>
               </div>
-              <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                <span>Joining code:</span>
-                <Badge variant="outline" className="font-mono font-semibold">
-                  {society.societyCode}
-                </Badge>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    void handleCopyCode();
-                  }}
-                >
-                  <CopyIcon className="size-3.5" />
-                  <span>Copy code</span>
-                </Button>
-              </div>
+              <p className="text-sm text-muted-foreground">
+                {cityState || "Community profile and management details"}
+              </p>
             </div>
           </div>
 
@@ -130,6 +111,59 @@ export function SocietyOverview() {
             </Button>
           ) : null}
         </CardHeader>
+
+        <CardContent>
+          <InfoGrid columns={4}>
+            <InfoField
+              variant="stacked"
+              label="Joining code"
+              value={
+                <div className="flex items-center gap-2">
+                  <span className="font-mono font-semibold">
+                    {society.societyCode}
+                  </span>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-xs"
+                    aria-label="Copy joining code"
+                    onClick={() => {
+                      void handleCopyCode();
+                    }}
+                  >
+                    {copied ? (
+                      <CheckIcon className="size-3.5 text-primary" />
+                    ) : (
+                      <CopyIcon className="size-3.5" />
+                    )}
+                  </Button>
+                </div>
+              }
+            />
+            <InfoField
+              variant="stacked"
+              label="Established"
+              value={
+                society.establishedYear
+                  ? String(society.establishedYear)
+                  : undefined
+              }
+              emptyFallback="—"
+            />
+            <InfoField
+              variant="stacked"
+              label="Pincode"
+              value={society.pincode}
+              emptyFallback="—"
+            />
+            <InfoField
+              variant="stacked"
+              label="Primary contact"
+              value={society.primaryContactNumber}
+              emptyFallback="—"
+            />
+          </InfoGrid>
+        </CardContent>
       </Card>
 
       <InfoGrid columns={2}>
@@ -167,25 +201,39 @@ export function SocietyOverview() {
             value={society.primaryContactEmail}
           />
           <InfoField
-            icon={<MailIcon className="size-4" />}
-            label="Support email"
-            value={society.supportMail}
-          />
-          <InfoField
             icon={<PhoneIcon className="size-4" />}
             label="Support phone"
             value={society.supportCall}
+            emptyFallback="Not set"
+          />
+          <InfoField
+            icon={<MailIcon className="size-4" />}
+            label="Support email"
+            value={society.supportMail}
+            emptyFallback="Not set"
           />
           <InfoField
             icon={<GlobeIcon className="size-4" />}
             label="Website"
-            value={society.website}
+            value={
+              society.website ? (
+                <a
+                  href={society.website}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-primary hover:underline"
+                >
+                  {society.website}
+                </a>
+              ) : undefined
+            }
+            emptyFallback="Not set"
           />
         </InfoSection>
 
         <InfoSection
-          title="Location & Details"
-          description="Address and establishment information."
+          title="Location & Address"
+          description="Registered address and geographical details."
           icon={<MapPinIcon className="size-4" />}
           actions={
             canUpdate ? (
@@ -201,22 +249,15 @@ export function SocietyOverview() {
             ) : null
           }
         >
+          <InfoField label="Address line" value={society.addressLine} />
+          <InfoField label="City" value={society.city} />
+          <InfoField label="State" value={society.state} />
+          <InfoField label="Country" value={society.country} />
+          <InfoField label="Pincode" value={society.pincode} />
           <InfoField
-            icon={<CalendarIcon className="size-4" />}
-            label="Established year"
-            value={
-              society.establishedYear ? String(society.establishedYear) : undefined
-            }
-          />
-          <InfoField
-            icon={<MapPinIcon className="size-4" />}
-            label="Address"
-            value={formattedAddress}
-          />
-          <InfoField
-            icon={<MapPinIcon className="size-4" />}
             label="Geo-location"
             value={society.geoLocation}
+            emptyFallback="Not set"
           />
         </InfoSection>
       </InfoGrid>
