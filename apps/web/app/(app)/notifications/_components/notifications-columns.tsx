@@ -133,12 +133,12 @@ export function getNotificationsColumns({
       id: "actions",
       enableSorting: false,
       enableHiding: false,
-      header: () => <div className="text-right">Actions</div>,
+      header: () => <div className="text-center">Actions</div>,
       cell: ({ row }) => {
         const item = row.original;
         if (item.read) return null;
         return (
-          <div className="flex items-center justify-end">
+          <div className="flex items-center justify-center">
             <Button
               type="button"
               variant="ghost"

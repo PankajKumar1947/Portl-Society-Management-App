@@ -111,7 +111,7 @@ export function getHelpdeskColumns({
       id: "actions",
       enableSorting: false,
       enableHiding: false,
-      header: () => <div className="text-right">Actions</div>,
+      header: () => <div className="text-center">Actions</div>,
       cell: ({ row }) => {
         const ticket = row.original;
         const canResolve =
@@ -119,7 +119,7 @@ export function getHelpdeskColumns({
           ticket.status !== "RESOLVED" &&
           ticket.status !== "REJECTED";
         return (
-          <div className="flex items-center justify-end gap-1">
+          <div className="flex items-center justify-center gap-1">
             <Button
               variant="ghost"
               size="icon-sm"

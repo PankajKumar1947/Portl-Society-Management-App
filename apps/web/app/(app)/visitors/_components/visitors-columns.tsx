@@ -114,14 +114,14 @@ export function getVisitorsColumns({
       id: "actions",
       enableSorting: false,
       enableHiding: false,
-      header: () => <div className="text-right">Actions</div>,
+      header: () => <div className="text-center">Actions</div>,
       cell: ({ row }) => {
         const visitor = row.original;
         const isPending = visitor.status === VISITOR_STATUS.PENDING;
         const isUpdating = updatingLogId === visitor.logId;
 
         return (
-          <div className="flex items-center justify-end gap-1">
+          <div className="flex items-center justify-center gap-1">
             {isPending ? (
               <>
                 <Button
