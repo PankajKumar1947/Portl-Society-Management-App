@@ -83,7 +83,7 @@ export function VisitorLogsList() {
     <>
       <DataTable table={table} aria-label="Visitor gate logs">
         <DataTableToolbar table={table} globalFilterPlaceholder="Search logs...">
-          <Button type="button" size="sm" onClick={() => setScanOpen(true)}>
+          <Button type="button" onClick={() => setScanOpen(true)}>
             <QrCodeIcon className="size-4" />
             <span>Scan pass</span>
           </Button>

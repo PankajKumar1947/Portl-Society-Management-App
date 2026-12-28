@@ -92,7 +92,7 @@ export function GateDemo() {
                   <Button
                     type="button"
                     onClick={() => setStatus("approved")}
-                    className="h-10 flex-1 rounded-xl bg-primary text-sm font-semibold text-primary-foreground hover:bg-primary/85"
+                    className="h-10 flex-1 rounded-xl text-sm font-semibold"
                   >
                     <ShieldCheck />
                     {gateDemoContent.approveLabel}
@@ -130,14 +130,14 @@ export function GateDemo() {
                     </p>
                   </div>
                 </div>
-                <button
+                <Button
                   type="button"
                   onClick={() => setStatus("pending")}
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-muted-foreground transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="mt-3"
                 >
                   <RotateCcw className="size-4" />
                   {gateDemoContent.replayLabel}
-                </button>
+                </Button>
               </div>
             )}
 
@@ -159,14 +159,14 @@ export function GateDemo() {
                     </p>
                   </div>
                 </div>
-                <button
+                <Button
                   type="button"
                   onClick={() => setStatus("pending")}
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-muted-foreground transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="mt-3"
                 >
                   <RotateCcw className="size-4" />
                   {gateDemoContent.replayLabel}
-                </button>
+                </Button>
               </div>
             )}
           </div>

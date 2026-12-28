@@ -107,7 +107,7 @@ export function SocialsFeed() {
         </div>
 
         {canCreate ? (
-          <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
+          <Button type="button" onClick={() => setCreateOpen(true)}>
             <PlusIcon className="size-4" />
             <span>New post</span>
           </Button>

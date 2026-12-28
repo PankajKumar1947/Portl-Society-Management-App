@@ -216,7 +216,6 @@ export function VisitorPassDetail({ logId }: { logId: string }) {
               </Button>
               <Button
                 type="button"
-                size="sm"
                 disabled={pendingAction !== null}
                 onClick={handleApprove}
               >

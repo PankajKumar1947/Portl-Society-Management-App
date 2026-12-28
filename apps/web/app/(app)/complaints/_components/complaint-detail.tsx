@@ -207,7 +207,6 @@ export function ComplaintDetail({ complaintId }: { complaintId: string }) {
               <>
                 <Button
                   type="button"
-                  size="sm"
                   onClick={() => setPendingStatus("RESOLVED")}
                 >
                   <CheckCircle2Icon className="size-4" />

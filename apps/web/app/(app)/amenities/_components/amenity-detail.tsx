@@ -122,7 +122,6 @@ export function AmenityDetail({ amenityId }: { amenityId: string }) {
             {amenity.status === "ACTIVE" ? (
               <Button
                 type="button"
-                size="sm"
                 onClick={() => setBookOpen(true)}
               >
                 <CalendarCheckIcon className="size-4" />

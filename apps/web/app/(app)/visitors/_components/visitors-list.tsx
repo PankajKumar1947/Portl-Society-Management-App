@@ -101,7 +101,7 @@ export function VisitorsList() {
           table={table}
           globalFilterPlaceholder="Search visitors..."
         >
-          <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
+          <Button type="button" onClick={() => setCreateOpen(true)}>
             <PlusIcon className="size-4" />
             <span>Add visitor</span>
           </Button>

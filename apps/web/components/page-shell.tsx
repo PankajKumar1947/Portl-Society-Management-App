@@ -26,7 +26,7 @@ export function PageShell({
   contentClassName,
 }: PageShellProps) {
   return (
-    <div className={cn("flex flex-col gap-6 p-4 lg:p-6", className)}>
+    <div className={cn("flex flex-col gap-4 p-4 lg:p-6", className)}>
       <PageHeader
         title={title}
         description={description}

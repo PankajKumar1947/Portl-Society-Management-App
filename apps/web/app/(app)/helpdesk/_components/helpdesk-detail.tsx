@@ -204,7 +204,6 @@ export function HelpdeskDetail({ ticketId }: { ticketId: string }) {
               <>
                 <Button
                   type="button"
-                  size="sm"
                   onClick={() => setResolveOpen(true)}
                 >
                   <CheckCircle2Icon className="size-4" />

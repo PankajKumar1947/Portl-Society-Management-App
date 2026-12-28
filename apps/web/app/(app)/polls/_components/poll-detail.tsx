@@ -195,7 +195,6 @@ export function PollDetail({ pollId }: { pollId: string }) {
             {canUpdate && poll.status === "draft" ? (
               <Button
                 type="button"
-                size="sm"
                 onClick={() => setPublishOpen(true)}
               >
                 <SendIcon className="size-4" />

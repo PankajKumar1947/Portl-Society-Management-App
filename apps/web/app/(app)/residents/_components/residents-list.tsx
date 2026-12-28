@@ -76,7 +76,7 @@ export function ResidentsList() {
       description="View and manage society residents, flat allotments, and vehicles."
       action={
         canCreate ? (
-          <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
+          <Button type="button" onClick={() => setCreateOpen(true)}>
             <PlusIcon className="size-4" />
             <span>Add resident</span>
           </Button>

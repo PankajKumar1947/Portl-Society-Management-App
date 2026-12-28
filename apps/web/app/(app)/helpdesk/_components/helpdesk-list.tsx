@@ -93,7 +93,6 @@ export function HelpdeskList() {
           {canCreate ? (
             <Button
               type="button"
-              size="sm"
               onClick={() => setCreateOpen(true)}
             >
               <PlusIcon className="size-4" />

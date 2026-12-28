@@ -74,7 +74,7 @@ export function GuardsList() {
           globalFilterPlaceholder="Search guards..."
         >
           {canCreate ? (
-            <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
+            <Button type="button" onClick={() => setCreateOpen(true)}>
               <PlusIcon className="size-4" />
               <span>Add guard</span>
             </Button>

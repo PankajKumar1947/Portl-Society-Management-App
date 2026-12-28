@@ -163,7 +163,6 @@ export function TowerDetail({ towerId }: { towerId: string }) {
       {canCreateFlat ? (
         <Button
           type="button"
-          size="sm"
           onClick={() => {
             setEditingFlat(null);
             setFlatDialogOpen(true);

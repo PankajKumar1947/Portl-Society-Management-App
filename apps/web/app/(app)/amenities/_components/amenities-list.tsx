@@ -194,7 +194,6 @@ export function AmenitiesList() {
           {canCreate ? (
             <Button
               type="button"
-              size="sm"
               onClick={() => {
                 setEditingAmenity(null);
                 setFormOpen(true);

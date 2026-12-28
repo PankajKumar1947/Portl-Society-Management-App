@@ -275,7 +275,6 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
           canUpdate ? (
             <Button
               type="button"
-              size="sm"
               onClick={() => {
                 setEditingVehicleIndex(null);
                 setVehicleDialogOpen(true);

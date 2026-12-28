@@ -176,7 +176,7 @@ export function PostDetailDialog({
                     placeholder="Write a reply..."
                   />
                 </div>
-                <Button type="submit" size="sm" disabled={isCommenting}>
+                <Button type="submit" disabled={isCommenting}>
                   <SendIcon className="size-4" />
                   <span>{isCommenting ? "Sending..." : "Send"}</span>
                 </Button>

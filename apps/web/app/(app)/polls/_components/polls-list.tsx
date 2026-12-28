@@ -121,7 +121,7 @@ export function PollsList() {
           globalFilterPlaceholder="Search polls..."
         >
           {canCreate ? (
-            <Button type="button" size="sm" onClick={handleOpenCreate}>
+            <Button type="button" onClick={handleOpenCreate}>
               <PlusIcon className="size-4" />
               <span>Create poll</span>
             </Button>

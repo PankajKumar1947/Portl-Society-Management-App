@@ -124,7 +124,7 @@ export function NoticesList() {
           globalFilterPlaceholder="Search notices..."
         >
           {canCreate ? (
-            <Button type="button" size="sm" onClick={handleOpenCreate}>
+            <Button type="button" onClick={handleOpenCreate}>
               <PlusIcon className="size-4" />
               <span>Create notice</span>
             </Button>

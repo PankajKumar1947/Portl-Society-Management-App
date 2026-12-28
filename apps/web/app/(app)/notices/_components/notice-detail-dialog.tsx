@@ -94,7 +94,6 @@ export function NoticeDetailDialog({
             {canUpdate && notice.status === "draft" && onPublish ? (
               <Button
                 type="button"
-                size="sm"
                 onClick={() => {
                   onOpenChange(false);
                   onPublish(notice);
