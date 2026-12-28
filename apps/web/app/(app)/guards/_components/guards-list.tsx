@@ -8,10 +8,11 @@ import { AclResource, type GuardData } from "@repo/schema";
 import { ConfirmModal } from "@/components/confirm-modal";
 import { DataTable } from "@/components/data-table/data-table";
 import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
+import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
 import { useDataTable } from "@/hooks/use-data-table";
-import { CreateGuardDialog } from "./create-guard-dialog";
+import { GuardFormDialog } from "./guard-form-dialog";
 import { getGuardsColumns } from "./guards-columns";
 
 export function GuardsList() {
@@ -67,22 +68,27 @@ export function GuardsList() {
   };
 
   return (
-    <>
+    <PageShell
+      title="Security Guards"
+      description="Manage gate personnel, shift schedules, and police verification."
+      action={
+        canCreate ? (
+          <Button type="button" onClick={() => setCreateOpen(true)}>
+            <PlusIcon className="size-4" />
+            <span>Add guard</span>
+          </Button>
+        ) : undefined
+      }
+    >
       <DataTable table={table} aria-label="Security guards">
-        <DataTableToolbar
-          table={table}
-          globalFilterPlaceholder="Search guards..."
-        >
-          {canCreate ? (
-            <Button type="button" onClick={() => setCreateOpen(true)}>
-              <PlusIcon className="size-4" />
-              <span>Add guard</span>
-            </Button>
-          ) : null}
-        </DataTableToolbar>
+        <DataTableToolbar table={table} globalFilterPlaceholder="Search guards..." />
       </DataTable>
 
-      <CreateGuardDialog open={createOpen} onOpenChange={setCreateOpen} />
+      <GuardFormDialog
+        mode="create"
+        open={createOpen}
+        onOpenChange={setCreateOpen}
+      />
 
       <ConfirmModal
         open={deletingGuard !== null}
@@ -95,6 +101,6 @@ export function GuardsList() {
         isPending={isDeleting}
         onConfirm={handleConfirmDelete}
       />
-    </>
+    </PageShell>
   );
 }

@@ -157,21 +157,19 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={() => setEditOpen(true)}
           >
-            <PencilIcon className="size-3.5" />
+            <PencilIcon className="size-4" />
             <span>Edit</span>
           </Button>
         ) : null}
         {canDelete ? (
           <Button
             type="button"
-            variant="outline"
-            size="sm"
+            variant="danger"
             onClick={() => setDeleteOpen(true)}
           >
-            <Trash2Icon className="size-3.5 text-destructive" />
+            <Trash2Icon className="size-4" />
             <span>Delete</span>
           </Button>
         ) : null}
