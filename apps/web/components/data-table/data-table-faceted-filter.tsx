@@ -33,6 +33,8 @@ interface DataTableFacetedFilterProps<TData extends RowData, TValue> {
   title?: string;
   options: ColumnSelectOption[];
   multiple?: boolean;
+  value?: string | string[];
+  onValueChange?: (value: string | string[] | undefined) => void;
 }
 
 export function DataTableFacetedFilter<TData extends RowData, TValue>({
@@ -40,7 +42,13 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
   ...props
 }: DataTableFacetedFilterProps<TData, TValue>) {
   if (!column) {
-    return <DataTableFacetedFilterContent column={column} {...props} />;
+    return (
+      <DataTableFacetedFilterContent
+        column={column}
+        columnFilterValue={props.value}
+        {...props}
+      />
+    );
   }
 
   return (
@@ -72,6 +80,7 @@ function DataTableFacetedFilterContent<TData extends RowData, TValue>({
   options,
   multiple = false,
   columnFilterValue,
+  onValueChange: onExternalValueChange,
 }: DataTableFacetedFilterContentProps<TData, TValue>) {
   const dir = useDirection();
   const selectedValues = Array.isArray(columnFilterValue)
@@ -83,7 +92,12 @@ function DataTableFacetedFilterContent<TData extends RowData, TValue>({
 
   function onValueChange(value: string | string[] | undefined) {
     const values = Array.isArray(value) ? value : value ? [value] : [];
-    column?.setFilterValue(values.length > 0 ? values : undefined);
+    const nextValue = values.length > 0 ? (multiple ? values : values[0]) : undefined;
+    if (column) {
+      column.setFilterValue(nextValue);
+    } else {
+      onExternalValueChange?.(nextValue);
+    }
   }
 
   function onReset(event: React.MouseEvent) {

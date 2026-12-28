@@ -43,11 +43,13 @@ interface DataTableToolbarProps<
 > extends React.ComponentProps<"div"> {
   table: ReactTable<DataTableFeatures, TData, unknown>;
   globalFilterPlaceholder?: string;
+  leading?: React.ReactNode;
 }
 
 export function DataTableToolbar<TData extends RowData>({
   table,
   globalFilterPlaceholder,
+  leading,
   children,
   className,
   ...props
@@ -91,6 +93,7 @@ export function DataTableToolbar<TData extends RowData>({
             )}
           </Subscribe>
         ) : null}
+        {leading}
         {columns.map((column) => (
           <DataTableToolbarFilter key={column.id} column={column} />
         ))}

@@ -5,6 +5,7 @@ import { QrCodeIcon } from "lucide-react";
 import { useGetVisitorLogs } from "@repo/operations";
 import { DataTable } from "@/components/data-table/data-table";
 import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
+import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
 import { useDataTable } from "@/hooks/use-data-table";
 import { VisitorLogDetailDialog } from "./visitor-log-detail-dialog";
@@ -80,14 +81,18 @@ export function VisitorLogsList() {
   });
 
   return (
-    <>
+    <PageShell
+      title="Gate Logs"
+      description="Chronological audit trail of visitor and resident gate entry and exit scans."
+      action={
+        <Button type="button" onClick={() => setScanOpen(true)}>
+          <QrCodeIcon className="size-4" />
+          <span>Scan pass</span>
+        </Button>
+      }
+    >
       <DataTable table={table} aria-label="Visitor gate logs">
-        <DataTableToolbar table={table} globalFilterPlaceholder="Search logs...">
-          <Button type="button" onClick={() => setScanOpen(true)}>
-            <QrCodeIcon className="size-4" />
-            <span>Scan pass</span>
-          </Button>
-        </DataTableToolbar>
+        <DataTableToolbar table={table} globalFilterPlaceholder="Search logs..." />
       </DataTable>
 
       <VisitorScanDialog open={scanOpen} onOpenChange={setScanOpen} />
@@ -98,6 +103,6 @@ export function VisitorLogsList() {
           if (!open) setSelectedLog(null);
         }}
       />
-    </>
+    </PageShell>
   );
 }
