@@ -12,7 +12,7 @@ import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
 import { useDataTable } from "@/hooks/use-data-table";
-import { CreateResidentDialog } from "./create-resident-dialog";
+import { ResidentFormDialog } from "./resident-form-dialog";
 import { getResidentsColumns } from "./residents-columns";
 
 export function ResidentsList() {
@@ -90,7 +90,11 @@ export function ResidentsList() {
         />
       </DataTable>
 
-      <CreateResidentDialog open={createOpen} onOpenChange={setCreateOpen} />
+      <ResidentFormDialog
+        mode="create"
+        open={createOpen}
+        onOpenChange={setCreateOpen}
+      />
 
       <ConfirmModal
         open={deletingResident !== null}

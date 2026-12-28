@@ -38,10 +38,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
 import { useDataTable } from "@/hooks/use-data-table";
-import {
-  ResidentSectionDialog,
-  type ResidentEditSection,
-} from "./resident-section-dialog";
+import { ResidentFormDialog } from "./resident-form-dialog";
 import { ResidentVehicleDialog } from "./resident-vehicle-dialog";
 import { getResidentVehiclesColumns } from "./resident-vehicles-columns";
 
@@ -59,8 +56,7 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
   const { mutate: updateResident, isPending: isUpdatingVehicle } =
     useUpdateResident(residentId);
 
-  const [editingSection, setEditingSection] =
-    useState<ResidentEditSection | null>(null);
+  const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [vehicleDialogOpen, setVehicleDialogOpen] = useState(false);
   const [editingVehicleIndex, setEditingVehicleIndex] = useState<number | null>(
@@ -162,7 +158,7 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
             type="button"
             variant="outline"
             size="sm"
-            onClick={() => setEditingSection("details")}
+            onClick={() => setEditOpen(true)}
           >
             <PencilIcon className="size-3.5" />
             <span>Edit</span>
@@ -297,12 +293,11 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
 
       {canUpdate ? (
         <>
-          <ResidentSectionDialog
+          <ResidentFormDialog
+            mode="edit"
             resident={resident}
-            section={editingSection}
-            onOpenChange={(open) => {
-              if (!open) setEditingSection(null);
-            }}
+            open={editOpen}
+            onOpenChange={setEditOpen}
           />
           <ResidentVehicleDialog
             open={vehicleDialogOpen}
