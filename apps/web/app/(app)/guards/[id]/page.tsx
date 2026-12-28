@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageLoadingSkeleton } from "@/components/status-state";
 import { GuardDetail } from "../_components/guard-detail";
@@ -10,6 +11,11 @@ async function GuardDetailContent({
   const { id } = await params;
   return <GuardDetail guardId={id} />;
 }
+
+export const metadata: Metadata = {
+  title: "Guard Profile · portl",
+  description: "View contact details, gate assignment, and verification status.",
+};
 
 export default function GuardDetailPage({
   params,

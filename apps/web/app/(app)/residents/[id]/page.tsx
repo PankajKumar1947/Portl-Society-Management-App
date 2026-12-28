@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageLoadingSkeleton } from "@/components/status-state";
 import { ResidentDetail } from "../_components/resident-detail";
@@ -10,6 +11,11 @@ async function ResidentDetailContent({
   const { id } = await params;
   return <ResidentDetail residentId={id} />;
 }
+
+export const metadata: Metadata = {
+  title: "Resident Profile · portl",
+  description: "View contact details, flat allotment, and registered vehicles.",
+};
 
 export default function ResidentDetailPage({
   params,

@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { ProfileSupport } from "../_components/profile-support";
+
+export const metadata: Metadata = {
+  title: "Support · portl",
+  description: "Get help from your society management office or reach Portl support.",
+};
 
 export default function SupportPage() {
   return (

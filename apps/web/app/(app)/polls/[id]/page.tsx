@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/page-header";
 import { PageLoadingSkeleton } from "@/components/status-state";
@@ -11,6 +12,11 @@ async function PollDetailContent({
   const { id } = await params;
   return <PollDetail pollId={id} />;
 }
+
+export const metadata: Metadata = {
+  title: "Poll Details · portl",
+  description: "Review poll options, results, and voting activity.",
+};
 
 export default function PollDetailPage({
   params,

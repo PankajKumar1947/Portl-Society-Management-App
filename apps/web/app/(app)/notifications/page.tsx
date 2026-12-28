@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { NotificationsList } from "./_components/notifications-list";
+
+export const metadata: Metadata = {
+  title: "Notifications · portl",
+  description: "Stay up to date with visitor requests, approvals, and society updates.",
+};
 
 export default function NotificationsPage() {
   return (

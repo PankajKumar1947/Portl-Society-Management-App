@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/page-header";
 import { PageLoadingSkeleton } from "@/components/status-state";
@@ -11,6 +12,11 @@ async function HelpdeskDetailContent({
   const { id } = await params;
   return <HelpdeskDetail ticketId={id} />;
 }
+
+export const metadata: Metadata = {
+  title: "Ticket Details · portl",
+  description: "Review helpdesk ticket details, status updates, and resolution timeline.",
+};
 
 export default function HelpdeskDetailPage({
   params,

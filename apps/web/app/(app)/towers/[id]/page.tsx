@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageLoadingSkeleton } from "@/components/status-state";
 import { TowerDetail } from "../_components/tower-detail";
@@ -10,6 +11,11 @@ async function TowerDetailContent({
   const { id } = await params;
   return <TowerDetail towerId={id} />;
 }
+
+export const metadata: Metadata = {
+  title: "Tower Details · portl",
+  description: "Inspect tower information and manage flat units.",
+};
 
 export default function TowerDetailPage({
   params,
