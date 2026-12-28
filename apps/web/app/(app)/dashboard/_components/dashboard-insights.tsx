@@ -20,15 +20,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import {
-  useGetComplaints,
-  useGetHelpdeskTickets,
-  useGetMyAmenityBookings,
-  useGetNotices,
-  useGetPolls,
-  useGetVisitors,
-} from "@repo/operations";
-import { VISITOR_TYPE_OPTIONS } from "@repo/schema";
+import type { DashboardOverviewData } from "@repo/schema";
 import { InfoSection } from "@/components/info";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -90,76 +82,20 @@ const VISITOR_COLORS: Record<string, string> = {
   family_member: "var(--primary)",
 };
 
-export function DashboardInsights() {
-  const { data: tickets = [] } = useGetHelpdeskTickets();
-  const { data: complaints = [] } = useGetComplaints();
-  const { data: bookings = [] } = useGetMyAmenityBookings();
-  const { data: visitors = [] } = useGetVisitors();
-  const { data: notices = [] } = useGetNotices();
-  const { data: polls = [] } = useGetPolls();
-
-  const statusChartData = [
-    {
-      status: "Open",
-      helpdesk: tickets.filter((t) => t.status === "OPEN").length,
-      complaints: complaints.filter((c) => c.status === "PENDING").length,
-    },
-    {
-      status: "In Progress",
-      helpdesk: tickets.filter((t) => t.status === "IN_PROGRESS").length,
-      complaints: complaints.filter((c) => c.status === "IN_PROGRESS").length,
-    },
-    {
-      status: "Resolved",
-      helpdesk: tickets.filter((t) => t.status === "RESOLVED").length,
-      complaints: complaints.filter((c) => c.status === "RESOLVED").length,
-    },
-    {
-      status: "Rejected",
-      helpdesk: tickets.filter((t) => t.status === "REJECTED").length,
-      complaints: complaints.filter((c) => c.status === "REJECTED").length,
-    },
-  ];
-
-  const visitorTypeData = VISITOR_TYPE_OPTIONS.map((opt) => ({
-    type: opt.value,
-    label: opt.label,
-    count: visitors.filter((v) => v.type === opt.value).length,
-    fill: VISITOR_COLORS[opt.value] ?? "var(--primary)",
-  })).filter((item) => item.count > 0);
-
-  const attentionItems = [
-    ...tickets
-      .filter((t) => t.status === "OPEN" || t.status === "IN_PROGRESS")
-      .slice(0, 3)
-      .map((t) => ({
-        id: `ticket-${t.ticketId}`,
-        title: t.subject,
-        meta: `Helpdesk · ${t.status === "OPEN" ? "Open" : "In Progress"}`,
-        href: `/helpdesk/${t.ticketId}`,
-      })),
-    ...complaints
-      .filter((c) => c.status === "PENDING" || c.status === "IN_PROGRESS")
-      .slice(0, 3)
-      .map((c) => ({
-        id: `complaint-${c.complaintId}`,
-        title: c.subject,
-        meta: `Complaint · ${c.status === "PENDING" ? "Pending" : "In Progress"}`,
-        href: `/complaints/${c.complaintId}`,
-      })),
-  ].slice(0, 5);
-
-  const activeBookings = bookings
-    .filter((b) => b.status === "CONFIRMED" || b.status === "PENDING")
-    .slice(0, 4);
-
-  const recentNotices = notices
-    .filter((n) => n.status === "published")
-    .slice(0, 3);
-
-  const activePolls = polls
-    .filter((p) => p.status === "published")
-    .slice(0, 3);
+export function DashboardInsights({
+  data,
+}: {
+  data?: DashboardOverviewData;
+}) {
+  const statusChartData = data?.issuesByStatus ?? [];
+  const visitorTypeData = (data?.visitorsByType ?? []).map((item) => ({
+    ...item,
+    fill: VISITOR_COLORS[item.type] ?? "var(--primary)",
+  }));
+  const attentionItems = data?.attentionItems ?? [];
+  const activeBookings = data?.activeBookings ?? [];
+  const recentNotices = data?.recentNotices ?? [];
+  const activePolls = data?.activePolls ?? [];
 
   return (
     <div className="flex flex-col gap-4 px-4 lg:px-6">
@@ -348,7 +284,7 @@ export function DashboardInsights() {
                 >
                   <div className="flex flex-col">
                     <span className="font-medium text-foreground">
-                      {booking.amenity?.name ?? "Amenity"}
+                      {booking.amenityName}
                     </span>
                     <span className="text-xs text-muted-foreground">
                       {formatDate(booking.startTime, { month: "short" })}

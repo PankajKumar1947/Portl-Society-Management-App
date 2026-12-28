@@ -13,6 +13,7 @@ import { AclResource, type PollData } from "@repo/schema";
 import { ConfirmModal } from "@/components/confirm-modal";
 import { DataTable } from "@/components/data-table/data-table";
 import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
+import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
 import { useDataTable } from "@/hooks/use-data-table";
@@ -114,19 +115,23 @@ export function PollsList() {
   };
 
   return (
-    <>
+    <PageShell
+      title="Polls"
+      description="Create society polls, collect votes from residents and guards, and review results."
+      action={
+        canCreate ? (
+          <Button type="button" onClick={handleOpenCreate}>
+            <PlusIcon className="size-4" />
+            <span>Create poll</span>
+          </Button>
+        ) : undefined
+      }
+    >
       <DataTable table={table} aria-label="Society polls">
         <DataTableToolbar
           table={table}
           globalFilterPlaceholder="Search polls..."
-        >
-          {canCreate ? (
-            <Button type="button" size="sm" onClick={handleOpenCreate}>
-              <PlusIcon className="size-4" />
-              <span>Create poll</span>
-            </Button>
-          ) : null}
-        </DataTableToolbar>
+        />
       </DataTable>
 
       {formOpen ? (
@@ -177,6 +182,6 @@ export function PollsList() {
         isPending={isDeleting}
         onConfirm={handleConfirmDelete}
       />
-    </>
+    </PageShell>
   );
 }

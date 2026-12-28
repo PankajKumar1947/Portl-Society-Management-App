@@ -31,16 +31,14 @@ import {
 import { ConfirmModal } from "@/components/confirm-modal";
 import { DataTable } from "@/components/data-table/data-table";
 import { InfoField, InfoGrid, InfoSection } from "@/components/info";
+import { PageShell } from "@/components/page-shell";
 import { PageLoadingSkeleton, StatusStateCard } from "@/components/status-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
 import { useDataTable } from "@/hooks/use-data-table";
-import {
-  ResidentSectionDialog,
-  type ResidentEditSection,
-} from "./resident-section-dialog";
+import { ResidentFormDialog } from "./resident-form-dialog";
 import { ResidentVehicleDialog } from "./resident-vehicle-dialog";
 import { getResidentVehiclesColumns } from "./resident-vehicles-columns";
 
@@ -58,8 +56,7 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
   const { mutate: updateResident, isPending: isUpdatingVehicle } =
     useUpdateResident(residentId);
 
-  const [editingSection, setEditingSection] =
-    useState<ResidentEditSection | null>(null);
+  const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [vehicleDialogOpen, setVehicleDialogOpen] = useState(false);
   const [editingVehicleIndex, setEditingVehicleIndex] = useState<number | null>(
@@ -153,140 +150,116 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
     );
   };
 
+  const headerActions =
+    canUpdate || canDelete ? (
+      <div className="flex flex-wrap items-center gap-2">
+        {canUpdate ? (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setEditOpen(true)}
+          >
+            <PencilIcon className="size-4" />
+            <span>Edit</span>
+          </Button>
+        ) : null}
+        {canDelete ? (
+          <Button
+            type="button"
+            variant="danger"
+            onClick={() => setDeleteOpen(true)}
+          >
+            <Trash2Icon className="size-4" />
+            <span>Delete</span>
+          </Button>
+        ) : null}
+      </div>
+    ) : undefined;
+
   return (
-    <div className="flex flex-col gap-6">
-      <Card>
-        <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4">
-            <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent text-ink">
-              <UserIcon className="size-7" />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <CardTitle className="text-xl">{fullName}</CardTitle>
-                <Badge variant="secondary">{typeLabel}</Badge>
-                {resident.isPrimary ? (
-                  <Badge variant="default">Primary Contact</Badge>
-                ) : null}
+    <PageShell
+      title="Resident Profile"
+      description="View contact details, flat allotment, and registered vehicles."
+      action={headerActions}
+      variant="plain"
+    >
+      <div className="flex flex-col gap-6">
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-4">
+              <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent text-ink">
+                <UserIcon className="size-7" />
               </div>
-              <p className="text-sm text-muted-foreground">
-                {resident.flat?.flatNumber
-                  ? `Flat ${resident.flat.flatNumber}${resident.tower?.towerName ? ` · ${resident.tower.towerName}` : ""}`
-                  : resident.tower?.towerName ?? "No flat assigned"}
-              </p>
+              <div className="flex flex-col gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <CardTitle className="text-xl">{fullName}</CardTitle>
+                  <Badge variant="secondary">{typeLabel}</Badge>
+                  {resident.isPrimary ? (
+                    <Badge variant="default">Primary Contact</Badge>
+                  ) : null}
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  {resident.flat?.flatNumber
+                    ? `Flat ${resident.flat.flatNumber}${resident.tower?.towerName ? ` · ${resident.tower.towerName}` : ""}`
+                    : resident.tower?.towerName ?? "No flat assigned"}
+                </p>
+              </div>
             </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {canUpdate ? (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setEditingSection("personal")}
-              >
-                <PencilIcon className="size-3.5" />
-                <span>Edit contact</span>
-              </Button>
-            ) : null}
-            {canDelete ? (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setDeleteOpen(true)}
-              >
-                <Trash2Icon className="size-3.5 text-destructive" />
-                <span>Remove</span>
-              </Button>
-            ) : null}
-          </div>
-        </CardHeader>
-      </Card>
-
-      <InfoGrid columns={2}>
-        <InfoSection
-          title="Contact Info"
-          description="Phone and email for this resident."
-          icon={<PhoneIcon className="size-4" />}
-          actions={
-            canUpdate ? (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={() => setEditingSection("personal")}
-              >
-                <PencilIcon className="size-3.5" />
-                <span>Edit</span>
-              </Button>
-            ) : null
-          }
-        >
-          <InfoField
-            icon={<PhoneIcon className="size-4" />}
-            label="Mobile phone"
-            value={resident.userDetails?.phoneNumber}
-            emptyFallback="Not set"
-          />
-          <InfoField
-            icon={<MailIcon className="size-4" />}
-            label="Email address"
-            value={resident.userDetails?.email}
-            emptyFallback="Not set"
-          />
-        </InfoSection>
-
-        <InfoSection
-          title="Residency & Identity"
-          description="Flat allotment, ownership, and verification."
-          icon={<HomeIcon className="size-4" />}
-          actions={
-            canUpdate ? (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={() => setEditingSection("allotment")}
-              >
-                <PencilIcon className="size-3.5" />
-                <span>Edit</span>
-              </Button>
-            ) : null
-          }
-        >
-          <InfoField
-            icon={<BuildingIcon className="size-4" />}
-            label="Tower"
-            value={resident.tower?.towerName}
-            emptyFallback="N/A"
-          />
-          <InfoField
-            icon={<HomeIcon className="size-4" />}
-            label="Flat"
-            value={resident.flat?.flatNumber}
-            emptyFallback="N/A"
-          />
-          <InfoField
-            icon={<CalendarIcon className="size-4" />}
-            label="Move-in date"
-            value={resident.moveInDate}
-          />
-          <InfoField
-            icon={<ShieldCheckIcon className="size-4" />}
-            label="Ownership"
-            value={ownershipLabel}
-          />
-          {resident.docType !== "NONE" ? (
+          </CardHeader>
+          <CardContent>
+          <InfoGrid columns={3}>
             <InfoField
-              icon={<FileTextIcon className="size-4" />}
-              label={docLabel}
-              value={resident.documentNumber}
-              emptyFallback="Not provided"
+              variant="stacked"
+              icon={<PhoneIcon className="size-4" />}
+              label="Mobile phone"
+              value={resident.userDetails?.phoneNumber}
+              emptyFallback="Not set"
             />
-          ) : null}
-        </InfoSection>
-      </InfoGrid>
+            <InfoField
+              variant="stacked"
+              icon={<MailIcon className="size-4" />}
+              label="Email address"
+              value={resident.userDetails?.email}
+              emptyFallback="Not set"
+            />
+            <InfoField
+              variant="stacked"
+              icon={<BuildingIcon className="size-4" />}
+              label="Tower"
+              value={resident.tower?.towerName}
+              emptyFallback="N/A"
+            />
+            <InfoField
+              variant="stacked"
+              icon={<HomeIcon className="size-4" />}
+              label="Flat"
+              value={resident.flat?.flatNumber}
+              emptyFallback="N/A"
+            />
+            <InfoField
+              variant="stacked"
+              icon={<CalendarIcon className="size-4" />}
+              label="Move-in date"
+              value={resident.moveInDate}
+            />
+            <InfoField
+              variant="stacked"
+              icon={<ShieldCheckIcon className="size-4" />}
+              label="Ownership"
+              value={ownershipLabel}
+            />
+            {resident.docType !== "NONE" ? (
+              <InfoField
+                variant="stacked"
+                icon={<FileTextIcon className="size-4" />}
+                label={docLabel}
+                value={resident.documentNumber}
+                emptyFallback="Not provided"
+              />
+            ) : null}
+          </InfoGrid>
+        </CardContent>
+      </Card>
 
       <InfoSection
         title="Vehicles"
@@ -296,7 +269,6 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
           canUpdate ? (
             <Button
               type="button"
-              size="sm"
               onClick={() => {
                 setEditingVehicleIndex(null);
                 setVehicleDialogOpen(true);
@@ -319,12 +291,11 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
 
       {canUpdate ? (
         <>
-          <ResidentSectionDialog
+          <ResidentFormDialog
+            mode="edit"
             resident={resident}
-            section={editingSection}
-            onOpenChange={(open) => {
-              if (!open) setEditingSection(null);
-            }}
+            open={editOpen}
+            onOpenChange={setEditOpen}
           />
           <ResidentVehicleDialog
             open={vehicleDialogOpen}
@@ -356,6 +327,7 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
         isPending={isDeleting}
         onConfirm={handleConfirmDelete}
       />
-    </div>
+      </div>
+    </PageShell>
   );
 }

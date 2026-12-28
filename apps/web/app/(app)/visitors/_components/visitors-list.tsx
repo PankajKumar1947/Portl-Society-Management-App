@@ -7,9 +7,10 @@ import { updateVisitorStatus, visitorQueries } from "@repo/api-client";
 import { useGetVisitors } from "@repo/operations";
 import { useQueryClient } from "@tanstack/react-query";
 import { DataTable } from "@/components/data-table/data-table";
+import { DataTableFacetedFilter } from "@/components/data-table/data-table-faceted-filter";
 import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
+import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useDataTable } from "@/hooks/use-data-table";
 import { CreateVisitorDialog } from "./create-visitor-dialog";
 import { getVisitorsColumns } from "./visitors-columns";
@@ -81,34 +82,39 @@ export function VisitorsList() {
   });
 
   return (
-    <div className="flex flex-col gap-4">
-      <Tabs
-        value={category}
-        onValueChange={(value) => {
-          if (value === "visitors" || value === "residents") {
-            setCategory(value);
-          }
-        }}
-      >
-        <TabsList>
-          <TabsTrigger value="visitors">Visitors</TabsTrigger>
-          <TabsTrigger value="residents">Residents & Family</TabsTrigger>
-        </TabsList>
-      </Tabs>
-
+    <PageShell
+      title="Visitors & Gate Passes"
+      description="Pre-approve guests, manage entry requests, and track gate activity."
+      action={
+        <Button type="button" onClick={() => setCreateOpen(true)}>
+          <PlusIcon className="size-4" />
+          <span>Add visitor</span>
+        </Button>
+      }
+    >
       <DataTable table={table} aria-label="Visitors directory">
         <DataTableToolbar
           table={table}
           globalFilterPlaceholder="Search visitors..."
-        >
-          <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
-            <PlusIcon className="size-4" />
-            <span>Add visitor</span>
-          </Button>
-        </DataTableToolbar>
+          leading={
+            <DataTableFacetedFilter
+              title="Category"
+              value={category}
+              options={[
+                { label: "Visitors", value: "visitors" },
+                { label: "Residents & Family", value: "residents" },
+              ]}
+              onValueChange={(value) => {
+                if (value === "visitors" || value === "residents") {
+                  setCategory(value);
+                }
+              }}
+            />
+          }
+        />
       </DataTable>
 
       <CreateVisitorDialog open={createOpen} onOpenChange={setCreateOpen} />
-    </div>
+    </PageShell>
   );
 }

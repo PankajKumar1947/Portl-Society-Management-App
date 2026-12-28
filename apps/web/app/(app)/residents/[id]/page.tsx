@@ -1,5 +1,5 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
-import { PageHeader } from "@/components/page-header";
 import { PageLoadingSkeleton } from "@/components/status-state";
 import { ResidentDetail } from "../_components/resident-detail";
 
@@ -12,20 +12,25 @@ async function ResidentDetailContent({
   return <ResidentDetail residentId={id} />;
 }
 
+export const metadata: Metadata = {
+  title: "Resident Profile · portl",
+  description: "View contact details, flat allotment, and registered vehicles.",
+};
+
 export default function ResidentDetailPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   return (
-    <div className="flex flex-col gap-6 p-4 lg:p-6">
-      <PageHeader
-        title="Resident Profile"
-        description="View contact details, flat allotment, and registered vehicles."
-      />
-      <Suspense fallback={<PageLoadingSkeleton />}>
-        <ResidentDetailContent params={params} />
-      </Suspense>
-    </div>
+    <Suspense
+      fallback={
+        <div className="p-4 lg:p-6">
+          <PageLoadingSkeleton />
+        </div>
+      }
+    >
+      <ResidentDetailContent params={params} />
+    </Suspense>
   );
 }

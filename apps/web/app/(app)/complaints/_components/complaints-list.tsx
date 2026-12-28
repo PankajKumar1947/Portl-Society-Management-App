@@ -11,6 +11,7 @@ import { AclResource, type ComplaintData } from "@repo/schema";
 import { ConfirmModal } from "@/components/confirm-modal";
 import { DataTable } from "@/components/data-table/data-table";
 import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
+import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
 import { useDataTable } from "@/hooks/use-data-table";
@@ -66,23 +67,23 @@ export function ComplaintsList() {
   };
 
   return (
-    <>
+    <PageShell
+      title="Complaints"
+      description="Review resident complaints, assign staff, and track resolution progress."
+      action={
+        canCreate ? (
+          <Button type="button" onClick={() => setCreateOpen(true)}>
+            <PlusIcon className="size-4" />
+            <span>New complaint</span>
+          </Button>
+        ) : undefined
+      }
+    >
       <DataTable table={table} aria-label="Society complaints">
         <DataTableToolbar
           table={table}
           globalFilterPlaceholder="Search complaints..."
-        >
-          {canCreate ? (
-            <Button
-              type="button"
-              size="sm"
-              onClick={() => setCreateOpen(true)}
-            >
-              <PlusIcon className="size-4" />
-              <span>New complaint</span>
-            </Button>
-          ) : null}
-        </DataTableToolbar>
+        />
       </DataTable>
 
       {createOpen ? (
@@ -100,6 +101,6 @@ export function ComplaintsList() {
         isPending={isDeleting}
         onConfirm={handleConfirmDelete}
       />
-    </>
+    </PageShell>
   );
 }

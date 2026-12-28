@@ -1,14 +1,11 @@
-import { PageHeader } from "@/components/page-header";
+import type { Metadata } from "next";
 import { AmenitiesList } from "./_components/amenities-list";
 
+export const metadata: Metadata = {
+  title: "Amenities · portl",
+  description: "Browse society facilities, check availability, and reserve time slots.",
+};
+
 export default function AmenitiesPage() {
-  return (
-    <div className="flex flex-col gap-6 p-4 lg:p-6">
-      <PageHeader
-        title="Amenities"
-        description="Browse society facilities, check availability, and reserve time slots."
-      />
-      <AmenitiesList />
-    </div>
-  );
+  return <AmenitiesList />;
 }

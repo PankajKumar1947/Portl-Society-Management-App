@@ -1,17 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
   ArrowRightIcon,
   BathIcon,
   BedDoubleIcon,
-  BuildingIcon,
   DoorOpenIcon,
-  HashIcon,
   HomeIcon,
   LayersIcon,
-  MapPinIcon,
   PencilIcon,
   PlusIcon,
   SearchIcon,
@@ -32,6 +28,7 @@ import {
 } from "@repo/schema";
 import { ConfirmModal } from "@/components/confirm-modal";
 import { InfoField, InfoGrid, InfoSection } from "@/components/info";
+import { PageShell } from "@/components/page-shell";
 import { PageLoadingSkeleton, StatusStateCard } from "@/components/status-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -44,6 +41,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
+import { FlatDetailDialog } from "./flat-detail-dialog";
 import { FlatFormDialog } from "./flat-form-dialog";
 import { TowerFormDialog } from "./tower-form-dialog";
 
@@ -53,6 +51,12 @@ function getStatusBadgeVariant(
   if (status === "OCCUPIED") return "default";
   if (status === "VACANT") return "secondary";
   return "outline";
+}
+
+function formatFlatTitle(flatNumber: string): string {
+  return flatNumber.toLowerCase().startsWith("flat")
+    ? flatNumber
+    : `Flat ${flatNumber}`;
 }
 
 export function TowerDetail({ towerId }: { towerId: string }) {
@@ -74,6 +78,7 @@ export function TowerDetail({ towerId }: { towerId: string }) {
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [towerDialogOpen, setTowerDialogOpen] = useState(false);
   const [flatDialogOpen, setFlatDialogOpen] = useState(false);
+  const [viewingFlat, setViewingFlat] = useState<Flat | null>(null);
   const [editingFlat, setEditingFlat] = useState<Flat | null>(null);
   const [deletingFlat, setDeletingFlat] = useState<Flat | null>(null);
 
@@ -83,19 +88,31 @@ export function TowerDetail({ towerId }: { towerId: string }) {
   );
 
   if ((isTowerLoading || isFlatsLoading) && !tower) {
-    return <PageLoadingSkeleton />;
+    return (
+      <PageShell
+        title="Tower Details"
+        description="Inspect tower information and manage flat units."
+      >
+        <PageLoadingSkeleton />
+      </PageShell>
+    );
   }
 
   if (towerError || flatsError || !tower) {
     return (
-      <StatusStateCard
-        title="Unable to load tower"
-        description="We could not fetch this tower and its flats right now."
-        actionLabel="Retry"
-        onAction={() => {
-          void Promise.all([refetchTower(), refetchFlats()]);
-        }}
-      />
+      <PageShell
+        title="Tower Details"
+        description="Inspect tower information and manage flat units."
+      >
+        <StatusStateCard
+          title="Unable to load tower"
+          description="We could not fetch this tower and its flats right now."
+          actionLabel="Retry"
+          onAction={() => {
+            void Promise.all([refetchTower(), refetchFlats()]);
+          }}
+        />
+      </PageShell>
     );
   }
 
@@ -120,70 +137,62 @@ export function TowerDetail({ towerId }: { towerId: string }) {
     if (!deletingFlat) return;
     deleteFlat(undefined, {
       onSuccess: () => {
-        toast.success(`Flat ${deletingFlat.flatNumber} deleted.`);
+        toast.success(`${formatFlatTitle(deletingFlat.flatNumber)} deleted.`);
         setDeletingFlat(null);
       },
     });
   };
 
-  return (
-    <div className="flex flex-col gap-6">
-      <InfoSection
-        title={tower.towerName}
-        description={tower.location || "Tower summary and unit count"}
-        icon={<BuildingIcon className="size-4" />}
-        actions={
-          canUpdateTower ? (
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setTowerDialogOpen(true)}
-            >
-              <PencilIcon className="size-3.5" />
-              <span>Edit tower</span>
-            </Button>
-          ) : null
-        }
-      >
-        <InfoGrid columns={4}>
-          <InfoField
-            variant="card"
-            icon={<MapPinIcon className="size-4" />}
-            label="Location"
-            value={tower.location}
-            emptyFallback="Not set"
-          />
-          <InfoField
-            variant="card"
-            icon={<HashIcon className="size-4" />}
-            label="Reg. number"
-            value={tower.appNumber}
-            emptyFallback="Not set"
-          />
-          <InfoField
-            variant="card"
-            icon={<LayersIcon className="size-4" />}
-            label="Total floors"
-            value={
-              tower.totalFloors !== undefined
-                ? String(tower.totalFloors)
-                : undefined
-            }
-            emptyFallback="Not set"
-          />
-          <InfoField
-            variant="card"
-            tone="accent"
-            icon={<HomeIcon className="size-4" />}
-            label="Total flats"
-            value={String(flats?.length ?? 0)}
-          />
-        </InfoGrid>
-      </InfoSection>
+  const occupiedCount = (flats ?? []).filter(
+    (flat) => flat.status === "OCCUPIED",
+  ).length;
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
+  const headerActions = (
+    <div className="flex flex-wrap items-center gap-2">
+      {canUpdateTower ? (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => setTowerDialogOpen(true)}
+        >
+          <PencilIcon className="size-3.5" />
+          <span>Edit tower</span>
+        </Button>
+      ) : null}
+      {canCreateFlat ? (
+        <Button
+          type="button"
+          onClick={() => {
+            setEditingFlat(null);
+            setFlatDialogOpen(true);
+          }}
+        >
+          <PlusIcon className="size-4" />
+          <span>Add flat</span>
+        </Button>
+      ) : null}
+    </div>
+  );
+
+  const towerMeta = [
+    tower.location ? `Location: ${tower.location}` : null,
+    tower.appNumber ? `Reg: ${tower.appNumber}` : null,
+    tower.totalFloors !== undefined ? `${tower.totalFloors} floors` : null,
+    `${flats?.length ?? 0} flat${(flats?.length ?? 0) === 1 ? "" : "s"} (${occupiedCount} occupied)`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  return (
+    <PageShell
+      title={tower.towerName}
+      description={towerMeta}
+      action={headerActions}
+    >
+      <div className="flex flex-col gap-6">
+
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative w-full sm:max-w-xs">
             <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -199,8 +208,14 @@ export function TowerDetail({ towerId }: { towerId: string }) {
               if (value !== null) setStatusFilter(value);
             }}
           >
-            <SelectTrigger className="w-full sm:w-48">
-              <SelectValue placeholder="All statuses" />
+            <SelectTrigger className="w-full sm:w-44">
+              <SelectValue>
+                {statusFilter === "ALL"
+                  ? "All statuses"
+                  : (FLAT_STATUS_OPTIONS.find(
+                      (opt) => opt.value === statusFilter,
+                    )?.label ?? statusFilter)}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="ALL">All statuses</SelectItem>
@@ -213,145 +228,150 @@ export function TowerDetail({ towerId }: { towerId: string }) {
           </Select>
         </div>
 
-        {canCreateFlat ? (
-          <Button
-            type="button"
-            onClick={() => {
-              setEditingFlat(null);
-              setFlatDialogOpen(true);
-            }}
-          >
-            <PlusIcon className="size-4" />
-            <span>Add flat</span>
-          </Button>
-        ) : null}
+        {filteredFlats.length === 0 ? (
+          <StatusStateCard
+            title={
+              query || statusFilter !== "ALL"
+                ? "No matching flats"
+                : "No flats yet"
+            }
+            description={
+              query || statusFilter !== "ALL"
+                ? "Try adjusting your search or status filter."
+                : "Add the first flat unit to this tower."
+            }
+            actionLabel={
+              !query && statusFilter === "ALL" && canCreateFlat
+                ? "Add flat"
+                : undefined
+            }
+            onAction={
+              !query && statusFilter === "ALL" && canCreateFlat
+                ? () => {
+                    setEditingFlat(null);
+                    setFlatDialogOpen(true);
+                  }
+                : undefined
+            }
+          />
+        ) : (
+          <InfoGrid columns={3}>
+            {filteredFlats.map((flat) => {
+              const statusLabel =
+                FLAT_STATUS_OPTIONS.find((opt) => opt.value === flat.status)
+                  ?.label ?? flat.status;
+              const flatTitle = formatFlatTitle(flat.flatNumber);
+
+              return (
+                <InfoSection
+                  key={flat.flatId}
+                  title={flatTitle}
+                  icon={<HomeIcon className="size-4" />}
+                  actions={
+                    <div className="flex items-center gap-1">
+                      <Badge variant={getStatusBadgeVariant(flat.status)}>
+                        {statusLabel}
+                      </Badge>
+                      {canUpdateFlat ? (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={`Edit ${flatTitle}`}
+                          onClick={() => {
+                            setEditingFlat(flat);
+                            setFlatDialogOpen(true);
+                          }}
+                        >
+                          <PencilIcon className="size-3.5" />
+                        </Button>
+                      ) : null}
+                      {canDeleteFlat ? (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={`Delete ${flatTitle}`}
+                          onClick={() => setDeletingFlat(flat)}
+                        >
+                          <Trash2Icon className="size-3.5 text-destructive" />
+                        </Button>
+                      ) : null}
+                    </div>
+                  }
+                  footer={
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setViewingFlat(flat)}
+                    >
+                      <span>View details</span>
+                      <ArrowRightIcon className="size-3.5" />
+                    </Button>
+                  }
+                >
+                  <InfoGrid columns={2} gap="sm">
+                    <InfoField
+                      variant="pill"
+                      icon={<LayersIcon className="size-3.5" />}
+                      label="Floor"
+                      value={
+                        flat.floorNumber !== undefined
+                          ? String(flat.floorNumber)
+                          : "Not set"
+                      }
+                    />
+                    <InfoField
+                      variant="pill"
+                      icon={<BedDoubleIcon className="size-3.5" />}
+                      label="Rooms"
+                      value={String(flat.numberOfRooms ?? 0)}
+                    />
+                    <InfoField
+                      variant="pill"
+                      icon={<BathIcon className="size-3.5" />}
+                      label="Baths"
+                      value={String(flat.numberOfBathrooms ?? 0)}
+                    />
+                    <InfoField
+                      variant="pill"
+                      icon={<UtensilsIcon className="size-3.5" />}
+                      label="Kitchen"
+                      value={String(flat.kitchen ?? 0)}
+                    />
+                    <InfoField
+                      variant="pill"
+                      icon={<DoorOpenIcon className="size-3.5" />}
+                      label="Balcony"
+                      value={String(flat.balcony ?? 0)}
+                    />
+                  </InfoGrid>
+                </InfoSection>
+              );
+            })}
+          </InfoGrid>
+        )}
       </div>
-
-      {filteredFlats.length === 0 ? (
-        <StatusStateCard
-          title={
-            query || statusFilter !== "ALL"
-              ? "No matching flats"
-              : "No flats yet"
-          }
-          description={
-            query || statusFilter !== "ALL"
-              ? "Try adjusting your search or status filter."
-              : "Add the first flat unit to this tower."
-          }
-          actionLabel={
-            !query && statusFilter === "ALL" && canCreateFlat
-              ? "Add flat"
-              : undefined
-          }
-          onAction={
-            !query && statusFilter === "ALL" && canCreateFlat
-              ? () => {
-                  setEditingFlat(null);
-                  setFlatDialogOpen(true);
-                }
-              : undefined
-          }
-        />
-      ) : (
-        <InfoGrid columns={3}>
-          {filteredFlats.map((flat) => {
-            const statusLabel =
-              FLAT_STATUS_OPTIONS.find((opt) => opt.value === flat.status)
-                ?.label ?? flat.status;
-
-            return (
-              <InfoSection
-                key={flat.flatId}
-                title={`Flat ${flat.flatNumber}`}
-                description={
-                  flat.floorNumber !== undefined
-                    ? `Floor ${flat.floorNumber}`
-                    : undefined
-                }
-                icon={<HomeIcon className="size-4" />}
-                actions={
-                  <div className="flex items-center gap-1">
-                    <Badge variant={getStatusBadgeVariant(flat.status)}>
-                      {statusLabel}
-                    </Badge>
-                    {canUpdateFlat ? (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={`Edit Flat ${flat.flatNumber}`}
-                        onClick={() => {
-                          setEditingFlat(flat);
-                          setFlatDialogOpen(true);
-                        }}
-                      >
-                        <PencilIcon className="size-3.5" />
-                      </Button>
-                    ) : null}
-                    {canDeleteFlat ? (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={`Delete Flat ${flat.flatNumber}`}
-                        onClick={() => setDeletingFlat(flat)}
-                      >
-                        <Trash2Icon className="size-3.5 text-destructive" />
-                      </Button>
-                    ) : null}
-                  </div>
-                }
-                footer={
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    nativeButton={false}
-                    render={
-                      <Link href={`/towers/${towerId}/flats/${flat.flatId}`} />
-                    }
-                  >
-                    <span>View details</span>
-                    <ArrowRightIcon className="size-3.5" />
-                  </Button>
-                }
-              >
-                <InfoGrid columns={2} gap="sm">
-                  <InfoField
-                    variant="pill"
-                    icon={<BedDoubleIcon className="size-3.5" />}
-                    label="Rooms"
-                    value={String(flat.numberOfRooms ?? 0)}
-                  />
-                  <InfoField
-                    variant="pill"
-                    icon={<BathIcon className="size-3.5" />}
-                    label="Baths"
-                    value={String(flat.numberOfBathrooms ?? 0)}
-                  />
-                  <InfoField
-                    variant="pill"
-                    icon={<UtensilsIcon className="size-3.5" />}
-                    label="Kitchen"
-                    value={String(flat.kitchen ?? 0)}
-                  />
-                  <InfoField
-                    variant="pill"
-                    icon={<DoorOpenIcon className="size-3.5" />}
-                    label="Balcony"
-                    value={String(flat.balcony ?? 0)}
-                  />
-                </InfoGrid>
-              </InfoSection>
-            );
-          })}
-        </InfoGrid>
-      )}
 
       <TowerFormDialog
         open={towerDialogOpen}
         onOpenChange={setTowerDialogOpen}
         tower={tower}
+      />
+
+      <FlatDetailDialog
+        flat={viewingFlat}
+        towerName={tower.towerName}
+        open={viewingFlat !== null}
+        onOpenChange={(open) => {
+          if (!open) setViewingFlat(null);
+        }}
+        canUpdate={canUpdateFlat}
+        onEdit={(flat) => {
+          setEditingFlat(flat);
+          setFlatDialogOpen(true);
+        }}
       />
 
       <FlatFormDialog
@@ -367,11 +387,11 @@ export function TowerDetail({ towerId }: { towerId: string }) {
           if (!open) setDeletingFlat(null);
         }}
         title="Delete flat"
-        description={`Are you sure you want to delete Flat ${deletingFlat?.flatNumber ?? ""}? This action cannot be undone.`}
+        description={`Are you sure you want to delete ${deletingFlat ? formatFlatTitle(deletingFlat.flatNumber) : "this flat"}? This action cannot be undone.`}
         confirmLabel={isDeletingFlat ? "Deleting..." : "Delete"}
         isPending={isDeletingFlat}
         onConfirm={handleConfirmDeleteFlat}
       />
-    </div>
+    </PageShell>
   );
 }

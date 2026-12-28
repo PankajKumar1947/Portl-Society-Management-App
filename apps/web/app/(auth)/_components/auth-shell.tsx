@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { sharedContent } from "@/content/landing";
 import { brandAssets, illustrations } from "@/lib/assets";
 
@@ -102,7 +103,7 @@ export function AuthShell({
               {backHref ? (
                 <Link
                   href={backHref}
-                  className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className={buttonVariants({ variant: "default" })}
                 >
                   <ArrowLeft className="size-4" />
                   {backLabel}

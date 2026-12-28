@@ -1,5 +1,5 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
-import { PageHeader } from "@/components/page-header";
 import { PageLoadingSkeleton } from "@/components/status-state";
 import { ComplaintDetail } from "../_components/complaint-detail";
 
@@ -12,20 +12,25 @@ async function ComplaintDetailContent({
   return <ComplaintDetail complaintId={id} />;
 }
 
+export const metadata: Metadata = {
+  title: "Complaint Details · portl",
+  description: "Review complaint details, status updates, and resolution timeline.",
+};
+
 export default function ComplaintDetailPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   return (
-    <div className="flex flex-col gap-6 p-4 lg:p-6">
-      <PageHeader
-        title="Complaint Details"
-        description="Review complaint details, status updates, and resolution timeline."
-      />
-      <Suspense fallback={<PageLoadingSkeleton />}>
-        <ComplaintDetailContent params={params} />
-      </Suspense>
-    </div>
+    <Suspense
+      fallback={
+        <div className="p-4 lg:p-6">
+          <PageLoadingSkeleton />
+        </div>
+      }
+    >
+      <ComplaintDetailContent params={params} />
+    </Suspense>
   );
 }

@@ -56,16 +56,16 @@ export function SiteHeader() {
           <Button
             nativeButton={false}
             render={<a href={headerContent.ctaHref} />}
-            className="h-10 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/85"
+            className="h-10 rounded-full px-5 text-sm font-semibold"
           >
             {headerContent.ctaLabel}
             <ArrowUpRight />
           </Button>
         </div>
 
-        <button
+        <Button
           type="button"
-          className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-ink md:hidden"
+          className="size-10 rounded-xl md:hidden"
           aria-label={
             isOpen ? headerContent.menuCloseLabel : headerContent.menuOpenLabel
           }
@@ -74,7 +74,7 @@ export function SiteHeader() {
           onClick={() => setIsOpen((open) => !open)}
         >
           {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        </Button>
       </div>
 
       {isOpen && (
@@ -102,7 +102,7 @@ export function SiteHeader() {
                 onClick={() => setIsOpen(false)}
               />
             }
-            className="mt-3 h-11 w-full rounded-xl bg-primary text-sm font-semibold text-primary-foreground hover:bg-primary/85"
+            className="mt-3 h-11 w-full rounded-xl text-sm font-semibold"
           >
             {headerContent.ctaLabel}
             <ArrowUpRight />

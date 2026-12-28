@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { SocietyOverview } from "./_components/society-overview";
+
+export const metadata: Metadata = {
+  title: "My Society · portl",
+  description: "View your community profile, joining code, and contact details.",
+};
 
 export default function SocietyPage() {
   return (

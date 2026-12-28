@@ -56,9 +56,6 @@ function formatSegmentLabel(
   if (prevSegment === "towers") {
     return isLast ? "Tower Details" : "Tower";
   }
-  if (prevSegment === "flats") {
-    return isLast ? "Flat Details" : "Flat";
-  }
   if (prevSegment === "residents") {
     return isLast ? "Resident Details" : "Resident";
   }

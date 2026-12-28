@@ -25,7 +25,6 @@ export type SidebarIconName =
   | "helpdesk"
   | "complaints"
   | "notifications"
-  | "settings"
   | "support";
 
 export type DashboardNavItem = {
@@ -39,21 +38,17 @@ export const dashboardContent = {
   headerTitle: "Dashboard",
   sidebar: {
     brandHref: "/dashboard",
-    mainLabel: "Operations",
-    communityLabel: "Community",
     userMenu: {
       guestName: "Guest",
       guestEmail: "guest@portl.local",
       fallbackInitials: "PT",
       accountLabel: "Profile",
       accountHref: "/profile",
-      notificationsLabel: "Notifications",
-      notificationsHref: "/notifications",
       settingsLabel: "Settings",
       settingsHref: "/profile/settings",
       signOutLabel: "Sign out",
     },
-    navMain: [
+    nav: [
       { title: "Dashboard", url: "/dashboard", iconName: "dashboard" },
       {
         title: "Society",
@@ -97,8 +92,6 @@ export const dashboardContent = {
         iconName: "amenities",
         resource: AclResource.AMENITIES,
       },
-    ] satisfies DashboardNavItem[],
-    navCommunity: [
       {
         title: "Notices",
         url: "/notices",
@@ -129,18 +122,11 @@ export const dashboardContent = {
         iconName: "complaints",
         resource: AclResource.COMPLAINTS,
       },
-    ] satisfies DashboardNavItem[],
-    navSecondary: [
       {
         title: "Notifications",
         url: "/notifications",
         iconName: "notifications",
         resource: AclResource.NOTIFICATIONS,
-      },
-      {
-        title: "Settings",
-        url: "/profile/settings",
-        iconName: "settings",
       },
       {
         title: "Support",

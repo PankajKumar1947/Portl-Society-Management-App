@@ -41,7 +41,7 @@ export function Hero() {
             <Button
               nativeButton={false}
               render={<a href={heroContent.primaryCta.href} />}
-              className="h-12 rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground hover:bg-primary/85"
+              className="h-12 rounded-full px-6 text-base font-semibold"
             >
               {heroContent.primaryCta.label}
               <ArrowRight />

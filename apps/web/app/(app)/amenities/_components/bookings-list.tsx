@@ -10,6 +10,7 @@ import type { AmenityBookingData } from "@repo/schema";
 import { ConfirmModal } from "@/components/confirm-modal";
 import { DataTable } from "@/components/data-table/data-table";
 import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
+import { PageShell } from "@/components/page-shell";
 import { useDataTable } from "@/hooks/use-data-table";
 import { BookingDetailDialog } from "./booking-detail-dialog";
 import { getBookingsColumns } from "./bookings-columns";
@@ -68,7 +69,10 @@ export function BookingsList() {
   };
 
   return (
-    <>
+    <PageShell
+      title="My Bookings"
+      description="View upcoming, past, and cancelled amenity reservations."
+    >
       <DataTable table={table} aria-label="Amenity bookings">
         <DataTableToolbar
           table={table}
@@ -96,6 +100,6 @@ export function BookingsList() {
         isPending={isCancelling}
         onConfirm={handleConfirmCancel}
       />
-    </>
+    </PageShell>
   );
 }

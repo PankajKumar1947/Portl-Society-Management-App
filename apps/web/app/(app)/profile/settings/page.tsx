@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { ProfileSettings } from "../_components/profile-settings";
+
+export const metadata: Metadata = {
+  title: "Settings · portl",
+  description: "Manage your account security and active session.",
+};
 
 export default function ProfileSettingsPage() {
   return (

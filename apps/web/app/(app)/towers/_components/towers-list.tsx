@@ -18,6 +18,7 @@ import { useDeleteTower, useGetTowers } from "@repo/operations";
 import { AclResource, type Tower } from "@repo/schema";
 import { ConfirmModal } from "@/components/confirm-modal";
 import { InfoField, InfoGrid, InfoSection } from "@/components/info";
+import { PageShell } from "@/components/page-shell";
 import { PageLoadingSkeleton, StatusStateCard } from "@/components/status-state";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,23 +37,6 @@ export function TowersList() {
   const { mutate: deleteTower, isPending: isDeleting } = useDeleteTower(
     deletingTower?.towerId ?? "",
   );
-
-  if (isLoading && !towers) {
-    return <PageLoadingSkeleton />;
-  }
-
-  if (error) {
-    return (
-      <StatusStateCard
-        title="Unable to load towers"
-        description="We could not fetch your society towers right now. Please try again."
-        actionLabel="Retry"
-        onAction={() => {
-          void refetch();
-        }}
-      />
-    );
-  }
 
   const canCreate = can(AclResource.TOWERS, "create");
   const canUpdate = can(AclResource.TOWERS, "update");
@@ -88,9 +72,51 @@ export function TowersList() {
     });
   };
 
+  const addTowerAction = canCreate ? (
+    <Button type="button" onClick={handleOpenCreate}>
+      <PlusIcon className="size-4" />
+      <span>Add tower</span>
+    </Button>
+  ) : null;
+
+  if (isLoading && !towers) {
+    return (
+      <PageShell
+        title="Towers & Apartments"
+        description="Manage residential blocks, floors, and flat units."
+        action={addTowerAction}
+      >
+        <PageLoadingSkeleton />
+      </PageShell>
+    );
+  }
+
+  if (error) {
+    return (
+      <PageShell
+        title="Towers & Apartments"
+        description="Manage residential blocks, floors, and flat units."
+        action={addTowerAction}
+      >
+        <StatusStateCard
+          title="Unable to load towers"
+          description="We could not fetch your society towers right now. Please try again."
+          actionLabel="Retry"
+          onAction={() => {
+            void refetch();
+          }}
+        />
+      </PageShell>
+    );
+  }
+
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <PageShell
+      title="Towers & Apartments"
+      description="Manage residential blocks, floors, and flat units."
+      action={addTowerAction}
+    >
+      <div className="flex flex-col gap-6">
         <div className="relative w-full sm:max-w-xs">
           <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -100,13 +126,6 @@ export function TowersList() {
             className="pl-9"
           />
         </div>
-        {canCreate ? (
-          <Button type="button" onClick={handleOpenCreate}>
-            <PlusIcon className="size-4" />
-            <span>Add tower</span>
-          </Button>
-        ) : null}
-      </div>
 
       {filteredTowers.length === 0 ? (
         <StatusStateCard
@@ -211,6 +230,7 @@ export function TowersList() {
         isPending={isDeleting}
         onConfirm={handleConfirmDelete}
       />
-    </div>
+      </div>
+    </PageShell>
   );
 }

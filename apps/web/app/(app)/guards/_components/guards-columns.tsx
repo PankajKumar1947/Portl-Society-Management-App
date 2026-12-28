@@ -128,14 +128,14 @@ export function getGuardsColumns({
       id: "actions",
       enableSorting: false,
       enableHiding: false,
-      header: () => <div className="text-right">Actions</div>,
+      header: () => <div className="text-center">Actions</div>,
       cell: ({ row }) => {
         const guard = row.original;
         const fullName =
           `${guard.userDetails?.firstName ?? ""} ${guard.userDetails?.lastName ?? ""}`.trim() ||
           "Guard";
         return (
-          <div className="flex items-center justify-end gap-1">
+          <div className="flex items-center justify-center gap-1">
             <Button
               variant="ghost"
               size="icon-sm"

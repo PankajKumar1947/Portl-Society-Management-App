@@ -1,7 +1,7 @@
 "use client";
 
 import { type ColumnDef, createColumnHelper } from "@tanstack/react-table";
-import { CheckIcon } from "lucide-react";
+import { CheckIcon, EyeIcon } from "lucide-react";
 import {
   NOTIFICATION_TYPES,
   type NotificationData,
@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 
 const columnHelper = createColumnHelper<DataTableFeatures, NotificationData>();
 
-const NOTIFICATION_TYPE_LABELS: Record<NotificationType, string> = {
+export const NOTIFICATION_TYPE_LABELS: Record<NotificationType, string> = {
   visitor_request: "Visitor Request",
   visitor_approved: "Visitor Approved",
   visitor_rejected: "Visitor Rejected",
@@ -45,9 +45,11 @@ function getTypeBadgeVariant(
 export function getNotificationsColumns({
   isMarkingId,
   onMarkAsRead,
+  onView,
 }: {
   isMarkingId: string | null;
   onMarkAsRead: (notification: NotificationData) => void;
+  onView: (notification: NotificationData) => void;
 }): ColumnDef<DataTableFeatures, NotificationData, unknown>[] {
   return [
     columnHelper.accessor((row) => `${row.title} ${row.body}`, {
@@ -59,7 +61,7 @@ export function getNotificationsColumns({
       cell: ({ row }) => {
         const item = row.original;
         return (
-          <div className="flex min-w-80 max-w-2xl items-start gap-2.5 py-0.5 whitespace-normal">
+          <div className="flex min-w-112 max-w-3xl items-start gap-2.5 py-0.5 whitespace-normal">
             <span
               className={cn(
                 "mt-1.5 size-2 shrink-0 rounded-full",
@@ -133,22 +135,32 @@ export function getNotificationsColumns({
       id: "actions",
       enableSorting: false,
       enableHiding: false,
-      header: () => <div className="text-right">Actions</div>,
+      header: () => <div className="text-center">Actions</div>,
       cell: ({ row }) => {
         const item = row.original;
-        if (item.read) return null;
         return (
-          <div className="flex items-center justify-end">
+          <div className="flex items-center justify-center gap-1">
             <Button
               type="button"
               variant="ghost"
               size="icon-sm"
-              disabled={isMarkingId === item.notificationId}
-              aria-label={`Mark "${item.title}" as read`}
-              onClick={() => onMarkAsRead(item)}
+              aria-label={`View "${item.title}"`}
+              onClick={() => onView(item)}
             >
-              <CheckIcon className="size-4 text-primary" />
+              <EyeIcon className="size-4" />
             </Button>
+            {item.read ? null : (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                disabled={isMarkingId === item.notificationId}
+                aria-label={`Mark "${item.title}" as read`}
+                onClick={() => onMarkAsRead(item)}
+              >
+                <CheckIcon className="size-4 text-primary" />
+              </Button>
+            )}
           </div>
         );
       },

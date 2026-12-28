@@ -27,6 +27,7 @@ import {
 } from "@repo/schema";
 import { ConfirmModal } from "@/components/confirm-modal";
 import { InfoField, InfoGrid, InfoSection } from "@/components/info";
+import { PageShell } from "@/components/page-shell";
 import { PageLoadingSkeleton, StatusStateCard } from "@/components/status-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -113,78 +114,13 @@ export function AmenitiesList() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-1 flex-wrap items-center gap-3">
-          <div className="relative w-full sm:max-w-xs">
-            <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search amenities..."
-              className="pl-9"
-            />
-          </div>
-          <Select
-            items={AMENITY_CATEGORY_OPTIONS}
-            value={category}
-            onValueChange={(value) => {
-              if (value !== null) setCategory(value);
-            }}
-          >
-            <SelectTrigger className="w-44">
-              <SelectValue placeholder="Category" />
-            </SelectTrigger>
-            <SelectContent>
-              {AMENITY_CATEGORY_OPTIONS.map((opt) => (
-                <SelectItem key={opt.value} value={opt.value}>
-                  {opt.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Select
-            items={AMENITY_TYPE_OPTIONS}
-            value={type}
-            onValueChange={(value) => {
-              if (value !== null) setType(value);
-            }}
-          >
-            <SelectTrigger className="w-36">
-              <SelectValue placeholder="Type" />
-            </SelectTrigger>
-            <SelectContent>
-              {AMENITY_TYPE_OPTIONS.map((opt) => (
-                <SelectItem key={opt.value} value={opt.value}>
-                  {opt.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Select
-            items={AMENITY_STATUS_OPTIONS}
-            value={status}
-            onValueChange={(value) => {
-              if (value !== null) setStatus(value);
-            }}
-          >
-            <SelectTrigger className="w-44">
-              <SelectValue placeholder="Status" />
-            </SelectTrigger>
-            <SelectContent>
-              {AMENITY_STATUS_OPTIONS.map((opt) => (
-                <SelectItem key={opt.value} value={opt.value}>
-                  {opt.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div className="flex items-center gap-2">
+    <PageShell
+      title="Amenities"
+      description="Browse society facilities, check availability, and reserve time slots."
+      action={
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="outline"
-            size="sm"
             nativeButton={false}
             render={<Link href="/amenities/bookings" />}
           >
@@ -194,7 +130,6 @@ export function AmenitiesList() {
           {canCreate ? (
             <Button
               type="button"
-              size="sm"
               onClick={() => {
                 setEditingAmenity(null);
                 setFormOpen(true);
@@ -205,145 +140,215 @@ export function AmenitiesList() {
             </Button>
           ) : null}
         </div>
-      </div>
+      }
+    >
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-1 flex-wrap items-center gap-3">
+            <div className="relative w-full sm:max-w-xs">
+              <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search amenities..."
+                className="pl-9"
+              />
+            </div>
+            <Select
+              items={AMENITY_CATEGORY_OPTIONS}
+              value={category}
+              onValueChange={(value) => {
+                if (value !== null) setCategory(value);
+              }}
+            >
+              <SelectTrigger className="w-44">
+                <SelectValue placeholder="Category" />
+              </SelectTrigger>
+              <SelectContent>
+                {AMENITY_CATEGORY_OPTIONS.map((opt) => (
+                  <SelectItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select
+              items={AMENITY_TYPE_OPTIONS}
+              value={type}
+              onValueChange={(value) => {
+                if (value !== null) setType(value);
+              }}
+            >
+              <SelectTrigger className="w-36">
+                <SelectValue placeholder="Type" />
+              </SelectTrigger>
+              <SelectContent>
+                {AMENITY_TYPE_OPTIONS.map((opt) => (
+                  <SelectItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select
+              items={AMENITY_STATUS_OPTIONS}
+              value={status}
+              onValueChange={(value) => {
+                if (value !== null) setStatus(value);
+              }}
+            >
+              <SelectTrigger className="w-44">
+                <SelectValue placeholder="Status" />
+              </SelectTrigger>
+              <SelectContent>
+                {AMENITY_STATUS_OPTIONS.map((opt) => (
+                  <SelectItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
 
-      {items.length === 0 ? (
-        <StatusStateCard
-          title="No amenities found"
-          description={
-            search || category !== "all" || type !== "all" || status !== "all"
-              ? "Try adjusting your search or filters."
-              : "Add your first society amenity such as a gym, clubhouse, or pool."
-          }
-          actionLabel={
-            !search &&
-            category === "all" &&
-            type === "all" &&
-            status === "all" &&
-            canCreate
-              ? "Add amenity"
-              : undefined
-          }
-          onAction={
-            !search &&
-            category === "all" &&
-            type === "all" &&
-            status === "all" &&
-            canCreate
-              ? () => {
-                  setEditingAmenity(null);
-                  setFormOpen(true);
-                }
-              : undefined
-          }
-        />
-      ) : (
-        <InfoGrid columns={3}>
-          {items.map((amenity) => {
-            const categoryLabel = amenity.category.replace(/_/g, " ");
-            const statusLabel = amenity.status.replace(/_/g, " ");
-            const locationText = [amenity.floorNumber, amenity.location]
-              .filter(Boolean)
-              .join(", ");
-
-            return (
-              <InfoSection
-                key={amenity.amenityId}
-                title={amenity.name}
-                description={`${categoryLabel} · ${amenity.type}`}
-                icon={<SparklesIcon className="size-4" />}
-                actions={
-                  <div className="flex items-center gap-1">
-                    <Badge variant={getStatusBadgeVariant(amenity.status)}>
-                      {statusLabel}
-                    </Badge>
-                    {canUpdate ? (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={`Edit ${amenity.name}`}
-                        onClick={() => {
-                          setEditingAmenity(amenity);
-                          setFormOpen(true);
-                        }}
-                      >
-                        <PencilIcon className="size-3.5" />
-                      </Button>
-                    ) : null}
-                    {canDelete ? (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={`Delete ${amenity.name}`}
-                        onClick={() => setDeletingAmenity(amenity)}
-                      >
-                        <Trash2Icon className="size-3.5 text-destructive" />
-                      </Button>
-                    ) : null}
-                  </div>
-                }
-                footer={
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    nativeButton={false}
-                    render={<Link href={`/amenities/${amenity.amenityId}`} />}
-                  >
-                    <span>View details</span>
-                    <ArrowRightIcon className="size-3.5" />
-                  </Button>
-                }
-              >
-                <InfoField
-                  icon={<UsersIcon className="size-4" />}
-                  label="Capacity"
-                  value={`${amenity.capacity} people`}
-                />
-                <InfoField
-                  icon={<MapPinIcon className="size-4" />}
-                  label="Location"
-                  value={locationText}
-                  emptyFallback="Society grounds"
-                />
-                <InfoField
-                  icon={<ClockIcon className="size-4" />}
-                  label="Booking"
-                  value={
-                    amenity.bookingRequired
-                      ? `${amenity.bookingDuration ?? 60} mins`
-                      : "Open access"
+        {items.length === 0 ? (
+          <StatusStateCard
+            title="No amenities found"
+            description={
+              search || category !== "all" || type !== "all" || status !== "all"
+                ? "Try adjusting your search or filters."
+                : "Add your first society amenity such as a gym, clubhouse, or pool."
+            }
+            actionLabel={
+              !search &&
+              category === "all" &&
+              type === "all" &&
+              status === "all" &&
+              canCreate
+                ? "Add amenity"
+                : undefined
+            }
+            onAction={
+              !search &&
+              category === "all" &&
+              type === "all" &&
+              status === "all" &&
+              canCreate
+                ? () => {
+                    setEditingAmenity(null);
+                    setFormOpen(true);
                   }
-                />
-                <InfoField
-                  icon={<CoinsIcon className="size-4" />}
-                  label="Fee"
-                  value={amenity.bookingFee ? `₹${amenity.bookingFee}` : "Free"}
-                />
-              </InfoSection>
-            );
-          })}
-        </InfoGrid>
-      )}
+                : undefined
+            }
+          />
+        ) : (
+          <InfoGrid columns={3}>
+            {items.map((amenity) => {
+              const categoryLabel = amenity.category.replace(/_/g, " ");
+              const statusLabel = amenity.status.replace(/_/g, " ");
+              const locationText = [amenity.floorNumber, amenity.location]
+                .filter(Boolean)
+                .join(", ");
 
-      <AmenityFormDialog
-        open={formOpen}
-        onOpenChange={setFormOpen}
-        amenity={editingAmenity}
-      />
+              return (
+                <InfoSection
+                  key={amenity.amenityId}
+                  title={amenity.name}
+                  description={`${categoryLabel} · ${amenity.type}`}
+                  icon={<SparklesIcon className="size-4" />}
+                  actions={
+                    <div className="flex items-center gap-1">
+                      <Badge variant={getStatusBadgeVariant(amenity.status)}>
+                        {statusLabel}
+                      </Badge>
+                      {canUpdate ? (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={`Edit ${amenity.name}`}
+                          onClick={() => {
+                            setEditingAmenity(amenity);
+                            setFormOpen(true);
+                          }}
+                        >
+                          <PencilIcon className="size-3.5" />
+                        </Button>
+                      ) : null}
+                      {canDelete ? (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={`Delete ${amenity.name}`}
+                          onClick={() => setDeletingAmenity(amenity)}
+                        >
+                          <Trash2Icon className="size-3.5 text-destructive" />
+                        </Button>
+                      ) : null}
+                    </div>
+                  }
+                  footer={
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      nativeButton={false}
+                      render={<Link href={`/amenities/${amenity.amenityId}`} />}
+                    >
+                      <span>View details</span>
+                      <ArrowRightIcon className="size-3.5" />
+                    </Button>
+                  }
+                >
+                  <InfoField
+                    icon={<UsersIcon className="size-4" />}
+                    label="Capacity"
+                    value={`${amenity.capacity} people`}
+                  />
+                  <InfoField
+                    icon={<MapPinIcon className="size-4" />}
+                    label="Location"
+                    value={locationText}
+                    emptyFallback="Society grounds"
+                  />
+                  <InfoField
+                    icon={<ClockIcon className="size-4" />}
+                    label="Booking"
+                    value={
+                      amenity.bookingRequired
+                        ? `${amenity.bookingDuration ?? 60} mins`
+                        : "Open access"
+                    }
+                  />
+                  <InfoField
+                    icon={<CoinsIcon className="size-4" />}
+                    label="Fee"
+                    value={amenity.bookingFee ? `₹${amenity.bookingFee}` : "Free"}
+                  />
+                </InfoSection>
+              );
+            })}
+          </InfoGrid>
+        )}
 
-      <ConfirmModal
-        open={deletingAmenity !== null}
-        onOpenChange={(open) => {
-          if (!open) setDeletingAmenity(null);
-        }}
-        title="Delete amenity"
-        description={`Are you sure you want to delete "${deletingAmenity?.name ?? ""}"?`}
-        confirmLabel={isDeleting ? "Deleting..." : "Delete"}
-        isPending={isDeleting}
-        onConfirm={handleConfirmDelete}
-      />
-    </div>
+        <AmenityFormDialog
+          open={formOpen}
+          onOpenChange={setFormOpen}
+          amenity={editingAmenity}
+        />
+
+        <ConfirmModal
+          open={deletingAmenity !== null}
+          onOpenChange={(open) => {
+            if (!open) setDeletingAmenity(null);
+          }}
+          title="Delete amenity"
+          description={`Are you sure you want to delete "${deletingAmenity?.name ?? ""}"?`}
+          confirmLabel={isDeleting ? "Deleting..." : "Delete"}
+          isPending={isDeleting}
+          onConfirm={handleConfirmDelete}
+        />
+      </div>
+    </PageShell>
   );
 }

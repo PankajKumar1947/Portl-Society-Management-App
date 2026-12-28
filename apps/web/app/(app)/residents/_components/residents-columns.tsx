@@ -125,14 +125,14 @@ export function getResidentsColumns({
       id: "actions",
       enableSorting: false,
       enableHiding: false,
-      header: () => <div className="text-right">Actions</div>,
+      header: () => <div className="text-center">Actions</div>,
       cell: ({ row }) => {
         const resident = row.original;
         const fullName =
           `${resident.userDetails?.firstName ?? ""} ${resident.userDetails?.lastName ?? ""}`.trim() ||
           "Resident";
         return (
-          <div className="flex items-center justify-end gap-1">
+          <div className="flex items-center justify-center gap-1">
             <Button
               variant="ghost"
               size="icon-sm"

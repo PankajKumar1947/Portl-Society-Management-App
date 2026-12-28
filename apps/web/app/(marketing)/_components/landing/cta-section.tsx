@@ -48,7 +48,8 @@ export function CtaSection() {
               <Button
                 nativeButton={false}
                 render={<a href={ctaSectionContent.primaryCta.href} />}
-                className="h-12 rounded-full bg-ink px-6 text-base font-semibold text-background hover:bg-ink/90"
+                variant="inverse"
+                className="h-12 rounded-full px-6 text-base font-semibold"
               >
                 {ctaSectionContent.primaryCta.label}
                 <ArrowRight />

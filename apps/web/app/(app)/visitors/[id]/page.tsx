@@ -1,5 +1,5 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
-import { PageHeader } from "@/components/page-header";
 import { PageLoadingSkeleton } from "@/components/status-state";
 import { VisitorPassDetail } from "../_components/visitor-pass-detail";
 
@@ -12,20 +12,25 @@ async function VisitorPassContent({
   return <VisitorPassDetail logId={id} />;
 }
 
+export const metadata: Metadata = {
+  title: "Visitor Pass · portl",
+  description: "View pass validity, approval status, and gate scan history.",
+};
+
 export default function VisitorPassPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   return (
-    <div className="flex flex-col gap-6 p-4 lg:p-6">
-      <PageHeader
-        title="Visitor Pass"
-        description="View pass validity, approval status, and gate scan history."
-      />
-      <Suspense fallback={<PageLoadingSkeleton />}>
-        <VisitorPassContent params={params} />
-      </Suspense>
-    </div>
+    <Suspense
+      fallback={
+        <div className="p-4 lg:p-6">
+          <PageLoadingSkeleton />
+        </div>
+      }
+    >
+      <VisitorPassContent params={params} />
+    </Suspense>
   );
 }

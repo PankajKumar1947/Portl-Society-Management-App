@@ -26,6 +26,7 @@ import {
 } from "@repo/schema";
 import { DataTable } from "@/components/data-table/data-table";
 import { InfoField, InfoGrid, InfoSection } from "@/components/info";
+import { PageShell } from "@/components/page-shell";
 import { PageLoadingSkeleton, StatusStateCard } from "@/components/status-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -162,146 +163,152 @@ export function VisitorPassDetail({ logId }: { logId: string }) {
     });
   };
 
+  const headerActions =
+    isPendingStatus && isResident ? (
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          type="button"
+          variant="danger"
+          disabled={pendingAction !== null}
+          onClick={handleDecline}
+        >
+          <XIcon className="size-4" />
+          <span>
+            {pendingAction === "decline" ? "Declining..." : "Decline"}
+          </span>
+        </Button>
+        <Button
+          type="button"
+          disabled={pendingAction !== null}
+          onClick={handleApprove}
+        >
+          <CheckIcon className="size-4" />
+          <span>
+            {pendingAction === "approve" ? "Approving..." : "Approve"}
+          </span>
+        </Button>
+      </div>
+    ) : undefined;
+
   return (
-    <div className="flex flex-col gap-6">
-      <Card>
-        <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4">
-            <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent text-ink">
-              <UserIcon className="size-7" />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <CardTitle className="text-xl">{visitor.name}</CardTitle>
-                <Badge variant="secondary">{typeLabel}</Badge>
-                <Badge variant={getStatusBadgeVariant(visitor.status)}>
-                  {visitor.status}
-                </Badge>
+    <PageShell
+      title="Visitor Pass"
+      description="View pass validity, approval status, and gate scan history."
+      action={headerActions}
+      variant="plain"
+    >
+      <div className="flex flex-col gap-6">
+        <Card>
+          <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-4">
+              <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent text-ink">
+                <UserIcon className="size-7" />
               </div>
-              {passCode ? (
-                <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                  <span>Pass code:</span>
-                  <Badge variant="outline" className="font-mono font-semibold">
-                    {passCode}
+              <div className="flex flex-col gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <CardTitle className="text-xl">{visitor.name}</CardTitle>
+                  <Badge variant="secondary">{typeLabel}</Badge>
+                  <Badge variant={getStatusBadgeVariant(visitor.status)}>
+                    {visitor.status}
                   </Badge>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      void handleCopyPassCode();
-                    }}
-                  >
-                    <CopyIcon className="size-3.5" />
-                    <span>Copy</span>
-                  </Button>
                 </div>
-              ) : null}
+                {passCode ? (
+                  <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                    <span>Pass code:</span>
+                    <Badge variant="outline" className="font-mono font-semibold">
+                      {passCode}
+                    </Badge>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        void handleCopyPassCode();
+                      }}
+                    >
+                      <CopyIcon className="size-3.5" />
+                      <span>Copy</span>
+                    </Button>
+                  </div>
+                ) : null}
+              </div>
             </div>
-          </div>
+          </CardHeader>
+        </Card>
 
-          {isPendingStatus && isResident ? (
-            <div className="flex items-center gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={pendingAction !== null}
-                onClick={handleDecline}
-              >
-                <XIcon className="size-3.5 text-destructive" />
-                <span>
-                  {pendingAction === "decline" ? "Declining..." : "Decline"}
-                </span>
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                disabled={pendingAction !== null}
-                onClick={handleApprove}
-              >
-                <CheckIcon className="size-3.5" />
-                <span>
-                  {pendingAction === "approve" ? "Approving..." : "Approve"}
-                </span>
-              </Button>
-            </div>
-          ) : null}
-        </CardHeader>
-      </Card>
-
-      <InfoGrid columns={2}>
-        <InfoSection
-          title="Visitor Information"
-          description="Contact, purpose, and flat details."
-          icon={<FileTextIcon className="size-4" />}
-        >
-          <InfoField
-            icon={<PhoneIcon className="size-4" />}
-            label="Mobile number"
-            value={mobile}
-            emptyFallback="Not provided"
-          />
-          <InfoField
+        <InfoGrid columns={2}>
+          <InfoSection
+            title="Visitor Information"
+            description="Contact, purpose, and flat details."
             icon={<FileTextIcon className="size-4" />}
-            label="Purpose"
-            value={purposeLabel}
-            emptyFallback="Not specified"
-          />
-          <InfoField
-            icon={<HomeIcon className="size-4" />}
-            label="Flat"
-            value={
-              visitor.flat?.flatNumber
-                ? `Flat ${visitor.flat.flatNumber}`
-                : undefined
-            }
-            emptyFallback="N/A"
-          />
-        </InfoSection>
+          >
+            <InfoField
+              icon={<PhoneIcon className="size-4" />}
+              label="Mobile number"
+              value={mobile}
+              emptyFallback="Not provided"
+            />
+            <InfoField
+              icon={<FileTextIcon className="size-4" />}
+              label="Purpose"
+              value={purposeLabel}
+              emptyFallback="Not specified"
+            />
+            <InfoField
+              icon={<HomeIcon className="size-4" />}
+              label="Flat"
+              value={
+                visitor.flat?.flatNumber
+                  ? `Flat ${visitor.flat.flatNumber}`
+                  : undefined
+              }
+              emptyFallback="N/A"
+            />
+          </InfoSection>
+
+          <InfoSection
+            title="Pass Validity"
+            description="Schedule and gate code verification."
+            icon={<QrCodeIcon className="size-4" />}
+          >
+            <InfoField
+              icon={<QrCodeIcon className="size-4" />}
+              label="Pass code"
+              value={passCode}
+              emptyFallback="Not issued"
+            />
+            <InfoField
+              icon={<CalendarIcon className="size-4" />}
+              label="Valid from"
+              value={formatDateTime(visitor.validFrom)}
+              emptyFallback="Immediate"
+            />
+            <InfoField
+              icon={<ClockIcon className="size-4" />}
+              label="Valid until"
+              value={formatDateTime(visitor.validTo)}
+              emptyFallback="Not set"
+            />
+          </InfoSection>
+        </InfoGrid>
 
         <InfoSection
-          title="Pass Validity"
-          description="Schedule and gate code verification."
-          icon={<QrCodeIcon className="size-4" />}
+          title="Entry & Exit History"
+          description="Gate scan timestamps for this pass."
+          icon={<ClockIcon className="size-4" />}
         >
-          <InfoField
-            icon={<QrCodeIcon className="size-4" />}
-            label="Pass code"
-            value={passCode}
-            emptyFallback="Not issued"
-          />
-          <InfoField
-            icon={<CalendarIcon className="size-4" />}
-            label="Valid from"
-            value={formatDateTime(visitor.validFrom)}
-            emptyFallback="Immediate"
-          />
-          <InfoField
-            icon={<ClockIcon className="size-4" />}
-            label="Valid until"
-            value={formatDateTime(visitor.validTo)}
-            emptyFallback="Not set"
-          />
+          {scanEvents.length > 0 ? (
+            <DataTable
+              table={eventsTable}
+              aria-label="Visitor entry and exit history"
+            />
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              No gate entry or exit scans recorded yet.
+            </p>
+          )}
         </InfoSection>
-      </InfoGrid>
-
-      <InfoSection
-        title="Entry & Exit History"
-        description="Gate scan timestamps for this pass."
-        icon={<ClockIcon className="size-4" />}
-      >
-        {scanEvents.length > 0 ? (
-          <DataTable
-            table={eventsTable}
-            aria-label="Visitor entry and exit history"
-          />
-        ) : (
-          <p className="text-sm text-muted-foreground">
-            No gate entry or exit scans recorded yet.
-          </p>
-        )}
-      </InfoSection>
-    </div>
+      </div>
+    </PageShell>
   );
 }
