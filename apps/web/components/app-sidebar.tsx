@@ -95,30 +95,30 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     : sidebar.userMenu.fallbackInitials;
 
   return (
-    <Sidebar collapsible="offcanvas" {...props}>
-      <SidebarHeader className="pt-0">
+    <Sidebar collapsible="icon" {...props}>
+      <SidebarHeader className="p-3 group-data-[collapsible=icon]:p-2">
         <Link
           href={sidebar.brandHref}
-          className="flex items-center gap-2.5 rounded-lg px-0.5 py-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex items-center gap-2.5 rounded-lg py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-data-[collapsible=icon]:justify-center"
         >
           <Image
             src={brandAssets.logo}
             alt=""
             width={40}
             height={40}
-            className="size-10"
+            className="size-10 shrink-0"
           />
           <Image
             src={brandAssets.logoText}
             alt={sharedContent.brandName}
-            className="h-8 w-auto"
+            className="h-8 w-auto group-data-[collapsible=icon]:hidden"
           />
         </Link>
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={mapNavItems(sidebar.nav)} />
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className="p-3 group-data-[collapsible=icon]:p-2">
         <NavUser
           user={{
             name: fullName,

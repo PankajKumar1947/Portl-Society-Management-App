@@ -55,24 +55,27 @@ export function NavUser({
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <SidebarMenuButton size="lg" className="aria-expanded:bg-muted" />
+              <SidebarMenuButton
+                size="lg"
+                className="h-12 rounded-full px-1.5 hover:bg-muted aria-expanded:bg-muted group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
+              />
             }
           >
-            <Avatar className="size-8 rounded-lg grayscale">
+            <Avatar className="size-9 rounded-full">
               {user.avatar ? (
                 <AvatarImage src={user.avatar} alt={user.name} />
               ) : null}
-              <AvatarFallback className="rounded-lg">
+              <AvatarFallback className="rounded-full">
                 {user.initials}
               </AvatarFallback>
             </Avatar>
-            <div className="grid flex-1 text-left text-sm">
+            <div className="grid flex-1 text-left text-sm group-data-[collapsible=icon]:hidden">
               <span className="truncate font-medium">{user.name}</span>
               <span className="truncate text-sm text-foreground/70">
                 {user.email}
               </span>
             </div>
-            <EllipsisVerticalIcon className="ml-auto size-4" />
+            <EllipsisVerticalIcon className="ml-auto size-4 group-data-[collapsible=icon]:hidden" />
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="min-w-56"
@@ -91,7 +94,7 @@ export function NavUser({
                       {user.initials}
                     </AvatarFallback>
                   </Avatar>
-                  <div className="grid flex-1 text-left text-sm">
+                  <div className="grid flex-1 text-left text-sm group-data-[collapsible=icon]:hidden">
                     <span className="truncate font-medium">{user.name}</span>
                     <span className="truncate text-sm text-muted-foreground">
                       {user.email}
