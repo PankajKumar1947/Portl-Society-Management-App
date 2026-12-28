@@ -12,6 +12,7 @@ import { AclResource, type HelpdeskTicketData } from "@repo/schema";
 import { ConfirmModal } from "@/components/confirm-modal";
 import { DataTable } from "@/components/data-table/data-table";
 import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
+import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
 import { useDataTable } from "@/hooks/use-data-table";
@@ -84,22 +85,23 @@ export function HelpdeskList() {
   };
 
   return (
-    <>
+    <PageShell
+      title="Helpdesk"
+      description="Track maintenance requests, assign tickets, and manage resolution timelines."
+      action={
+        canCreate ? (
+          <Button type="button" onClick={() => setCreateOpen(true)}>
+            <PlusIcon className="size-4" />
+            <span>New ticket</span>
+          </Button>
+        ) : undefined
+      }
+    >
       <DataTable table={table} aria-label="Helpdesk tickets">
         <DataTableToolbar
           table={table}
           globalFilterPlaceholder="Search tickets..."
-        >
-          {canCreate ? (
-            <Button
-              type="button"
-              onClick={() => setCreateOpen(true)}
-            >
-              <PlusIcon className="size-4" />
-              <span>New ticket</span>
-            </Button>
-          ) : null}
-        </DataTableToolbar>
+        />
       </DataTable>
 
       {createOpen ? (
@@ -130,6 +132,6 @@ export function HelpdeskList() {
         isPending={isDeleting}
         onConfirm={handleConfirmDelete}
       />
-    </>
+    </PageShell>
   );
 }

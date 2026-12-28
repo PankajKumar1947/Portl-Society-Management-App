@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { PageHeader } from "@/components/page-header";
 import { PageLoadingSkeleton } from "@/components/status-state";
 import { HelpdeskDetail } from "../_components/helpdesk-detail";
 
@@ -24,14 +23,14 @@ export default function HelpdeskDetailPage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <div className="flex flex-col gap-6 p-4 lg:p-6">
-      <PageHeader
-        title="Ticket Details"
-        description="Review ticket information, status updates, and resolution timeline."
-      />
-      <Suspense fallback={<PageLoadingSkeleton />}>
-        <HelpdeskDetailContent params={params} />
-      </Suspense>
-    </div>
+    <Suspense
+      fallback={
+        <div className="p-4 lg:p-6">
+          <PageLoadingSkeleton />
+        </div>
+      }
+    >
+      <HelpdeskDetailContent params={params} />
+    </Suspense>
   );
 }
