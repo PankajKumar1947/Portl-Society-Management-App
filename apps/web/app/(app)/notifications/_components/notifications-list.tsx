@@ -12,12 +12,16 @@ import {
 import type { NotificationData } from "@repo/schema";
 import { DataTable } from "@/components/data-table/data-table";
 import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
+import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
 import { useDataTable } from "@/hooks/use-data-table";
+import { NotificationDetailDialog } from "./notification-detail-dialog";
 import { getNotificationsColumns } from "./notifications-columns";
 
 export function NotificationsList() {
   const [markingId, setMarkingId] = React.useState<string | null>(null);
+  const [viewingNotification, setViewingNotification] =
+    React.useState<NotificationData | null>(null);
   const {
     data: notifications,
     isLoading,
@@ -52,13 +56,24 @@ export function NotificationsList() {
     });
   };
 
+  const handleView = React.useCallback(
+    (notification: NotificationData) => {
+      setViewingNotification(notification);
+      if (!notification.read) {
+        markAsRead(notification.notificationId);
+      }
+    },
+    [markAsRead],
+  );
+
   const columns = React.useMemo(
     () =>
       getNotificationsColumns({
         isMarkingId: markingId,
         onMarkAsRead: handleMarkAsRead,
+        onView: handleView,
       }),
-    [markingId, handleMarkAsRead],
+    [markingId, handleMarkAsRead, handleView],
   );
 
   const { table } = useDataTable({
@@ -77,16 +92,14 @@ export function NotificationsList() {
   });
 
   return (
-    <DataTable table={table} aria-label="Notifications">
-      <DataTableToolbar
-        table={table}
-        globalFilterPlaceholder="Search notifications..."
-      >
-        {unreadCount > 0 ? (
+    <PageShell
+      title="Notifications"
+      description="Stay up to date with visitor requests, approvals, and society updates."
+      action={
+        unreadCount > 0 ? (
           <Button
             type="button"
             variant="outline"
-            size="sm"
             disabled={isMarkingAll}
             onClick={handleMarkAllAsRead}
           >
@@ -97,8 +110,23 @@ export function NotificationsList() {
                 : `Mark all read (${unreadCount})`}
             </span>
           </Button>
-        ) : null}
-      </DataTableToolbar>
-    </DataTable>
+        ) : undefined
+      }
+    >
+      <DataTable table={table} aria-label="Notifications">
+        <DataTableToolbar
+          table={table}
+          globalFilterPlaceholder="Search notifications..."
+        />
+      </DataTable>
+
+      <NotificationDetailDialog
+        notification={viewingNotification}
+        open={viewingNotification !== null}
+        onOpenChange={(open) => {
+          if (!open) setViewingNotification(null);
+        }}
+      />
+    </PageShell>
   );
 }
