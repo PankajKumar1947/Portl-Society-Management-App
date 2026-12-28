@@ -81,13 +81,12 @@ export function NoticeDetailDialog({
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
                 onClick={() => {
                   onOpenChange(false);
                   onEdit(notice);
                 }}
               >
-                <PencilIcon className="size-3.5" />
+                <PencilIcon className="size-4" />
                 <span>Edit</span>
               </Button>
             ) : null}
@@ -99,14 +98,13 @@ export function NoticeDetailDialog({
                   onPublish(notice);
                 }}
               >
-                <SendIcon className="size-3.5" />
+                <SendIcon className="size-4" />
                 <span>Publish</span>
               </Button>
             ) : null}
             <Button
               type="button"
               variant="outline"
-              size="sm"
               onClick={() => onOpenChange(false)}
             >
               Close

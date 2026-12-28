@@ -13,6 +13,7 @@ import { AclResource, type NoticeData } from "@repo/schema";
 import { ConfirmModal } from "@/components/confirm-modal";
 import { DataTable } from "@/components/data-table/data-table";
 import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
+import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
 import { useDataTable } from "@/hooks/use-data-table";
@@ -117,19 +118,23 @@ export function NoticesList() {
   };
 
   return (
-    <>
+    <PageShell
+      title="Notices"
+      description="Create, publish, and manage society announcements for residents and guards."
+      action={
+        canCreate ? (
+          <Button type="button" onClick={handleOpenCreate}>
+            <PlusIcon className="size-4" />
+            <span>Create notice</span>
+          </Button>
+        ) : undefined
+      }
+    >
       <DataTable table={table} aria-label="Society notices">
         <DataTableToolbar
           table={table}
           globalFilterPlaceholder="Search notices..."
-        >
-          {canCreate ? (
-            <Button type="button" onClick={handleOpenCreate}>
-              <PlusIcon className="size-4" />
-              <span>Create notice</span>
-            </Button>
-          ) : null}
-        </DataTableToolbar>
+        />
       </DataTable>
 
       <NoticeDetailDialog
@@ -177,6 +182,6 @@ export function NoticesList() {
         isPending={isDeleting}
         onConfirm={handleConfirmDelete}
       />
-    </>
+    </PageShell>
   );
 }
