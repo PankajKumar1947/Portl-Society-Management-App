@@ -15,7 +15,6 @@ import {
   LifeBuoyIcon,
   MegaphoneIcon,
   MessageSquareIcon,
-  Settings2Icon,
   ShieldAlertIcon,
   ShieldCheckIcon,
   UserCheckIcon,
@@ -24,7 +23,6 @@ import {
 } from "lucide-react";
 import { brandAssets } from "@/lib/assets";
 import { NavMain } from "@/components/nav-main";
-import { NavSecondary } from "@/components/nav-secondary";
 import { NavUser } from "@/components/nav-user";
 import { useAuth } from "@/components/providers/auth-provider";
 import {
@@ -56,7 +54,6 @@ const sidebarIcons: Record<SidebarIconName, React.ReactNode> = {
   helpdesk: <LifeBuoyIcon />,
   complaints: <ShieldAlertIcon />,
   notifications: <BellIcon />,
-  settings: <Settings2Icon />,
   support: <CircleHelpIcon />,
 };
 
@@ -119,18 +116,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </Link>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain
-          label={sidebar.mainLabel}
-          items={mapNavItems(sidebar.navMain)}
-        />
-        <NavMain
-          label={sidebar.communityLabel}
-          items={mapNavItems(sidebar.navCommunity)}
-        />
-        <NavSecondary
-          items={mapNavItems(sidebar.navSecondary)}
-          className="mt-auto"
-        />
+        <NavMain items={mapNavItems(sidebar.nav)} />
       </SidebarContent>
       <SidebarFooter>
         <NavUser

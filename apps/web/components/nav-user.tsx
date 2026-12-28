@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import {
-  BellIcon,
   CircleUserRoundIcon,
   EllipsisVerticalIcon,
   LogOutIcon,
@@ -43,8 +42,6 @@ export function NavUser({
   labels: {
     accountLabel: string;
     accountHref: string;
-    notificationsLabel: string;
-    notificationsHref: string;
     settingsLabel: string;
     settingsHref: string;
     signOutLabel: string;
@@ -108,12 +105,6 @@ export function NavUser({
               <DropdownMenuItem render={<Link href={labels.accountHref} />}>
                 <CircleUserRoundIcon />
                 {labels.accountLabel}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                render={<Link href={labels.notificationsHref} />}
-              >
-                <BellIcon />
-                {labels.notificationsLabel}
               </DropdownMenuItem>
               <DropdownMenuItem render={<Link href={labels.settingsHref} />}>
                 <Settings2Icon />
