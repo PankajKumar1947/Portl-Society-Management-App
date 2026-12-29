@@ -5,7 +5,7 @@ import {
   UseGuards,
   UsePipes,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import { ZodValidationPipe } from '../zod-validation.pipe';
 import { JwtGuard } from './guards/jwt.guard';
@@ -31,7 +31,7 @@ import {
   ApiRefreshToken,
 } from './auth.docs';
 
-@ApiTags('auth')
+@ApiTags('Auth')
 @Controller('auth')
 @UsePipes(new ZodValidationPipe())
 export class AuthController {
@@ -81,6 +81,7 @@ export class AuthController {
 
   @Post('change-password')
   @UseGuards(JwtGuard)
+  @ApiBearerAuth('JWT-auth')
   @ApiChangePassword()
   async changePassword(
     @CurrentUser('userId') userId: string,

@@ -5,7 +5,7 @@ import {
   UsePipes,
   Query,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { VisitorService } from './visitor.service';
 import { JwtGuard } from '../auth/guards/jwt.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -15,7 +15,8 @@ import { TenantGuard } from '../auth/guards/tenant.guard';
 import { UserRoles, UserRole } from '@repo/schema';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 
-@ApiTags('visitor-logs')
+@ApiTags('Visitor Logs')
+@ApiBearerAuth("JWT-auth")
 @Controller('visitor-logs')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)
 @UsePipes(new ZodValidationPipe())

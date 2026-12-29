@@ -12,7 +12,7 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { MediaService } from './media.service';
 import { JwtGuard } from '../auth/guards/jwt.guard';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
@@ -20,7 +20,8 @@ import { ApiUploadMedia, ApiGetMedia, ApiGetMediaList, ApiDeleteMedia } from './
 import { UploadMediaDto } from './dto/upload-media.dto';
 import { EntityType } from '@repo/schema';
 
-@ApiTags('media')
+@ApiTags('Media')
+@ApiBearerAuth("JWT-auth")
 @Controller('media')
 @UseGuards(JwtGuard)
 export class MediaController {

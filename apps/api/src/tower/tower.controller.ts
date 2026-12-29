@@ -10,7 +10,7 @@ import {
   UseGuards,
   UsePipes,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { TowerService } from './tower.service';
 import { CreateTowerDto } from './dto/create-tower.dto';
 import { UpdateTowerDto } from './dto/update-tower.dto';
@@ -30,7 +30,8 @@ import {
   ApiDeleteTower,
 } from './tower.docs';
 
-@ApiTags('towers')
+@ApiTags('Towers')
+@ApiBearerAuth("JWT-auth")
 @Controller('towers')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)
 @UsePipes(new ZodValidationPipe())

@@ -8,7 +8,7 @@ import {
   UseGuards,
   UsePipes,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { SocietyService } from './society.service';
 import { CreateSocietyDto } from './dto/create-society.dto';
 import { UpdateSocietyDto } from './dto/update-society.dto';
@@ -27,7 +27,8 @@ import {
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { UserRoles } from '@repo/schema';
 
-@ApiTags('societies')
+@ApiTags('Societies')
+@ApiBearerAuth("JWT-auth")
 @Controller('societies')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)
 @UsePipes(new ZodValidationPipe())

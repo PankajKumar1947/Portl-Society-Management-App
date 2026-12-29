@@ -1,3 +1,4 @@
+import { ApiBearerAuth } from "@nestjs/swagger";
 import {
   Controller,
   Get,
@@ -30,6 +31,7 @@ import {
 } from "./amenity.docs";
 
 @ApiAmenityController()
+@ApiBearerAuth("JWT-auth")
 @Controller("amenities")
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)
 @UsePipes(new ZodValidationPipe())

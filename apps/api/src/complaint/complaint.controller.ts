@@ -10,7 +10,7 @@ import {
   UseGuards,
   UsePipes,
 } from "@nestjs/common";
-import { ApiTags } from "@nestjs/swagger";
+import { ApiTags, ApiBearerAuth } from "@nestjs/swagger";
 import { ComplaintService } from "./complaint.service";
 import { CreateComplaintDto } from "./dto/create-complaint.dto";
 import { UpdateComplaintDto } from "./dto/update-complaint.dto";
@@ -31,7 +31,8 @@ import {
   ApiAddTimelineEntry,
 } from "./complaint.docs";
 
-@ApiTags("complaints")
+@ApiTags("Complaints")
+@ApiBearerAuth("JWT-auth")
 @Controller("complaints")
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)
 @UsePipes(new ZodValidationPipe())

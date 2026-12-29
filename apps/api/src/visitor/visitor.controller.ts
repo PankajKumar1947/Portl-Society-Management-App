@@ -9,7 +9,7 @@ import {
   UseGuards,
   UsePipes,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { VisitorService } from './visitor.service';
 import { CreateVisitorDto } from './dto/create-visitor.dto';
 import { UpdateVisitorStatusDto } from './dto/update-status.dto';
@@ -29,7 +29,8 @@ import {
   ApiScanPassCode,
 } from './visitor.docs';
 
-@ApiTags('visitors')
+@ApiTags('Visitors')
+@ApiBearerAuth("JWT-auth")
 @Controller('visitors')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)
 @UsePipes(new ZodValidationPipe())
