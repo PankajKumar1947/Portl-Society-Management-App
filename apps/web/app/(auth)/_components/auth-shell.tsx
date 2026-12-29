@@ -70,7 +70,7 @@ export function AuthShell({
         <div className="mt-2 mb-6 text-pretty text-base leading-relaxed wrap-anywhere text-muted-foreground">
           {subtitle}
         </div>
-        <div className="text-ink [&_input]:h-12 [&_input]:rounded-xl [&_input]:bg-background/60 [&_input:enabled:not(:focus-visible):not([aria-invalid=true])]:border-ink/15">
+        <div className="text-ink [&_input]:rounded-xl [&_input]:bg-background/60 [&_input:enabled:not(:focus-visible):not([aria-invalid=true])]:border-ink/15">
           {children}
         </div>
         {(footer || backHref) && (

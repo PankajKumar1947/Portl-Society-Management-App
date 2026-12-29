@@ -75,6 +75,7 @@ export function FormInput({
                 }}
                 {...props}
                 className={cn(
+                  "h-9",
                   startIcon && "pl-9",
                   isPassword && "pr-10",
                   className,
@@ -89,7 +90,7 @@ export function FormInput({
                 aria-label={toggleLabel}
                 onClick={() => setShowPassword((current) => !current)}
                 tabIndex={-1}
-                className="absolute top-1/2 right-0 -translate-y-1/2"
+                className="absolute top-1/2 right-0.5 -translate-y-1/2"
               >
                 {showPassword ? <EyeOff /> : <Eye />}
                 <span className="sr-only">{toggleLabel}</span>

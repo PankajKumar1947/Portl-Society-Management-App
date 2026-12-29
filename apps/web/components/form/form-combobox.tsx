@@ -120,7 +120,7 @@ function ComboboxField({
               type="button"
               variant="outline"
               role="combobox"
-              className="w-full justify-between font-normal"
+              className="h-9 w-full justify-between font-normal"
             />
           }
         >
