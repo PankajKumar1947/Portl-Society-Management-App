@@ -76,7 +76,7 @@ export function FormSelect({
               disabled={disabled}
             >
               <FormControl>
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full data-[size=default]:h-9">
                   <SelectValue placeholder={placeholder} />
                 </SelectTrigger>
               </FormControl>

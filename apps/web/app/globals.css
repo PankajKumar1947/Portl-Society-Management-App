@@ -62,13 +62,13 @@
 }
 
 :root {
-  /* Portl brand palette — mirrors apps/mobile/src/constants/theme.ts */
-  --primary: #d3db36;
+  /* Portl brand palette */
+  --primary: #d9f20f;
   --primary-dark: #b8d100;
   --primary-light: #eef8b5;
   --ink: #252833;
   --surface: #ffffff;
-  --surface-secondary: #eceed68f;
+  --surface-secondary: #f5f4ef;
   --text-secondary: #5e6573;
   --text-muted: #9aa3af;
   --success: #1a9953;
@@ -84,7 +84,7 @@
   --popover: var(--surface);
   --popover-foreground: var(--foreground);
   --primary-foreground: #252833;
-  --secondary: #eceed6;
+  --secondary: #f1f5ce;
   --secondary-foreground: var(--foreground);
   --muted: #f5f4ef;
   --muted-foreground: var(--text-secondary);

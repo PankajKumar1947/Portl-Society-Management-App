@@ -1,68 +1,41 @@
-# Portl Monorepo
+# Portl — Society Management Platform
 
-This is the Turborepo monorepo for Portl, containing backend services, a mobile application, and shared package utilities.
+Portl is a mobile-first society management platform that streamlines daily operations for **residents**, **security guards**, and **society admins** in one place—replacing fragmented gate logs and WhatsApp groups with a unified, role-aware experience.
 
-## Workspace Architecture
+## Live Links
 
-### Apps
-- `apps/api`: [NestJS](https://nestjs.com/) backend API.
-- `apps/mobile`: [Expo](https://expo.dev/) mobile application (React Native).
+- **Web App**: https://portl-society.vercel.app
+- **Download Mobile App**: https://portl-society.vercel.app/download
+- **API**: https://portl-api.vercel.app
+- **API Docs (Swagger)**: https://portl-api.vercel.app/docs
 
-### Shared Packages (in `packages/*`)
-- `@repo/api-client`: Shared Axios client for API consumption.
-- `@repo/operations`: React Query mutations and queries utilizing the api-client.
-- `@repo/schema`: Common validation schemas and TypeScript types (using [Zod](https://zod.dev/)).
-- `@repo/ui`: Shared React Native / React web UI component library.
-- `@repo/eslint-config`: Shared ESLint configurations.
-- `@repo/typescript-config`: Shared TypeScript compiler configurations.
+## Key Features
 
----
+- **Visitor Management & Gate Passes**: Guards register walk-in or pre-approved visitors, residents approve or decline in real time, and every entry/exit is logged with an audit trail and QR verification.
+- **Role-Based Workspaces**: Dedicated workflows for **Society Admins**, **Residents**, and **Security Guards** (`apps/web` & `apps/mobile`).
+- **Society Structure**: Manage societies, towers, flats, residents, vehicles, and security guards.
+- **Amenity Booking**: Configure amenities, slot timings, and capacities; residents book slots and admins verify payments.
+- **Notice Board & Polls**: Broadcast targeted notices to residents, guards, or everyone, and run live society polls.
+- **Helpdesk & Complaints**: Raise tickets or complaints with attachments, categories, staff assignment, status tracking, and comments.
+- **Community Socials & Notifications**: Society feed posts and push/in-app notifications via Firebase.
 
-## Monorepo Tasks
+## Monorepo Architecture
 
-All core developer tasks are run through Turborepo from the root directory.
+Portl is organized as a [Turborepo](https://turborepo.dev/) + `pnpm` workspace monorepo:
 
-### Build
-To build all applications and packages (caching build outputs like NestJS compilation and Expo exports):
-```sh
-pnpm run build
-```
+### Apps (`apps/*`)
+- **`apps/api`**: [NestJS](https://nestjs.com/) REST API (Mongoose/MongoDB, Zod validation via `nestjs-zod`, JWT auth, Swagger OpenAPI docs, ImageKit media uploads, Nodemailer SMTP, Firebase Admin).
+- **`apps/web`**: [Next.js 16](https://nextjs.org/) web app (App Router, Turbopack, Tailwind CSS v4, shadcn/ui, React Hook Form, TanStack Query & Table).
+- **`apps/mobile`**: [Expo](https://expo.dev/) React Native mobile app (Expo Router, Camera/QR scanning, push notifications, native Android/iOS builds).
 
-### Development
-To start development servers for all apps in watch mode:
-```sh
-pnpm run dev
-```
+### Shared Packages (`packages/*`)
+- **`@repo/schema`**: Shared [Zod](https://zod.dev/) validation schemas and TypeScript types.
+- **`@repo/api-client`**: Shared Axios client and typed REST endpoint functions.
+- **`@repo/operations`**: Shared TanStack React Query hooks (queries and mutations).
+- **`@repo/ui`**: Shared UI components.
+- **`@repo/eslint-config`**: Shared ESLint configurations.
+- **`@repo/typescript-config`**: Shared TypeScript compiler configurations.
 
-To run a specific application (e.g., the NestJS backend):
-```sh
-pnpm run dev --filter=api
-```
+## Getting Started
 
-### Type Checking
-To type-check the entire codebase:
-```sh
-pnpm run check-types
-```
-
-### Linting
-To run ESLint across all workspaces:
-```sh
-pnpm run lint
-```
-
-### Formatting
-To format the codebase using Prettier:
-```sh
-pnpm run format
-```
-
----
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-# Portl-Society-Management-App
+For prerequisites, environment variables, local development commands, and deployment instructions, see **[SETUP.md](./SETUP.md)**.

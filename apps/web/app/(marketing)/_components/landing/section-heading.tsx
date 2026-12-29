@@ -21,7 +21,7 @@ export function SectionHeading({
         className
       )}
     >
-      <h2 className="text-balance font-heading text-3xl font-bold text-ink sm:text-4xl lg:text-5xl">
+      <h2 className="text-balance font-heading text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl lg:text-5xl">
         {title}
       </h2>
       {description ? (

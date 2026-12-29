@@ -7,16 +7,11 @@ import { brandAssets, illustrations } from "@/lib/assets";
 export function CtaSection() {
   return (
     <section id="get-app" className="px-4 pb-20 sm:px-6 sm:pb-28 lg:px-8">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-primary p-8 sm:p-12 lg:p-16">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-linear-to-br from-[color-mix(in_srgb,var(--accent)_65%,var(--primary-dark))] to-[color-mix(in_srgb,var(--primary-dark)_78%,var(--ink))] p-8 sm:p-12 lg:p-16">
         <div
-          className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full border-8 border-card/20"
+          className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full border-8 border-card/15"
           aria-hidden="true"
         />
-        <div
-          className="pointer-events-none absolute -bottom-28 right-1/3 size-64 rounded-full bg-primary/30 blur-3xl"
-          aria-hidden="true"
-        />
-
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
             <div className="flex items-center gap-3">
@@ -28,19 +23,22 @@ export function CtaSection() {
                 className="size-14 rounded-2xl border border-card/50 shadow-sm"
               />
               <div>
-                <p className="font-heading text-2xl font-bold text-primary-foreground">
-                  {sharedContent.brandName}
-                </p>
-                <p className="text-sm font-semibold text-primary-foreground/80">
+                <Image
+                  src={brandAssets.logoText}
+                  alt={sharedContent.brandName}
+                  className="h-7 w-auto"
+                  sizes="66px"
+                />
+                <p className="text-sm font-semibold text-primary-foreground">
                   {ctaSectionContent.tagline}
                 </p>
               </div>
             </div>
 
-            <h2 className="mt-7 max-w-xl text-balance font-heading text-3xl font-bold text-primary-foreground sm:text-4xl lg:text-5xl">
+            <h2 className="mt-7 max-w-xl text-balance font-heading text-3xl font-semibold tracking-[-0.04em] text-primary-foreground sm:text-4xl lg:text-5xl">
               {ctaSectionContent.title}
             </h2>
-            <p className="mt-4 max-w-lg text-pretty text-base text-primary-foreground/80">
+            <p className="mt-4 max-w-lg text-pretty text-base text-primary-foreground">
               {ctaSectionContent.description}
             </p>
 

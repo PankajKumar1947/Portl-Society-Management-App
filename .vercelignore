@@ -1,0 +1,8 @@
+node_modules
+**/node_modules
+.git
+apps/mobile
+**/.next
+**/dist
+**/.turbo
+.DS_Store

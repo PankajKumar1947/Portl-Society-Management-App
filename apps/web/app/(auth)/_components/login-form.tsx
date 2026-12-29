@@ -1,5 +1,6 @@
 "use client";
 
+import { LockKeyhole, Mail } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
@@ -9,7 +10,7 @@ import { loginSchema, type LoginBody } from "@repo/schema";
 import { useLogin } from "@repo/operations";
 import { FormInput } from "@/components/form";
 import { useAuth } from "@/components/providers/auth-provider";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { AuthSubmit } from "./auth-submit";
 import { getHomeHrefForRole } from "@/lib/acl";
 
 export function LoginForm() {
@@ -39,7 +40,8 @@ export function LoginForm() {
       },
       onError: (err) => {
         const apiError = err as unknown as ApiErrorResponse;
-        const payload = apiError.data as { emailVerified?: boolean } | undefined;
+        const payload = apiError.data as
+          { emailVerified?: boolean } | undefined;
         if (apiError.status === 401 && payload?.emailVerified === false) {
           router.push(`/verify?email=${encodeURIComponent(data.email)}`);
         }
@@ -56,15 +58,17 @@ export function LoginForm() {
       >
         <FormInput
           name="email"
+          startIcon={<Mail />}
           label="Email address"
           type="email"
           autoComplete="email"
-          placeholder="Enter your registered email"
+          placeholder="you@example.com"
           required
         />
 
         <FormInput
           name="password"
+          startIcon={<LockKeyhole />}
           label="Password"
           type="password"
           autoComplete="current-password"
@@ -72,18 +76,16 @@ export function LoginForm() {
           required
         />
 
-        <Button type="submit" size="lg" disabled={isPending} className="w-full">
-          {isPending ? "Logging in..." : "Log in"}
-        </Button>
+        <Link
+          href="/forgot-password"
+          className="-mt-1 self-end text-sm font-semibold underline-offset-4 hover:underline"
+        >
+          Forgot password?
+        </Link>
 
-        <div className="text-center">
-          <Link
-            href="/forgot-password"
-            className={buttonVariants({ variant: "link" })}
-          >
-            Forgot password?
-          </Link>
-        </div>
+        <AuthSubmit pending={isPending} pendingLabel="Signing in…">
+          Sign in
+        </AuthSubmit>
       </form>
     </FormProvider>
   );

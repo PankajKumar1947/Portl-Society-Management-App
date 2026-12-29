@@ -1,10 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  footerContent,
-  navLinks,
-  sharedContent,
-} from "@/content/landing";
+import { footerContent, navLinks, sharedContent } from "@/content/landing";
 import { brandAssets } from "@/lib/assets";
 
 export function SiteFooter() {
@@ -23,9 +19,12 @@ export function SiteFooter() {
             height={36}
             className="size-8 rounded-lg"
           />
-          <span className="font-heading text-xl font-bold text-ink">
-            {sharedContent.brandName}
-          </span>
+          <Image
+            src={brandAssets.logoText}
+            alt={sharedContent.brandName}
+            className="h-6 w-auto"
+            sizes="57px"
+          />
         </Link>
 
         <nav

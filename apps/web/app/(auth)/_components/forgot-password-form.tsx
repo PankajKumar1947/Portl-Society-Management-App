@@ -1,5 +1,6 @@
 "use client";
 
+import { Mail } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,7 +10,7 @@ import {
 } from "@repo/schema";
 import { useForgotPassword } from "@repo/operations";
 import { FormInput } from "@/components/form";
-import { Button } from "@/components/ui/button";
+import { AuthSubmit } from "./auth-submit";
 
 export function ForgotPasswordForm() {
   const router = useRouter();
@@ -37,16 +38,17 @@ export function ForgotPasswordForm() {
       >
         <FormInput
           name="email"
+          startIcon={<Mail />}
           label="Email address"
           type="email"
           autoComplete="email"
-          placeholder="Enter your email address"
+          placeholder="you@example.com"
           required
         />
 
-        <Button type="submit" size="lg" disabled={isPending} className="w-full">
-          {isPending ? "Sending code..." : "Send reset code"}
-        </Button>
+        <AuthSubmit pending={isPending} pendingLabel="Sending code...">
+          Send reset code
+        </AuthSubmit>
       </form>
     </FormProvider>
   );

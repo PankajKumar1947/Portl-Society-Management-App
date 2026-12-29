@@ -10,9 +10,10 @@ export const sharedContent = {
 } as const;
 
 export const navLinks = [
-  { label: "Features", href: "#features" },
-  { label: "Roles", href: "#roles" },
-  { label: "Community", href: "#community" },
+  { label: "Features", href: "/#features" },
+  { label: "Who it’s for", href: "/#roles" },
+  { label: "Community", href: "/#community" },
+  { label: "Download", href: "/download" },
 ] as const;
 
 export const headerContent = {
@@ -20,59 +21,45 @@ export const headerContent = {
   mobileNavAria: "Mobile",
   menuOpenLabel: "Open menu",
   menuCloseLabel: "Close menu",
-  ctaLabel: "Get the app",
-  ctaHref: "#get-app",
+  ctaLabel: "Get started",
+  ctaHref: "/register",
 } as const;
 
 export const heroContent = {
-  badge: "Your community. One app.",
-  titleStart: "The gate calls",
-  titleHighlight: "stop here.",
+  badge: "Society management platform",
+  titleStart: "Your society,",
+  titleHighlight: "simplified.",
   description:
-    "Portl moves visitor approvals, notices, amenity bookings, and complaints out of paper registers and WhatsApp threads into one role-aware app for residents, guards, and society admins.",
-  primaryCta: { label: "See how it works", href: "#roles" },
+    "Manage visitors, book amenities, and share notices in one app for residents, guards, and society admins.",
+  primaryCta: { label: headerContent.ctaLabel, href: headerContent.ctaHref },
   secondaryCta: { label: "Explore features", href: "#features" },
-  stats: [
-    { value: "< 30s", label: "Visitor approval time" },
-    { value: "100%", label: "Ticket transparency" },
-    { value: "Paperless", label: "Gate log audit trails" },
-  ],
 } as const;
 
 export const gateDemoContent = {
-  imageAlt: "A resident using the Portl app at home",
-  liveLabel: "Gate 1 · Live",
-  passLabel: "Pass scanned",
-  requestLabel: "Visitor request · Gate 1",
+  imageAlt: "A gated apartment complex with a car waiting at the entrance",
+  passLabel: "QR pass verified",
   visitorName: "Amazon delivery",
-  sentTo: "Sent to A-402 · Sunita",
-  waitingLabel: "Waiting",
-  approveLabel: "Approve entry",
+  sentTo: "Main gate · Flat A-402",
+  approveLabel: "Approve",
   denyLabel: "Deny",
-  helper: "Most requests are answered in under 30 seconds.",
   approvedTitle: "Entry approved",
-  approvedHeading: "Gate opened for Amazon delivery",
-  approvedDetail: "Logged at Gate 1 · Pass visible to guard",
+  approvedDetail: "Delivery logged at the main gate",
   deniedTitle: "Entry declined",
-  deniedHeading: "Guard has been notified",
-  deniedDetail: "The visitor will not be allowed inside.",
+  deniedDetail: "The guard has been notified",
   replayLabel: "Replay request",
 } as const;
 
 export const featuresContent = {
   ticker: [
     "Visitor approvals",
-    "QR passes",
-    "Guard terminal",
     "Amenity booking",
     "Notice board",
-    "Polls",
     "Helpdesk",
     "Maintenance dues",
   ],
-  title: "Everything your society runs on, in one place.",
+  title: "Daily life at your society",
   description:
-    "Three connected experiences share one live source of truth — so the gate, the resident, and the committee always see the same thing.",
+    "From a delivery at the gate to a broken lift, everyone can see what needs attention and who’s handling it.",
   visitor: {
     title: "Visitor management",
     description:
@@ -132,9 +119,9 @@ export const featuresContent = {
 } as const;
 
 export const rolesSectionContent = {
-  title: "Everyone sees the part of the society that matters to them.",
+  title: "One society, three perspectives.",
   description:
-    "Portl adapts its workspace, permissions, and shortcuts to who is holding the phone — while keeping one shared, live record behind it.",
+    "Choose a role to see how each person uses Portl.",
   tablistAria: "Choose a role",
   tabs: [
     {
@@ -153,7 +140,7 @@ export const rolesSectionContent = {
     {
       id: "guard",
       label: "Security guard",
-      title: "Built for the gate, not the back office.",
+      title: "Keep the gate moving.",
       description:
         "Giant tap targets, flat lookup, and QR scanning that stay fast in sunlight, rush hour, and shift change.",
       points: [
@@ -242,7 +229,7 @@ export const communitySectionContent = {
   badge: "Notice delivered to 240 residents",
   title: "Notices that get read. Decisions everyone can see.",
   description:
-    "The group chat is great for hellos, not for society operations. Portl gives every announcement, vote, and complaint a clear home — with a record of who has seen it and what happens next.",
+    "Share an announcement, collect votes, or follow up on a repair. Residents can find each update without scrolling through a group chat.",
   features: [
     {
       key: "notices",
@@ -269,8 +256,8 @@ export const ctaSectionContent = {
   tagline: "Your community. One app.",
   title: "Bring your society into one place.",
   description:
-    "Replace paper registers, missed gate calls, and scattered group chats with one calm, role-aware app for everyone on the campus.",
-  primaryCta: { label: "Explore features", href: "#features" },
+    "Create your society, add your towers and flats, and invite residents and guards to join.",
+  primaryCta: heroContent.primaryCta,
   secondaryCta: {
     label: "View source",
     href: "https://github.com/PankajKumar1947/Portl-Society-Management-App",

@@ -106,7 +106,7 @@ export function FormDatePicker({
                       variant="outline"
                       disabled={disabled}
                       className={cn(
-                        "w-full justify-between font-normal",
+                        "h-9 w-full justify-between font-normal",
                         !selectedDate && "text-muted-foreground",
                       )}
                     />

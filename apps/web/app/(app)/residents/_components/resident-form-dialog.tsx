@@ -47,7 +47,10 @@ type ResidentFormDialogProps = {
   | { mode: "edit"; resident: ResidentData }
 );
 
-function getFormDefaults(resident?: ResidentData): ResidentFormInput {
+function getFormDefaults(
+  resident?: ResidentData,
+  includeToday = false,
+): ResidentFormInput {
   return {
     firstName: resident?.userDetails?.firstName ?? "",
     lastName: resident?.userDetails?.lastName ?? "",
@@ -57,7 +60,8 @@ function getFormDefaults(resident?: ResidentData): ResidentFormInput {
     towerId: resident?.towerId ?? "",
     flatId: resident?.flatId ?? "",
     moveInDate:
-      resident?.moveInDate ?? new Date().toISOString().slice(0, 10),
+      resident?.moveInDate ??
+      (includeToday ? new Date().toISOString().slice(0, 10) : ""),
     ownershipStatus: resident?.ownershipStatus ?? "OWNER",
     isPrimary: resident?.isPrimary ?? true,
     docType: resident?.docType ?? "NONE",
@@ -95,7 +99,7 @@ export function ResidentFormDialog(props: ResidentFormDialogProps) {
 
   useEffect(() => {
     if (open) {
-      form.reset(getFormDefaults(resident));
+      form.reset(getFormDefaults(resident, true));
     } else {
       setOtpOpen(false);
       setPendingUserId(null);

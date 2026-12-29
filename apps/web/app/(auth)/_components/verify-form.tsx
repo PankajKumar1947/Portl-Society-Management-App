@@ -7,11 +7,11 @@ import { otpSchema, type OtpBody } from "@repo/schema";
 import { useVerifyOtp } from "@repo/operations";
 import { FormOtp } from "@/components/form";
 import { useAuth } from "@/components/providers/auth-provider";
-import { Button } from "@/components/ui/button";
+import { AuthSubmit } from "./auth-submit";
 import { getHomeHrefForRole } from "@/lib/acl";
 import { ResendCode } from "./resend-code";
 
-export function VerifyForm({ email }: { email: string | null }) {
+export function VerifyForm({ email }: { email: string }) {
   const router = useRouter();
   const { signIn } = useAuth();
   const { mutate: verifyOtp, isPending } = useVerifyOtp();
@@ -22,7 +22,6 @@ export function VerifyForm({ email }: { email: string | null }) {
   });
 
   const onSubmit = (data: OtpBody) => {
-    if (!email) return;
     verifyOtp(
       { email, otp: data.otp },
       {
@@ -50,24 +49,13 @@ export function VerifyForm({ email }: { email: string | null }) {
         className="flex flex-col gap-4"
         noValidate
       >
-        {!email ? (
-          <p role="alert" className="text-sm text-destructive">
-            Email not found. Please go back and try again.
-          </p>
-        ) : null}
-
         <FormOtp name="otp" disabled={isPending} />
 
         <ResendCode email={email} />
 
-        <Button
-          type="submit"
-          size="lg"
-          disabled={isPending || !email}
-          className="w-full"
-        >
-          {isPending ? "Verifying..." : "Verify & continue"}
-        </Button>
+        <AuthSubmit pending={isPending} pendingLabel="Verifying...">
+          Verify & continue
+        </AuthSubmit>
       </form>
     </FormProvider>
   );
