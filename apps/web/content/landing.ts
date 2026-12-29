@@ -10,9 +10,10 @@ export const sharedContent = {
 } as const;
 
 export const navLinks = [
-  { label: "Features", href: "#features" },
-  { label: "Who it’s for", href: "#roles" },
-  { label: "Community", href: "#community" },
+  { label: "Features", href: "/#features" },
+  { label: "Who it’s for", href: "/#roles" },
+  { label: "Community", href: "/#community" },
+  { label: "Download", href: "/download" },
 ] as const;
 
 export const headerContent = {
