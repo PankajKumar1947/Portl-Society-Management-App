@@ -9,7 +9,7 @@ import {
   UseGuards,
   UsePipes,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { NotificationService } from './notification.service';
 import { RegisterFcmTokenDto } from './dto/register-token.dto';
 import { JwtGuard } from '../auth/guards/jwt.guard';
@@ -20,6 +20,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { UserService } from '../user/user.service';
 
 @ApiTags('notifications')
+@ApiBearerAuth("JWT-auth")
 @Controller('notifications')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)
 @UsePipes(new ZodValidationPipe())

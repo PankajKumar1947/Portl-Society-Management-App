@@ -11,7 +11,7 @@ import {
   UsePipes,
   ForbiddenException,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { FlatService } from './flat.service';
 import { CreateFlatDto } from './dto/create-flat.dto';
 import { UpdateFlatDto } from './dto/update-flat.dto';
@@ -32,6 +32,7 @@ import {
 } from './flat.docs';
 
 @ApiTags('flats')
+@ApiBearerAuth("JWT-auth")
 @Controller('flats')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)
 @UsePipes(new ZodValidationPipe())

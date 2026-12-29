@@ -10,7 +10,7 @@ import {
   UseGuards,
   UsePipes,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { GuardService } from './guard.service';
 import { UpdateGuardDto } from './dto/update-guard.dto';
 import { JwtGuard } from '../auth/guards/jwt.guard';
@@ -34,6 +34,7 @@ import {
 } from './guard.docs';
 
 @ApiTags('guards')
+@ApiBearerAuth("JWT-auth")
 @Controller('guards')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)
 @UsePipes(new ZodValidationPipe())

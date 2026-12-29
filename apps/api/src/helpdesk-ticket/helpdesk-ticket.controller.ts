@@ -10,7 +10,7 @@ import {
   UseGuards,
   UsePipes,
 } from "@nestjs/common";
-import { ApiTags } from "@nestjs/swagger";
+import { ApiTags, ApiBearerAuth } from "@nestjs/swagger";
 import { HelpdeskTicketService } from "./helpdesk-ticket.service";
 import { CreateHelpdeskTicketDto } from "./dto/create-helpdesk-ticket.dto";
 import { UpdateHelpdeskTicketDto } from "./dto/update-helpdesk-ticket.dto";
@@ -33,6 +33,7 @@ import {
 } from "./helpdesk-ticket.docs";
 
 @ApiTags("helpdesk-tickets")
+@ApiBearerAuth("JWT-auth")
 @Controller("helpdesk-tickets")
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)
 @UsePipes(new ZodValidationPipe())

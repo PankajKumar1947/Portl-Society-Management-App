@@ -8,7 +8,7 @@ import {
   UsePipes,
   Query,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { SocialsService } from './socials.service';
 import { CreatePostDto, CreateCommentDto } from './dto/socials.dto';
 import { JwtGuard } from '../auth/guards/jwt.guard';
@@ -27,6 +27,7 @@ import {
 } from './socials.docs';
 
 @ApiTags('socials')
+@ApiBearerAuth("JWT-auth")
 @Controller('socials')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)
 @UsePipes(new ZodValidationPipe())
