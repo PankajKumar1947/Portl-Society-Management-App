@@ -66,13 +66,15 @@ export function ModuleGrid() {
             <CardContent className="px-0">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="max-w-xl">
-                  <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
-                    <ShieldCheck className="size-5" />
-                  </span>
-                  <h3 className="mt-5 font-heading text-xl font-bold sm:text-2xl">
-                    {featuresContent.visitor.title}
-                  </h3>
-                  <p className="mt-2 text-base text-muted-foreground">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+                      <ShieldCheck className="size-5" />
+                    </span>
+                    <h3 className="font-heading text-xl font-bold sm:text-2xl">
+                      {featuresContent.visitor.title}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-base text-muted-foreground">
                     {featuresContent.visitor.description}
                   </p>
                 </div>

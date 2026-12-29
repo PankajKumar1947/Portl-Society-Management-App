@@ -36,20 +36,20 @@ export function FeatureCard({
           isAccent && "lg:grid lg:grid-cols-2 lg:gap-x-10",
         )}
       >
-        <span
-          className={cn(
-            "inline-flex size-11 items-center justify-center rounded-2xl bg-accent text-ink",
-            isAccent && "bg-card/80",
-          )}
-        >
-          <Icon className="size-5" />
-        </span>
-        <h3 className="mt-5 font-heading text-xl font-bold text-ink">
-          {title}
-        </h3>
+        <div className="flex items-center gap-3">
+          <span
+            className={cn(
+              "inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-accent text-ink",
+              isAccent && "bg-card/80",
+            )}
+          >
+            <Icon className="size-5" />
+          </span>
+          <h3 className="font-heading text-xl font-bold text-ink">{title}</h3>
+        </div>
         <p
           className={cn(
-            "mt-2 text-base text-muted-foreground",
+            "mt-3 text-base text-muted-foreground",
             isAccent && "text-foreground",
           )}
         >
@@ -59,7 +59,7 @@ export function FeatureCard({
           <div
             className={cn(
               "mt-5",
-              isAccent && "lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0",
+              isAccent && "lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0",
             )}
           >
             {children}
