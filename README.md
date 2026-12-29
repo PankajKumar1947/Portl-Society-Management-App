@@ -4,10 +4,10 @@ Portl is a mobile-first society management platform that streamlines daily opera
 
 ## Live Links
 
-- **Web App**: https://portl-society.vercel.app
-- **Download Mobile App**: https://portl-society.vercel.app/download
-- **API**: https://portl-api.vercel.app
-- **API Docs (Swagger)**: https://portl-api.vercel.app/docs
+- **Web App**: <a href="https://portl-society.vercel.app" target="_blank" rel="noopener noreferrer">https://portl-society.vercel.app</a>
+- **Download Mobile App**: <a href="https://portl-society.vercel.app/download" target="_blank" rel="noopener noreferrer">https://portl-society.vercel.app/download</a>
+- **API**: <a href="https://portl-api.vercel.app" target="_blank" rel="noopener noreferrer">https://portl-api.vercel.app</a>
+- **API Docs (Swagger)**: <a href="https://portl-api.vercel.app/docs" target="_blank" rel="noopener noreferrer">https://portl-api.vercel.app/docs</a>
 
 ## Key Features
 
