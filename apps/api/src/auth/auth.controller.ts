@@ -31,7 +31,7 @@ import {
   ApiRefreshToken,
 } from './auth.docs';
 
-@ApiTags('auth')
+@ApiTags('Auth')
 @Controller('auth')
 @UsePipes(new ZodValidationPipe())
 export class AuthController {

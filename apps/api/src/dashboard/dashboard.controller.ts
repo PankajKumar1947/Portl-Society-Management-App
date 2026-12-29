@@ -11,7 +11,7 @@ import { ApiGetDashboardOverview } from './dashboard.docs';
 import { DashboardService } from './dashboard.service';
 import { DashboardQueryDto } from './dto/dashboard-query.dto';
 
-@ApiTags('dashboard')
+@ApiTags('Dashboard')
 @ApiBearerAuth("JWT-auth")
 @Controller('dashboard')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)

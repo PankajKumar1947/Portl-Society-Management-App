@@ -29,7 +29,7 @@ import {
   ApiScanPassCode,
 } from './visitor.docs';
 
-@ApiTags('visitors')
+@ApiTags('Visitors')
 @ApiBearerAuth("JWT-auth")
 @Controller('visitors')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)

@@ -31,7 +31,7 @@ import {
   ApiAddTimelineEntry,
 } from "./complaint.docs";
 
-@ApiTags("complaints")
+@ApiTags("Complaints")
 @ApiBearerAuth("JWT-auth")
 @Controller("complaints")
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)

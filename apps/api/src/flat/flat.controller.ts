@@ -31,7 +31,7 @@ import {
   ApiDeleteFlat,
 } from './flat.docs';
 
-@ApiTags('flats')
+@ApiTags('Flats')
 @ApiBearerAuth("JWT-auth")
 @Controller('flats')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)

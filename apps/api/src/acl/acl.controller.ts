@@ -6,7 +6,7 @@ import { TokenPayload } from '../shared/token/token.service';
 import { ROLE_PERMISSIONS } from './acl.constants';
 import { ApiGetAcl } from './acl.docs';
 
-@ApiTags('acl')
+@ApiTags('ACL')
 @ApiBearerAuth("JWT-auth")
 @Controller('acl')
 @UseGuards(JwtGuard)

@@ -30,7 +30,7 @@ import {
   ApiPublishNotice,
 } from './notice.docs';
 
-@ApiTags('notices')
+@ApiTags('Notices')
 @ApiBearerAuth("JWT-auth")
 @Controller('notices')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)

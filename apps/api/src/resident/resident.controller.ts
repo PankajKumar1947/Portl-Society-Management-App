@@ -10,7 +10,7 @@ import {
   UseGuards,
   UsePipes,
 } from '@nestjs/common';
-import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { ResidentService } from './resident.service';
 import { CreateResidentDto } from './dto/create-resident.dto';
 import { UpdateResidentDto } from './dto/update-resident.dto';
@@ -39,7 +39,7 @@ import {
   ApiAddFamilyMember,
 } from './resident.docs';
 
-@ApiTags('residents')
+@ApiTags('Residents')
 @ApiBearerAuth("JWT-auth")
 @Controller('residents')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)
@@ -61,6 +61,7 @@ export class ResidentController {
 
   @Post('onboard/personal')
   @Roles(UserRoles.ADMIN)
+  @ApiOperation({ summary: 'Step 1: Create resident user account and personal details' })
   async onboardPersonal(
     @CurrentUser() user: TokenPayload,
     @Body() dto: ResidentPersonalDto,
@@ -83,6 +84,7 @@ export class ResidentController {
 
   @Post('onboard/allotment')
   @Roles(UserRoles.ADMIN)
+  @ApiOperation({ summary: 'Step 2: Assign tower, flat, and allotment details to resident' })
   async onboardAllotment(
     @CurrentUser() user: TokenPayload,
     @Body() dto: ResidentAllotmentDto,
@@ -105,6 +107,7 @@ export class ResidentController {
 
   @Patch('onboard/vehicle/:residentId')
   @Roles(UserRoles.ADMIN)
+  @ApiOperation({ summary: 'Step 3: Add vehicle details during resident onboarding' })
   async onboardVehicle(
     @Param('residentId') residentId: string,
     @Body() dto: ResidentVehicleDto,
@@ -192,6 +195,7 @@ export class ResidentController {
 
   @Get('family-members/:familyMemberId')
   @Roles(UserRoles.RESIDENTS)
+  @ApiOperation({ summary: 'Get a family member by ID' })
   async getFamilyMember(
     @Param('familyMemberId') familyMemberId: string,
   ) {
@@ -205,6 +209,7 @@ export class ResidentController {
 
   @Patch('family-members/:familyMemberId')
   @Roles(UserRoles.RESIDENTS)
+  @ApiOperation({ summary: 'Update a family member' })
   async updateFamilyMember(
     @Param('familyMemberId') familyMemberId: string,
     @Body() dto: UpdateFamilyMemberDto,
@@ -219,6 +224,7 @@ export class ResidentController {
 
   @Delete('family-members/:familyMemberId')
   @Roles(UserRoles.RESIDENTS)
+  @ApiOperation({ summary: 'Delete a family member' })
   async deleteFamilyMember(
     @Param('familyMemberId') familyMemberId: string,
   ) {
@@ -232,6 +238,7 @@ export class ResidentController {
 
   @Get('vehicles')
   @Roles(UserRoles.RESIDENTS)
+  @ApiOperation({ summary: 'Get vehicles for current resident' })
   async getMyVehicles(@CurrentUser() user: TokenPayload) {
     if (!user.societyId) {
       return { success: false, message: 'Society context not found', data: [] };
@@ -246,6 +253,7 @@ export class ResidentController {
 
   @Post('vehicles')
   @Roles(UserRoles.RESIDENTS)
+  @ApiOperation({ summary: 'Add a vehicle for current resident' })
   async addVehicle(
     @CurrentUser() user: TokenPayload,
     @Body() dto: AddVehicleDto,
@@ -263,6 +271,7 @@ export class ResidentController {
 
   @Delete('vehicles/:vehicleId')
   @Roles(UserRoles.RESIDENTS)
+  @ApiOperation({ summary: 'Delete a vehicle' })
   async deleteVehicle(
     @Param('vehicleId') vehicleId: string,
   ) {
@@ -276,6 +285,7 @@ export class ResidentController {
 
   @Get('vehicles/:vehicleId')
   @Roles(UserRoles.RESIDENTS)
+  @ApiOperation({ summary: 'Get a vehicle by ID' })
   async getVehicle(
     @Param('vehicleId') vehicleId: string,
   ) {
@@ -289,6 +299,7 @@ export class ResidentController {
 
   @Patch('vehicles/:vehicleId')
   @Roles(UserRoles.RESIDENTS)
+  @ApiOperation({ summary: 'Update a vehicle' })
   async updateVehicle(
     @Param('vehicleId') vehicleId: string,
     @Body() dto: AddVehicleDto,

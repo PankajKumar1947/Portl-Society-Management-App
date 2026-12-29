@@ -15,7 +15,7 @@ import { TenantGuard } from '../auth/guards/tenant.guard';
 import { UserRoles, UserRole } from '@repo/schema';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 
-@ApiTags('visitor-logs')
+@ApiTags('Visitor Logs')
 @ApiBearerAuth("JWT-auth")
 @Controller('visitor-logs')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)

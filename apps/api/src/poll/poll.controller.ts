@@ -34,7 +34,7 @@ import {
   ApiGetResults,
 } from './poll.docs';
 
-@ApiTags('polls')
+@ApiTags('Polls')
 @ApiBearerAuth("JWT-auth")
 @Controller('polls')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)

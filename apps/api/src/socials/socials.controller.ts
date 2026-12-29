@@ -26,7 +26,7 @@ import {
   ApiToggleLike,
 } from './socials.docs';
 
-@ApiTags('socials')
+@ApiTags('Socials')
 @ApiBearerAuth("JWT-auth")
 @Controller('socials')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)

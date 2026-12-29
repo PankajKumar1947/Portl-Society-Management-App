@@ -27,7 +27,7 @@ import {
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { UserRoles } from '@repo/schema';
 
-@ApiTags('societies')
+@ApiTags('Societies')
 @ApiBearerAuth("JWT-auth")
 @Controller('societies')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)

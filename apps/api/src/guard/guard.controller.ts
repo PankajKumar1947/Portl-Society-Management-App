@@ -33,7 +33,7 @@ import {
   ApiDeleteGuard,
 } from './guard.docs';
 
-@ApiTags('guards')
+@ApiTags('Guards')
 @ApiBearerAuth("JWT-auth")
 @Controller('guards')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)

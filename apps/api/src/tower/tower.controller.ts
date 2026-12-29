@@ -30,7 +30,7 @@ import {
   ApiDeleteTower,
 } from './tower.docs';
 
-@ApiTags('towers')
+@ApiTags('Towers')
 @ApiBearerAuth("JWT-auth")
 @Controller('towers')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)

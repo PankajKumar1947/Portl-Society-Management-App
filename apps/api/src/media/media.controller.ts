@@ -20,7 +20,7 @@ import { ApiUploadMedia, ApiGetMedia, ApiGetMediaList, ApiDeleteMedia } from './
 import { UploadMediaDto } from './dto/upload-media.dto';
 import { EntityType } from '@repo/schema';
 
-@ApiTags('media')
+@ApiTags('Media')
 @ApiBearerAuth("JWT-auth")
 @Controller('media')
 @UseGuards(JwtGuard)

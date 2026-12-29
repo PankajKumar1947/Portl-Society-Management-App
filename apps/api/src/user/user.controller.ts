@@ -10,7 +10,7 @@ import {
   UseGuards,
   ForbiddenException,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { UserRoles } from '@repo/schema';
 import { JwtGuard } from '../auth/guards/jwt.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -29,7 +29,7 @@ import {
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { TokenPayload } from '../shared/token/token.service';
 
-@ApiTags('users')
+@ApiTags('Users')
 @ApiBearerAuth('JWT-auth')
 @Controller('users')
 @UseGuards(JwtGuard, RolesGuard)
@@ -54,6 +54,7 @@ export class UserController {
   }
 
   @Get('me')
+  @ApiOperation({ summary: 'Get current authenticated user profile' })
   async findMe(@CurrentUser('userId') userId: string) {
     return this.userService.findOne(userId);
   }

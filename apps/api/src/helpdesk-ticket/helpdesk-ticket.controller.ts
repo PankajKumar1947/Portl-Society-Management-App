@@ -32,7 +32,7 @@ import {
   ApiResolveHelpdeskTicket,
 } from "./helpdesk-ticket.docs";
 
-@ApiTags("helpdesk-tickets")
+@ApiTags("Helpdesk Tickets")
 @ApiBearerAuth("JWT-auth")
 @Controller("helpdesk-tickets")
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)

@@ -9,7 +9,7 @@ import {
   UseGuards,
   UsePipes,
 } from '@nestjs/common';
-import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { NotificationService } from './notification.service';
 import { RegisterFcmTokenDto } from './dto/register-token.dto';
 import { JwtGuard } from '../auth/guards/jwt.guard';
@@ -19,7 +19,7 @@ import { TenantGuard } from '../auth/guards/tenant.guard';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { UserService } from '../user/user.service';
 
-@ApiTags('notifications')
+@ApiTags('Notifications')
 @ApiBearerAuth("JWT-auth")
 @Controller('notifications')
 @UseGuards(JwtGuard, RolesGuard, TenantGuard)
@@ -31,6 +31,7 @@ export class NotificationController {
   ) {}
 
   @Post('register-token')
+  @ApiOperation({ summary: 'Register Firebase Cloud Messaging (FCM) device token' })
   async registerToken(
     @Body() dto: RegisterFcmTokenDto,
     @CurrentUser('userId') userId: string,
@@ -40,6 +41,7 @@ export class NotificationController {
   }
 
   @Get()
+  @ApiOperation({ summary: 'Get notifications for current user' })
   async findAll(
     @CurrentUser('userId') userId: string,
     @Query('limit') limit?: string,
@@ -54,18 +56,21 @@ export class NotificationController {
   }
 
   @Get('unread-count')
+  @ApiOperation({ summary: 'Get unread notification count for current user' })
   async unreadCount(@CurrentUser('userId') userId: string) {
     const count = await this.service.countUnread(userId);
     return { success: true, data: { count } };
   }
 
   @Patch(':id/read')
+  @ApiOperation({ summary: 'Mark a notification as read' })
   async markAsRead(@Param('id') id: string) {
     const data = await this.service.markAsRead(id);
     return { success: true, data };
   }
 
   @Post('mark-all-read')
+  @ApiOperation({ summary: 'Mark all notifications as read for current user' })
   async markAllAsRead(@CurrentUser('userId') userId: string) {
     await this.service.markAllAsRead(userId);
     return { success: true, message: 'All notifications marked as read' };
