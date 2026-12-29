@@ -1,12 +1,13 @@
 "use client";
 
+import { LockKeyhole, Mail, Phone } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema, type RegisterBody } from "@repo/schema";
 import { useRegister } from "@repo/operations";
 import { FormInput } from "@/components/form";
-import { Button } from "@/components/ui/button";
+import { AuthSubmit } from "./auth-submit";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -44,7 +45,7 @@ export function RegisterForm() {
             name="firstName"
             label="First name"
             autoComplete="given-name"
-            placeholder="Enter your first name"
+            placeholder="First name"
             required
           />
 
@@ -52,22 +53,24 @@ export function RegisterForm() {
             name="lastName"
             label="Last name"
             autoComplete="family-name"
-            placeholder="Enter your last name"
+            placeholder="Last name"
             required
           />
         </div>
 
         <FormInput
           name="email"
+          startIcon={<Mail />}
           label="Email address"
           type="email"
           autoComplete="email"
-          placeholder="Enter your email address"
+          placeholder="you@example.com"
           required
         />
 
         <FormInput
           name="phone"
+          startIcon={<Phone />}
           label="Phone number"
           type="tel"
           inputMode="numeric"
@@ -78,6 +81,7 @@ export function RegisterForm() {
 
         <FormInput
           name="password"
+          startIcon={<LockKeyhole />}
           label="Password"
           type="password"
           autoComplete="new-password"
@@ -87,6 +91,7 @@ export function RegisterForm() {
 
         <FormInput
           name="confirmPassword"
+          startIcon={<LockKeyhole />}
           label="Confirm password"
           type="password"
           autoComplete="new-password"
@@ -94,9 +99,9 @@ export function RegisterForm() {
           required
         />
 
-        <Button type="submit" size="lg" disabled={isPending} className="w-full">
-          {isPending ? "Creating account..." : "Sign up"}
-        </Button>
+        <AuthSubmit pending={isPending} pendingLabel="Creating account...">
+          Create account
+        </AuthSubmit>
       </form>
     </FormProvider>
   );

@@ -27,14 +27,19 @@ export function FeatureCard({
       className={cn(
         "rounded-3xl border border-border bg-card px-6 py-6 text-card-foreground ring-0 transition-shadow hover:shadow-lg",
         isAccent && "border-primary/30 bg-accent/55",
-        className
+        className,
       )}
     >
-      <CardContent className="flex flex-1 flex-col px-0">
+      <CardContent
+        className={cn(
+          "flex flex-1 flex-col px-0",
+          isAccent && "lg:grid lg:grid-cols-2 lg:gap-x-10",
+        )}
+      >
         <span
           className={cn(
             "inline-flex size-11 items-center justify-center rounded-2xl bg-accent text-ink",
-            isAccent && "bg-card/80"
+            isAccent && "bg-card/80",
           )}
         >
           <Icon className="size-5" />
@@ -45,12 +50,21 @@ export function FeatureCard({
         <p
           className={cn(
             "mt-2 text-base text-muted-foreground",
-            isAccent && "text-foreground"
+            isAccent && "text-foreground",
           )}
         >
           {description}
         </p>
-        {children ? <div className="mt-5">{children}</div> : null}
+        {children ? (
+          <div
+            className={cn(
+              "mt-5",
+              isAccent && "lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0",
+            )}
+          >
+            {children}
+          </div>
+        ) : null}
       </CardContent>
     </Card>
   );

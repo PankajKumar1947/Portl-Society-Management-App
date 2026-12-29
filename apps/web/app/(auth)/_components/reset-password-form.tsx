@@ -1,5 +1,6 @@
 "use client";
 
+import { LockKeyhole } from "lucide-react";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
@@ -7,17 +8,17 @@ import { toast } from "sonner";
 import { resetPasswordSchema, type ResetPasswordBody } from "@repo/schema";
 import { useResetPassword } from "@repo/operations";
 import { FormInput, FormOtp } from "@/components/form";
-import { Button } from "@/components/ui/button";
+import { AuthSubmit } from "./auth-submit";
 import { ResendCode } from "./resend-code";
 
-export function ResetPasswordForm({ email }: { email: string | null }) {
+export function ResetPasswordForm({ email }: { email: string }) {
   const router = useRouter();
   const { mutate: resetPassword, isPending } = useResetPassword();
 
   const methods = useForm<ResetPasswordBody>({
     resolver: zodResolver(resetPasswordSchema),
     defaultValues: {
-      email: email ?? "",
+      email,
       otp: "",
       password: "",
       confirmPassword: "",
@@ -26,7 +27,7 @@ export function ResetPasswordForm({ email }: { email: string | null }) {
 
   const onSubmit = (data: ResetPasswordBody) => {
     resetPassword(
-      { ...data, email: email ?? data.email },
+      { ...data, email },
       {
         onSuccess: () => {
           toast.success("Your password has been reset. You can now log in.");
@@ -49,6 +50,7 @@ export function ResetPasswordForm({ email }: { email: string | null }) {
 
         <FormInput
           name="password"
+          startIcon={<LockKeyhole />}
           label="New password"
           type="password"
           autoComplete="new-password"
@@ -58,6 +60,7 @@ export function ResetPasswordForm({ email }: { email: string | null }) {
 
         <FormInput
           name="confirmPassword"
+          startIcon={<LockKeyhole />}
           label="Confirm password"
           type="password"
           autoComplete="new-password"
@@ -65,9 +68,9 @@ export function ResetPasswordForm({ email }: { email: string | null }) {
           required
         />
 
-        <Button type="submit" size="lg" disabled={isPending} className="w-full">
-          {isPending ? "Resetting password..." : "Reset password"}
-        </Button>
+        <AuthSubmit pending={isPending} pendingLabel="Resetting password...">
+          Reset password
+        </AuthSubmit>
       </form>
     </FormProvider>
   );

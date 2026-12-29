@@ -6,7 +6,7 @@ import { useResendOtp } from "@repo/operations";
 import { Button } from "@/components/ui/button";
 
 type ResendCodeProps = {
-  email: string | null;
+  email: string;
 };
 
 export function ResendCode({ email }: ResendCodeProps) {
@@ -22,9 +22,11 @@ export function ResendCode({ email }: ResendCodeProps) {
   }, [secondsLeft]);
 
   if (secondsLeft > 0) {
+    const minutes = Math.floor(secondsLeft / 60);
+    const seconds = String(secondsLeft % 60).padStart(2, "0");
     return (
-      <p className="text-center text-sm text-muted-foreground">
-        {`Resend code in 00:${String(secondsLeft).padStart(2, "0")}`}
+      <p className="text-center text-sm tabular-nums text-muted-foreground">
+        {`Resend code in ${minutes}:${seconds}`}
       </p>
     );
   }
@@ -34,9 +36,8 @@ export function ResendCode({ email }: ResendCodeProps) {
       <Button
         type="button"
         variant="link"
-        disabled={isPending || !email}
+        disabled={isPending}
         onClick={() => {
-          if (!email) return;
           resendOtp(
             { email },
             {
@@ -48,9 +49,7 @@ export function ResendCode({ email }: ResendCodeProps) {
           );
         }}
       >
-        {isPending
-          ? "Sending code..."
-          : "Resend code"}
+        {isPending ? "Sending code..." : "Resend code"}
       </Button>
     </div>
   );

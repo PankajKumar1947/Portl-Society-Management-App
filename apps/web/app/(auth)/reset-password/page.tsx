@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { AuthShell } from "../_components/auth-shell";
 import { ResetPasswordForm } from "../_components/reset-password-form";
-import { illustrations } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "Reset password · portl",
@@ -13,24 +12,25 @@ export default async function ResetPasswordPage({
   searchParams,
 }: PageProps<"/reset-password">) {
   const { email } = await searchParams;
-  const emailValue = typeof email === "string" ? email : null;
+  const emailValue = typeof email === "string" && email.trim() ? email : null;
 
   return (
     <AuthShell
-      primaryImage={illustrations.residentHome}
-      secondaryImages={[illustrations.noticesAndPolls, illustrations.gateCheck]}
       title="Reset password"
       subtitle={
-        <>
-          <p>Enter the 6-digit code sent to</p>
-          <p className="font-semibold text-ink">
-            {emailValue ?? "Email address"}
-          </p>
-        </>
+        emailValue ? (
+          <>
+            <p>Enter the 6-digit code sent to</p>
+            <p className="font-semibold text-ink">{emailValue}</p>
+          </>
+        ) : (
+          "Request a reset code using your registered email address."
+        )
       }
-      backHref="/login"
+      backHref={emailValue ? "/login" : "/forgot-password"}
+      backLabel={emailValue ? undefined : "Request reset code"}
     >
-      <ResetPasswordForm email={emailValue} />
+      {emailValue && <ResetPasswordForm email={emailValue} />}
     </AuthShell>
   );
 }

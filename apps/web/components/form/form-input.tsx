@@ -89,7 +89,7 @@ export function FormInput({
                 aria-label={toggleLabel}
                 onClick={() => setShowPassword((current) => !current)}
                 tabIndex={-1}
-                className="absolute top-0 right-0"
+                className="absolute top-1/2 right-0 -translate-y-1/2"
               >
                 {showPassword ? <EyeOff /> : <Eye />}
                 <span className="sr-only">{toggleLabel}</span>

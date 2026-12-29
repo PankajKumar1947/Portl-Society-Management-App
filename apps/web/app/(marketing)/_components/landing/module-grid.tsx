@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Smartphone,
   Wrench,
+  Wallet,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -23,36 +24,46 @@ const residentTileIcons = {
   helpdesk: Wrench,
 } as const;
 
+const featureIcons = [
+  ShieldCheck,
+  CalendarDays,
+  Megaphone,
+  Wrench,
+  Wallet,
+] as const;
+
 const visitorStepIcons = [ShieldCheck, Smartphone, Check] as const;
 
 export function ModuleGrid() {
   return (
-    <section id="features" className="relative py-20 sm:py-24">
+    <section id="features" className="bg-card pb-20 sm:pb-24">
+      <div className="border-y border-border">
+        <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-5 px-4 py-7 sm:px-6 lg:justify-between lg:px-8 lg:py-9">
+          {featuresContent.ticker.map((item, index) => {
+            const Icon = featureIcons[index];
+            return (
+              <li
+                key={item}
+                className="flex items-center gap-2.5 font-heading text-sm font-medium text-ink sm:text-lg"
+              >
+                <Icon className="size-6 stroke-[1.6]" />
+                {item}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-border bg-card/70 px-4 py-3 text-sm font-medium text-muted-foreground sm:rounded-full sm:px-6">
-          {featuresContent.ticker.map((item, index) => (
-            <span key={item} className="inline-flex items-center gap-2">
-              {index > 0 && (
-                <span className="size-1 rounded-full bg-primary" aria-hidden="true" />
-              )}
-              {item}
-            </span>
-          ))}
-        </div>
-
         <SectionHeading
+          align="center"
           title={featuresContent.title}
           description={featuresContent.description}
-          className="mt-16 max-w-3xl"
+          className="mt-20 max-w-3xl"
         />
 
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <Card className="relative overflow-hidden rounded-3xl border-0 bg-ink px-6 py-6 text-background ring-0 sm:p-8 md:col-span-2">
-            <div
-              className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-primary/20 blur-3xl"
-              aria-hidden="true"
-            />
-            <CardContent className="relative px-0">
+          <Card className="rounded-3xl border border-border bg-background p-6 text-ink ring-0 sm:p-8 md:col-span-2">
+            <CardContent className="px-0">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="max-w-xl">
                   <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
@@ -61,11 +72,11 @@ export function ModuleGrid() {
                   <h3 className="mt-5 font-heading text-xl font-bold sm:text-2xl">
                     {featuresContent.visitor.title}
                   </h3>
-                  <p className="mt-2 text-base text-background/70">
+                  <p className="mt-2 text-base text-muted-foreground">
                     {featuresContent.visitor.description}
                   </p>
                 </div>
-                <Badge className="border-background/10 bg-background/10 text-sm text-background">
+                <Badge className="border-transparent bg-accent text-sm text-ink">
                   {featuresContent.visitor.badge}
                 </Badge>
               </div>
@@ -77,9 +88,9 @@ export function ModuleGrid() {
                   return (
                     <div
                       key={step.label}
-                      className="rounded-2xl border border-background/10 bg-background/5 p-4"
+                      className="rounded-2xl border border-border bg-card p-4"
                     >
-                      <div className="flex items-center gap-2 text-primary">
+                      <div className="flex items-center gap-2 text-muted-foreground">
                         <StepIcon className="size-4" />
                         <span className="text-sm font-semibold">
                           {step.role}
@@ -179,7 +190,7 @@ export function ModuleGrid() {
             title={featuresContent.helpdesk.title}
             description={featuresContent.helpdesk.description}
           >
-            <div className="flex items-center gap-1.5 rounded-2xl border border-border bg-background p-3 text-sm font-semibold">
+            <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-border bg-background p-3 text-xs font-semibold">
               {featuresContent.helpdesk.steps.map((step, index) => (
                 <div key={step} className="flex flex-1 items-center gap-1.5">
                   <span
