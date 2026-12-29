@@ -6,7 +6,7 @@ import { SocialsRepository } from './socials.repository';
 import { Post, PostSchema } from './entities/post.entity';
 import { UserModule } from '../user/user.module';
 import { ResidentModule } from '../resident/resident.module';
-import { TokenModule } from 'src/shared/token/token.module';
+import { TokenModule } from '../shared/token/token.module';
 
 @Module({
   imports: [
