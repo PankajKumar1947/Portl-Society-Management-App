@@ -96,6 +96,13 @@ ResidentSchema.virtual('vehicles', {
   justOne: false,
 });
 
+ResidentSchema.virtual('familyMembers', {
+  ref: 'FamilyMember',
+  localField: 'residentId',
+  foreignField: 'residentId',
+  justOne: false,
+});
+
 ResidentSchema.set('toJSON', { virtuals: true });
 ResidentSchema.set('toObject', { virtuals: true });
 

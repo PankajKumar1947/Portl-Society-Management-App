@@ -15,9 +15,11 @@ import {
   ShieldCheckIcon,
   Trash2Icon,
   UserIcon,
+  UsersIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
+  useDeleteFamilyMember,
   useDeleteResident,
   useGetResidentDetail,
   useUpdateResident,
@@ -27,6 +29,7 @@ import {
   DOC_TYPE_OPTIONS,
   OWNERSHIP_OPTIONS,
   RESIDENT_TYPE_OPTIONS,
+  type FamilyMemberData,
 } from "@repo/schema";
 import { ConfirmModal } from "@/components/confirm-modal";
 import { DataTable } from "@/components/data-table/data-table";
@@ -39,6 +42,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAppAccessControl } from "@/hooks/use-app-access-control";
 import { useDataTable } from "@/hooks/use-data-table";
 import { ResidentFormDialog } from "./resident-form-dialog";
+import { ResidentFamilyDialog } from "./resident-family-dialog";
+import { getResidentFamilyColumns } from "./resident-family-columns";
 import { ResidentVehicleDialog } from "./resident-vehicle-dialog";
 import { getResidentVehiclesColumns } from "./resident-vehicles-columns";
 
@@ -55,6 +60,8 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
     useDeleteResident(residentId);
   const { mutate: updateResident, isPending: isUpdatingVehicle } =
     useUpdateResident(residentId);
+  const { mutate: deleteFamilyMember, isPending: isDeletingFamily } =
+    useDeleteFamilyMember();
 
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -65,6 +72,11 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
   const [deletingVehicleIndex, setDeletingVehicleIndex] = useState<
     number | null
   >(null);
+  const [familyDialogOpen, setFamilyDialogOpen] = useState(false);
+  const [editingFamilyMember, setEditingFamilyMember] =
+    useState<FamilyMemberData | null>(null);
+  const [deletingFamilyMember, setDeletingFamilyMember] =
+    useState<FamilyMemberData | null>(null);
 
   const canUpdate = can(AclResource.RESIDENTS, "update");
   const canDelete = can(AclResource.RESIDENTS, "delete");
@@ -88,6 +100,31 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
     data: resident?.vehicles ?? [],
     columns: vehicleColumns,
     getRowId: (row, index) => `${row.vehicleNumber}-${index}`,
+    isFetching: isLoading,
+    initialState: {
+      pagination: { pageIndex: 0, pageSize: 5 },
+    },
+  });
+
+  const familyColumns = useMemo(
+    () =>
+      getResidentFamilyColumns({
+        canUpdate,
+        onEdit: (member) => {
+          setEditingFamilyMember(member);
+          setFamilyDialogOpen(true);
+        },
+        onDelete: (member) => {
+          setDeletingFamilyMember(member);
+        },
+      }),
+    [canUpdate],
+  );
+
+  const { table: familyTable } = useDataTable({
+    data: resident?.familyMembers ?? [],
+    columns: familyColumns,
+    getRowId: (row) => row.familyMemberId,
     isFetching: isLoading,
     initialState: {
       pagination: { pageIndex: 0, pageSize: 5 },
@@ -148,6 +185,17 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
         },
       },
     );
+  };
+
+  const handleConfirmDeleteFamilyMember = () => {
+    if (!deletingFamilyMember) return;
+    deleteFamilyMember(deletingFamilyMember.familyMemberId, {
+      onSuccess: () => {
+        toast.success("Family member removed.");
+        setDeletingFamilyMember(null);
+        void refetch();
+      },
+    });
   };
 
   const headerActions =
@@ -289,6 +337,34 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
         )}
       </InfoSection>
 
+      <InfoSection
+        title="Family Members"
+        description="Registered family members linked to this flat."
+        icon={<UsersIcon className="size-4" />}
+        actions={
+          canUpdate ? (
+            <Button
+              type="button"
+              onClick={() => {
+                setEditingFamilyMember(null);
+                setFamilyDialogOpen(true);
+              }}
+            >
+              <PlusIcon className="size-3.5" />
+              <span>Add member</span>
+            </Button>
+          ) : null
+        }
+      >
+        {resident.familyMembers && resident.familyMembers.length > 0 ? (
+          <DataTable table={familyTable} aria-label="Family members" />
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            No family members registered for this resident.
+          </p>
+        )}
+      </InfoSection>
+
       {canUpdate ? (
         <>
           <ResidentFormDialog
@@ -303,8 +379,33 @@ export function ResidentDetail({ residentId }: { residentId: string }) {
             resident={resident}
             vehicleIndex={editingVehicleIndex}
           />
+          <ResidentFamilyDialog
+            open={familyDialogOpen}
+            onOpenChange={setFamilyDialogOpen}
+            residentId={resident.residentId}
+            member={editingFamilyMember}
+            onSuccess={() => {
+              void refetch();
+            }}
+          />
         </>
       ) : null}
+
+      <ConfirmModal
+        open={deletingFamilyMember !== null}
+        onOpenChange={(open) => {
+          if (!open) setDeletingFamilyMember(null);
+        }}
+        title="Remove family member"
+        description={
+          deletingFamilyMember
+            ? `Are you sure you want to remove ${deletingFamilyMember.firstName} ${deletingFamilyMember.lastName}?`
+            : ""
+        }
+        confirmLabel={isDeletingFamily ? "Removing..." : "Remove"}
+        isPending={isDeletingFamily}
+        onConfirm={handleConfirmDeleteFamilyMember}
+      />
 
       <ConfirmModal
         open={deletingVehicleIndex !== null}

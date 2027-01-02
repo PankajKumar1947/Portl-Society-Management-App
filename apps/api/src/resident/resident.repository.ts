@@ -19,6 +19,7 @@ export class ResidentRepository {
   private readonly populateFields = [
     { path: 'userDetails', select: 'userId firstName lastName email phoneNumber' },
     { path: 'vehicles' },
+    { path: 'familyMembers' },
     { path: 'flat', select: 'flatId flatNumber' },
     { path: 'tower', select: 'towerId towerName' },
   ];
