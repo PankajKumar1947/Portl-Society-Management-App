@@ -176,7 +176,7 @@ export class ResidentController {
   }
 
   @Post('family-members')
-  @Roles(UserRoles.RESIDENTS)
+  @Roles(UserRoles.RESIDENTS, UserRoles.ADMIN)
   @ApiAddFamilyMember()
   async addFamilyMember(
     @CurrentUser() user: TokenPayload,
@@ -194,7 +194,7 @@ export class ResidentController {
   }
 
   @Get('family-members/:familyMemberId')
-  @Roles(UserRoles.RESIDENTS)
+  @Roles(UserRoles.RESIDENTS, UserRoles.ADMIN)
   @ApiOperation({ summary: 'Get a family member by ID' })
   async getFamilyMember(
     @Param('familyMemberId') familyMemberId: string,
@@ -208,7 +208,7 @@ export class ResidentController {
   }
 
   @Patch('family-members/:familyMemberId')
-  @Roles(UserRoles.RESIDENTS)
+  @Roles(UserRoles.RESIDENTS, UserRoles.ADMIN)
   @ApiOperation({ summary: 'Update a family member' })
   async updateFamilyMember(
     @Param('familyMemberId') familyMemberId: string,
@@ -223,7 +223,7 @@ export class ResidentController {
   }
 
   @Delete('family-members/:familyMemberId')
-  @Roles(UserRoles.RESIDENTS)
+  @Roles(UserRoles.RESIDENTS, UserRoles.ADMIN)
   @ApiOperation({ summary: 'Delete a family member' })
   async deleteFamilyMember(
     @Param('familyMemberId') familyMemberId: string,

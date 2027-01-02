@@ -13,6 +13,7 @@ import { CurrentUser } from './decorators/current-user.decorator';
 import {
   RegisterDto,
   LoginDto,
+  DemoLoginDto,
   VerifyOtpDto,
   ForgotPasswordDto,
   ResetPasswordDto,
@@ -24,6 +25,7 @@ import {
   ApiRegister,
   ApiVerifyOtp,
   ApiLogin,
+  ApiDemoLogin,
   ApiForgotPassword,
   ApiResetPassword,
   ApiChangePassword,
@@ -59,6 +61,12 @@ export class AuthController {
   @ApiLogin()
   async login(@Body() loginDto: LoginDto) {
     return this.authService.login(loginDto);
+  }
+
+  @Post('demo-login')
+  @ApiDemoLogin()
+  async demoLogin(@Body() demoLoginDto: DemoLoginDto) {
+    return this.authService.demoLogin(demoLoginDto);
   }
 
   @Post('refresh')

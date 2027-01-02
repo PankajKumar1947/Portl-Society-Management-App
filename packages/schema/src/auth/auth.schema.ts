@@ -36,6 +36,12 @@ export const loginSchema = z.object({
     .max(50, "Password must be at most 50 characters long"),
 });
 
+export const DEMO_ROLES = ["ADMIN", "GUARD", "RESIDENTS"] as const;
+
+export const demoLoginSchema = z.object({
+  role: z.enum(DEMO_ROLES),
+});
+
 export const phoneSchema = z.object({
   phone: z
     .string()

@@ -4,6 +4,7 @@ import {
   UnauthorizedException,
   BadRequestException,
   NotFoundException,
+  ForbiddenException,
 } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { TokenService } from '../shared/token/token.service';
@@ -15,6 +16,7 @@ import { MailService } from '../shared/mail/mail.service';
 import {
   RegisterDto,
   LoginDto,
+  DemoLoginDto,
   VerifyOtpDto,
   ForgotPasswordDto,
   ResetPasswordDto,
@@ -22,6 +24,7 @@ import {
   ResendOtpDto,
   RefreshTokenDto,
 } from './dto/auth.dto';
+import { DEMO_ACCOUNT_EMAILS } from './demo-accounts.constants';
 
 import { SocietyRepository } from '../society/society.repository';
 
@@ -119,6 +122,27 @@ export class AuthService {
         emailVerified: false,
         email,
       });
+    }
+
+    return this.generateTokens(user);
+  }
+
+  async demoLogin(demoLoginDto: DemoLoginDto) {
+    const isProduction = process.env.NODE_ENV === 'production';
+    const isExplicitlyEnabled = process.env.ENABLE_DEMO_LOGIN === 'true';
+    const isExplicitlyDisabled = process.env.ENABLE_DEMO_LOGIN === 'false';
+
+    if (isExplicitlyDisabled || (isProduction && !isExplicitlyEnabled)) {
+      throw new ForbiddenException('Demo login is disabled');
+    }
+
+    const email = DEMO_ACCOUNT_EMAILS[demoLoginDto.role];
+    const user = await this.userRepository.findOne(email);
+
+    if (!user) {
+      throw new NotFoundException(
+        `Demo account for role ${demoLoginDto.role} not found. Run the demo seed script first.`,
+      );
     }
 
     return this.generateTokens(user);

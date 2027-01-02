@@ -59,7 +59,8 @@ export function PollDetail({ pollId }: { pollId: string }) {
   const { data: resultsResponse } = useGetPollResults(pollId, {
     enabled: Boolean(pollId) && poll?.status !== "draft",
   });
-  const { data: towers } = useGetTowers();
+  const canViewTowers = can(AclResource.TOWERS, "view");
+  const { data: towers } = useGetTowers({ enabled: canViewTowers });
 
   const { mutate: castVote, isPending: isVoting } = useCastVote(pollId);
   const { mutate: publishPoll, isPending: isPublishing } =

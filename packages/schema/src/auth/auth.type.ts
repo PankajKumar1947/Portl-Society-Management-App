@@ -2,6 +2,8 @@ import z from "zod";
 import {
   registerSchema,
   loginSchema,
+  demoLoginSchema,
+  DEMO_ROLES,
   registerRequestSchema,
   phoneSchema,
   refreshTokenSchema,
@@ -14,6 +16,8 @@ import {
 export type RegisterBody = z.infer<typeof registerSchema>;
 export type RegisterRequestBody = z.infer<typeof registerRequestSchema>;
 export type LoginBody = z.infer<typeof loginSchema>;
+export type DemoRole = (typeof DEMO_ROLES)[number];
+export type DemoLoginBody = z.infer<typeof demoLoginSchema>;
 export type PhoneBody = z.infer<typeof phoneSchema>;
 export type RefreshTokenBody = z.infer<typeof refreshTokenSchema>;
 export type OtpBody = z.infer<typeof otpSchema>;

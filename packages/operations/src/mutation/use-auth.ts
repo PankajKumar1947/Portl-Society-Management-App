@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import {
   login,
+  demoLogin,
   register,
   verifyOtp,
   resendOtp,
@@ -13,6 +14,7 @@ import {
 } from "@repo/api-client";
 import {
   LoginBody,
+  DemoLoginBody,
   RegisterBody,
   ForgotPasswordRequestBody,
   ResetPasswordBody,
@@ -22,6 +24,17 @@ export const useLogin = () => {
   return useMutation({
     mutationKey: authQueries.login.key,
     mutationFn: (data: LoginBody) => login(data),
+    onSuccess: (data) => {
+      setAccessToken(data.accessToken);
+      setRefreshToken(data.refreshToken);
+    },
+  });
+};
+
+export const useDemoLogin = () => {
+  return useMutation({
+    mutationKey: authQueries.demoLogin.key,
+    mutationFn: (data: DemoLoginBody) => demoLogin(data),
     onSuccess: (data) => {
       setAccessToken(data.accessToken);
       setRefreshToken(data.refreshToken);

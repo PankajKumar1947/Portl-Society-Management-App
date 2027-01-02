@@ -1,5 +1,6 @@
 import {
   LoginBody,
+  DemoLoginBody,
   RegisterBody,
   LoginData,
   RegisterData,
@@ -17,6 +18,11 @@ import { apiClient } from "../services/axios-instance";
 
 export const login = async (data: LoginBody): Promise<LoginData> => {
   const res = await apiClient.post(authQueries.login.endpoint, data);
+  return res.data;
+};
+
+export const demoLogin = async (data: DemoLoginBody): Promise<LoginData> => {
+  const res = await apiClient.post(authQueries.demoLogin.endpoint, data);
   return res.data;
 };
 

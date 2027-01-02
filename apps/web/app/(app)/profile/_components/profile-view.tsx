@@ -9,6 +9,7 @@ import {
   UserIcon,
 } from "lucide-react";
 import { useGetMe } from "@repo/operations";
+import { UserRoles } from "@repo/schema";
 import { InfoField, InfoGrid, InfoSection } from "@/components/info";
 import { PageLoadingSkeleton, StatusStateCard } from "@/components/status-state";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -17,6 +18,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDate } from "@/lib/format";
 import { EditProfileDialog } from "./edit-profile-dialog";
+import { ProfileFamilySection } from "./profile-family-section";
+import { ProfileVehiclesSection } from "./profile-vehicles-section";
 
 function getInitials(firstName?: string, lastName?: string, email?: string) {
   const initials = `${firstName?.[0] ?? ""}${lastName?.[0] ?? ""}`.toUpperCase();
@@ -146,6 +149,13 @@ export function ProfileView() {
           </InfoGrid>
         </InfoSection>
       </InfoGrid>
+
+      {user.role === UserRoles.RESIDENTS ? (
+        <InfoGrid columns={2}>
+          <ProfileFamilySection />
+          <ProfileVehiclesSection />
+        </InfoGrid>
+      ) : null}
 
       {editOpen ? (
         <EditProfileDialog

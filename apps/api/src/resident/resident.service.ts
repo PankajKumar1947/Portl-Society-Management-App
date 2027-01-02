@@ -157,21 +157,24 @@ export class ResidentService {
     societyId: string,
     dto: AddFamilyMemberDto,
   ): Promise<FamilyMemberDocument> {
-    const myResident = await this.repository.findByUserId(userId, societyId);
-    if (!myResident) {
-      throw new NotFoundException('Your resident profile was not found');
+    const targetResident = dto.residentId
+      ? await this.repository.findOne(dto.residentId)
+      : await this.repository.findByUserId(userId, societyId);
+
+    if (!targetResident || targetResident.societyId !== societyId) {
+      throw new NotFoundException('Resident profile was not found');
     }
 
     return this.familyMemberRepository.create({
       societyId,
-      residentId: myResident.residentId,
+      residentId: targetResident.residentId,
       firstName: dto.firstName,
       lastName: dto.lastName,
       relationship: dto.relationship,
       phoneNumber: dto.phoneNumber || undefined,
       dateOfBirth: dto.dateOfBirth || undefined,
-      towerId: myResident.towerId,
-      flatId: myResident.flatId,
+      towerId: targetResident.towerId,
+      flatId: targetResident.flatId,
     });
   }
 

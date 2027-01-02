@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -7,14 +7,13 @@ import {
   Platform,
   ScrollView,
   Image,
-  Alert,
   TouchableOpacity,
 } from "react-native";
 import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "expo-router";
-import { loginSchema, LoginBody } from "@repo/schema";
-import { useLogin } from "@repo/operations";
+import { loginSchema, LoginBody, DemoRole, LoginData } from "@repo/schema";
+import { useDemoLogin, useLogin } from "@repo/operations";
 import { useAuth } from "@/context/auth-context";
 import type { ApiErrorResponse } from "@repo/api-client";
 import { Routes } from "@/constants/routes";
@@ -23,9 +22,19 @@ import Button from "@/components/ui/button";
 import FormInput from "@/components/ui/form-input";
 import { Images } from "@/assets/images";
 
+const DEMO_ROLE_OPTIONS: { role: DemoRole; label: string }[] = [
+  { role: "ADMIN", label: "Admin" },
+  { role: "GUARD", label: "Guard" },
+  { role: "RESIDENTS", label: "Resident" },
+];
+
+const SHOW_DEMO_LOGIN = process.env.EXPO_PUBLIC_ENABLE_DEMO_LOGIN !== "false";
+
 export default function LoginScreen() {
   const router = useRouter();
   const { mutate: login, isPending: isSubmitting } = useLogin();
+  const { mutate: demoLogin, isPending: isDemoSubmitting } = useDemoLogin();
+  const [activeDemoRole, setActiveDemoRole] = useState<DemoRole | null>(null);
   const { signIn } = useAuth();
 
   const methods = useForm({
@@ -38,16 +47,18 @@ export default function LoginScreen() {
 
   const { handleSubmit } = methods;
 
+  const handleAuthSuccess = async (res: LoginData) => {
+    await signIn(res.accessToken, res.refreshToken, res.isSocietyCreated);
+    if (res.isSocietyCreated) {
+      router.replace("/");
+    } else {
+      router.replace(Routes.Onboarding.SetupSociety);
+    }
+  };
+
   const onSubmit = (data: LoginBody) => {
     login(data, {
-      onSuccess: async (res) => {
-        await signIn(res.accessToken, res.refreshToken, res.isSocietyCreated);
-        if (res.isSocietyCreated) {
-          router.replace("/");
-        } else {
-          router.replace(Routes.Onboarding.SetupSociety);
-        }
-      },
+      onSuccess: handleAuthSuccess,
       onError: (err) => {
         const apiError = err as unknown as ApiErrorResponse;
         const isUnverified =
@@ -60,6 +71,17 @@ export default function LoginScreen() {
         }
       },
     });
+  };
+
+  const handleDemoLogin = (role: DemoRole) => {
+    setActiveDemoRole(role);
+    demoLogin(
+      { role },
+      {
+        onSuccess: handleAuthSuccess,
+        onSettled: () => setActiveDemoRole(null),
+      },
+    );
   };
 
   return (
@@ -108,6 +130,27 @@ export default function LoginScreen() {
             >
               <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
             </TouchableOpacity>
+
+            {SHOW_DEMO_LOGIN && (
+              <View style={styles.demoSection}>
+                <Text style={styles.demoLabel}>Quick Demo Login</Text>
+                <View style={styles.demoButtons}>
+                  {DEMO_ROLE_OPTIONS.map(({ role, label }) => (
+                    <Button
+                      key={role}
+                      variant="outline"
+                      size="sm"
+                      onPress={() => handleDemoLogin(role)}
+                      disabled={isSubmitting || isDemoSubmitting}
+                      loading={activeDemoRole === role}
+                      style={styles.demoButton}
+                    >
+                      {label}
+                    </Button>
+                  ))}
+                </View>
+              </View>
+            )}
           </View>
         </FormProvider>
 
@@ -173,6 +216,28 @@ const styles = StyleSheet.create({
     fontWeight: theme.fontWeights.bold,
     color: theme.colors.text,
     textDecorationLine: "underline",
+  },
+  demoSection: {
+    marginTop: theme.spacing.xl,
+    paddingTop: theme.spacing.lg,
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.border,
+  },
+  demoLabel: {
+    fontSize: 12,
+    fontWeight: theme.fontWeights.semibold,
+    color: theme.colors.textSecondary,
+    textAlign: "center",
+    textTransform: "uppercase",
+    letterSpacing: 0.8,
+    marginBottom: theme.spacing.sm,
+  },
+  demoButtons: {
+    flexDirection: "row",
+    gap: theme.spacing.sm,
+  },
+  demoButton: {
+    flex: 1,
   },
   footer: {
     flexDirection: "row",
