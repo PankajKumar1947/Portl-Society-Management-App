@@ -36,8 +36,9 @@ export function NoticesList() {
     null,
   );
 
+  const canViewTowers = can(AclResource.TOWERS, "view");
   const { data: notices, isLoading, error, refetch } = useGetNotices();
-  const { data: towers } = useGetTowers();
+  const { data: towers } = useGetTowers({ enabled: canViewTowers });
 
   const { mutate: publishNotice, isPending: isPublishing } = usePublishNotice(
     publishingNotice?.noticeId ?? "",
