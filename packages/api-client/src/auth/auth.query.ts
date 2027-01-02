@@ -7,6 +7,10 @@ export const authQueries = {
     key: ["login"],
     endpoint: "/auth/login",
   },
+  demoLogin: {
+    key: ["demo-login"],
+    endpoint: "/auth/demo-login",
+  },
   verifyOtp: {
     key: ["verify-otp"],
     endpoint: "/auth/verify-otp",

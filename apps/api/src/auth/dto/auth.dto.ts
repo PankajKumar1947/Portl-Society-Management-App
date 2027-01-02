@@ -2,6 +2,8 @@ import { createZodDto } from 'nestjs-zod';
 import {
   registerSchema,
   loginSchema,
+  demoLoginSchema,
+  type DemoRole,
   otpSchema,
   forgotPasswordRequestSchema,
   resetPasswordSchema,
@@ -21,6 +23,10 @@ export class RegisterDto extends createZodDto(registerSchema) {
 export class LoginDto extends createZodDto(loginSchema) {
   email!: string;
   password!: string;
+}
+
+export class DemoLoginDto extends createZodDto(demoLoginSchema) {
+  role!: DemoRole;
 }
 
 export class VerifyOtpDto extends createZodDto(otpSchema) {

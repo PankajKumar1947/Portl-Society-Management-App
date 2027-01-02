@@ -43,6 +43,24 @@ export function ApiLogin() {
   );
 }
 
+export function ApiDemoLogin() {
+  return applyDecorators(
+    ApiOperation({ summary: 'Authenticate as a seeded demo role' }),
+    ApiResponse({
+      status: 200,
+      description: 'Demo login successful. Returns JWT tokens.',
+    }),
+    ApiResponse({
+      status: 403,
+      description: 'Demo login is disabled.',
+    }),
+    ApiResponse({
+      status: 404,
+      description: 'Demo account not found.',
+    }),
+  );
+}
+
 export function ApiForgotPassword() {
   return applyDecorators(
     ApiOperation({ summary: 'Request password reset OTP via email' }),
