@@ -72,7 +72,7 @@ function getFormDefaults(
 export function ResidentFormDialog(props: ResidentFormDialogProps) {
   const { open, onOpenChange } = props;
   const resident = props.mode === "edit" ? props.resident : undefined;
-  const { data: towers } = useGetTowers();
+  const { data: towers } = useGetTowers({ enabled: open });
 
   const [otpOpen, setOtpOpen] = useState(false);
   const [pendingUserId, setPendingUserId] = useState<string | null>(null);
@@ -94,7 +94,7 @@ export function ResidentFormDialog(props: ResidentFormDialogProps) {
 
   const selectedTowerId = form.watch("towerId");
   const { data: flats } = useGetFlats(selectedTowerId, {
-    enabled: Boolean(selectedTowerId),
+    enabled: open && Boolean(selectedTowerId),
   });
 
   useEffect(() => {
