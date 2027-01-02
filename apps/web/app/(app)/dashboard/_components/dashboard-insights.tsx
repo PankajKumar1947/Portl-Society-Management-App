@@ -20,7 +20,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import type { DashboardOverviewData } from "@repo/schema";
+import { UserRoles, type DashboardOverviewData, type UserRole } from "@repo/schema";
 import { InfoSection } from "@/components/info";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -84,8 +84,10 @@ const VISITOR_COLORS: Record<string, string> = {
 
 export function DashboardInsights({
   data,
+  role,
 }: {
   data?: DashboardOverviewData;
+  role?: UserRole;
 }) {
   const statusChartData = data?.issuesByStatus ?? [];
   const visitorTypeData = (data?.visitorsByType ?? []).map((item) => ({
@@ -97,25 +99,33 @@ export function DashboardInsights({
   const recentNotices = data?.recentNotices ?? [];
   const activePolls = data?.activePolls ?? [];
 
+  const isGuard = role === UserRoles.GUARD;
+  const isResident = role === UserRoles.RESIDENTS;
+  const showCharts = !isResident;
+  const showIssuesChart = !isGuard && !isResident;
+  const showAttentionAndBookings = !isGuard;
+
   return (
     <div className="flex flex-col gap-4 px-4 lg:px-6">
-      <div className="grid gap-4 lg:grid-cols-2">
-        <InfoSection
-          icon={<LifeBuoyIcon />}
-          title="Helpdesk & Complaints by Status"
-          description="Distribution of maintenance tickets and resident complaints."
-          actions={
-            <Button
-              variant="outline"
-              size="sm"
-              nativeButton={false}
-              render={<Link href="/helpdesk" />}
+      {showCharts && (
+        <div className={`grid gap-4 ${showIssuesChart ? "lg:grid-cols-2" : ""}`}>
+          {showIssuesChart && (
+            <InfoSection
+              icon={<LifeBuoyIcon />}
+              title="Helpdesk & Complaints by Status"
+              description="Distribution of maintenance tickets and resident complaints."
+              actions={
+                <Button
+                  variant="outline"
+                  size="sm"
+                  nativeButton={false}
+                  render={<Link href="/helpdesk" />}
+                >
+                  <span>View all</span>
+                  <ArrowRightIcon className="size-3.5" />
+                </Button>
+              }
             >
-              <span>View all</span>
-              <ArrowRightIcon className="size-3.5" />
-            </Button>
-          }
-        >
           <ChartContainer config={issuesChartConfig} className="h-60 w-full">
             <BarChart data={statusChartData}>
               <CartesianGrid vertical={false} />
@@ -140,7 +150,7 @@ export function DashboardInsights({
             </BarChart>
           </ChartContainer>
         </InfoSection>
-
+          )}
         <InfoSection
           icon={<UserCheckIcon />}
           title="Visitors by Type"
@@ -210,8 +220,10 @@ export function DashboardInsights({
           )}
         </InfoSection>
       </div>
+      )}
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      {showAttentionAndBookings && (
+        <div className="grid gap-4 lg:grid-cols-2">
         <InfoSection
           icon={<ShieldAlertIcon />}
           title="Needs Attention"
@@ -297,6 +309,7 @@ export function DashboardInsights({
           )}
         </InfoSection>
       </div>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-2">
         <InfoSection
